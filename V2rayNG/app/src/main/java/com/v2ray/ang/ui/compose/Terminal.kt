@@ -1,11 +1,5 @@
 package com.v2ray.ang.ui.compose
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -18,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -25,16 +20,26 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
+
+private val TerminalRuleText = "─".repeat(240)
 
 /** Repeated ASCII box-drawing line used as a terminal border. */
 @Composable
@@ -43,7 +48,7 @@ fun TerminalRule(
     color: Color = MaterialTheme.colorScheme.outlineVariant,
 ) {
     Text(
-        text = "─".repeat(240),
+        text = TerminalRuleText,
         modifier = modifier.fillMaxWidth(),
         color = color,
         style = MaterialTheme.typography.bodySmall.copy(
@@ -63,22 +68,28 @@ fun BlinkingCursor(
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.primary,
 ) {
-    val transition = rememberInfiniteTransition(label = "terminal_cursor")
-    val alpha by transition.animateFloat(
-        initialValue = 1f,
-        targetValue = 0f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 530, easing = LinearEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "terminal_cursor_alpha"
-    )
-    Text(
-        text = "█",
-        modifier = modifier,
-        color = color.copy(alpha = if (alpha >= 0.5f) 1f else 0f),
-        style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 14.sp),
-        maxLines = 1,
+    // Toggle at human blink speed instead of running a 60 fps infinite transition: this keeps
+    // the cursor alive without scheduling a frame on every vsync, and pauses in the background.
+    val visible = remember { mutableStateOf(true) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(lifecycleOwner) {
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            visible.value = true
+            while (true) {
+                delay(530)
+                visible.value = !visible.value
+            }
+        }
+    }
+    val cursorWidth = with(LocalDensity.current) { 8.sp.toDp() }
+    val cursorHeight = with(LocalDensity.current) { 14.sp.toDp() }
+    Box(
+        modifier = modifier
+            .size(width = cursorWidth, height = cursorHeight)
+            .drawBehind {
+                // State is read in the draw phase so a blink only redraws this tiny node.
+                if (visible.value) drawRect(color)
+            }
     )
 }
 

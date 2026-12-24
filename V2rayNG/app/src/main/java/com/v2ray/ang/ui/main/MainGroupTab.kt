@@ -49,6 +49,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.v2ray.ang.dto.GroupMapItem
 import com.v2ray.ang.dto.entities.ServersCache
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 
 private val TAB_BAR_PADDING = 3.dp
 private val TAB_SPACING = 2.dp
@@ -66,12 +69,13 @@ private val SELECTED_TAB_MARGIN = 12.dp
 @Composable
 fun GroupTabBar(
     groups: List<GroupMapItem>,
-    selectedTabIndex: Int,
+    selectedTabIndex: () -> Int,
     mainViewModel: MainViewModel,
     onTabClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val selectedIndex = selectedTabIndex.coerceIn(0, groups.lastIndex)
+    // Read the pager page here rather than in MainScreen so page swipes only recompose the tabs.
+    val selectedIndex = selectedTabIndex().coerceIn(0, groups.lastIndex)
     val colors = MaterialTheme.colorScheme
     // The plain surface color equals the screen background in dark mode, so the bar needs its own tone there.
     val dark = colors.surface.luminance() < 0.5f
@@ -99,11 +103,14 @@ fun GroupTabBar(
                             val serverFlow = remember(group.id, mainViewModel) {
                                 mainViewModel.serversForGroup(group.id)
                             }
+                            val onClick = remember(index, onTabClick) {
+                                { onTabClick(index) }
+                            }
                             GroupTabItem(
                                 group = group,
                                 selected = index == selectedIndex,
                                 serverFlow = serverFlow,
-                                onClick = { onTabClick(index) }
+                                onClick = onClick
                             )
                         }
                     }
@@ -164,9 +171,15 @@ private fun GroupTabItem(
     serverFlow: StateFlow<List<ServersCache>>,
     onClick: () -> Unit
 ) {
-    val servers by serverFlow.collectAsStateWithLifecycle()
-    // The default group (empty id) never showed a count.
-    val count = if (group.id.isEmpty()) 0 else servers.size
+    // Watch only the server count, not the full server list: delay-test results replace the list
+    // repeatedly and should not recompose every group tab while their count is unchanged.
+    val countFlow = remember(group.id, serverFlow) {
+        if (group.id.isEmpty()) flowOf(0)
+        else serverFlow.map { it.size }.distinctUntilChanged()
+    }
+    val count by countFlow.collectAsStateWithLifecycle(
+        initialValue = if (group.id.isEmpty()) 0 else serverFlow.value.size
+    )
     val colors = MaterialTheme.colorScheme
     val bringIntoView = remember { BringIntoViewRequester() }
     var size by remember { mutableStateOf(IntSize.Zero) }

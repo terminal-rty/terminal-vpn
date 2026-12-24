@@ -1,6 +1,7 @@
 package com.v2ray.ang.ui.compose
 
 import android.app.Activity
+import android.graphics.ColorDrawable
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -15,7 +16,6 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -28,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.v2ray.ang.AppConfig
 import com.v2ray.ang.R
 import com.v2ray.ang.handler.MmkvManager
@@ -206,7 +207,7 @@ object ThemeManager {
 
 @Composable
 fun resolveDarkTheme(): Boolean {
-    val mode by ThemeManager.themeMode.collectAsState()
+    val mode by ThemeManager.themeMode.collectAsStateWithLifecycle()
     return when (mode) {
         "1" -> false
         "2" -> true
@@ -229,6 +230,11 @@ fun AppTheme(
         SideEffect {
             val activity = view.context as? Activity ?: return@SideEffect
             val window = activity.window
+            // Keep the platform window behind Compose and dialogs matched to the in-app theme,
+            // even when it differs from the system DayNight mode.
+            window.setBackgroundDrawable(
+                ColorDrawable(if (darkTheme) android.graphics.Color.BLACK else android.graphics.Color.WHITE)
+            )
             WindowCompat.getInsetsController(window, view).apply {
                 isAppearanceLightStatusBars = !darkTheme
                 isAppearanceLightNavigationBars = !darkTheme

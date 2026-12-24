@@ -25,6 +25,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -44,7 +45,10 @@ fun MainScreen(
     val groups = uiState.groups
     val isLoading by mainViewModel.isLoading.collectAsStateWithLifecycle()
     val isRunning = uiState.isRunning
-    val displayText = mainViewModel.formatStatus(uiState.status)
+    val configuration = LocalConfiguration.current
+    val displayText = remember(uiState.status, configuration) {
+        mainViewModel.formatStatus(uiState.status)
+    }
     val selectedGuid = uiState.selectedGuid
     val doubleColumnDisplay = uiState.doubleColumnDisplay
     val confirmRemove = uiState.confirmRemove
@@ -63,11 +67,70 @@ fun MainScreen(
     }
 
     var shareTarget by remember { mutableStateOf<Triple<String, ProfileItem, Boolean>?>(null) }
-    val removeServer: (String, String) -> Unit = { guid, profileName ->
-        if (confirmRemove) {
-            showRemoveConfirm = ServerDeleteTarget(guid, profileName)
-        } else {
-            onAction(MainAction.RemoveServer(guid))
+    val currentOnAction by rememberUpdatedState(onAction)
+    val currentConfirmRemove by rememberUpdatedState(confirmRemove)
+    val dispatchAction: (MainAction) -> Unit = remember {
+        { action -> currentOnAction(action) }
+    }
+    val removeServer: (String, String) -> Unit = remember {
+        { guid, profileName ->
+            if (currentConfirmRemove) {
+                showRemoveConfirm = ServerDeleteTarget(guid, profileName)
+            } else {
+                currentOnAction(MainAction.RemoveServer(guid))
+            }
+        }
+    }
+    val selectServer: (String) -> Unit = remember {
+        { guid -> currentOnAction(MainAction.SelectServer(guid)) }
+    }
+    val editServer: (String, ProfileItem) -> Unit = remember {
+        { guid, profile -> currentOnAction(MainAction.EditServer(guid, profile)) }
+    }
+    val shareServer: (String, ProfileItem) -> Unit = remember {
+        { guid, profile -> shareTarget = Triple(guid, profile, false) }
+    }
+    val moreServer: (String, ProfileItem) -> Unit = remember {
+        { guid, profile -> shareTarget = Triple(guid, profile, true) }
+    }
+    val openSubscriptionLink: (String) -> Unit = remember {
+        { url -> currentOnAction(MainAction.OpenSubscriptionLink(url)) }
+    }
+    val pageContentPadding = remember { PaddingValues(bottom = 80.dp) }
+
+    val onSearchQueryChange: (String) -> Unit = remember {
+        { query ->
+            searchQuery = query
+            currentOnAction(MainAction.Search(query))
+        }
+    }
+    val onSearchClose: () -> Unit = remember {
+        {
+            searchQuery = ""
+            currentOnAction(MainAction.Search(""))
+            showSearch = false
+        }
+    }
+    val onSearchToggle: (Boolean) -> Unit = remember {
+        { show -> showSearch = show }
+    }
+    val onMenuClick: () -> Unit = remember {
+        { scope.launch { drawerState.open() } }
+    }
+    val onMoreMenuAction: (MainMoreMenuAction) -> Unit = remember {
+        { action ->
+            when (action) {
+                MainMoreMenuAction.RestartService -> currentOnAction(MainAction.RestartService)
+                MainMoreMenuAction.DeleteAll -> showDelAllConfirm = true
+                MainMoreMenuAction.DeleteDuplicate -> showDelDuplicateConfirm = true
+                MainMoreMenuAction.DeleteInvalid -> showDelInvalidConfirm = true
+                MainMoreMenuAction.ExportAll -> currentOnAction(MainAction.ExportAll)
+                MainMoreMenuAction.LocateSelected -> currentOnAction(MainAction.LocateSelectedServer)
+                MainMoreMenuAction.SortByTestResults -> currentOnAction(MainAction.SortByTestResults)
+                MainMoreMenuAction.TestAll -> currentOnAction(MainAction.TestAllServers)
+                MainMoreMenuAction.TestAllRealPing -> currentOnAction(MainAction.TestRealAllServers)
+                MainMoreMenuAction.UpdateSubscriptions -> currentOnAction(MainAction.UpdateSubscriptions)
+            }
         }
     }
 
@@ -78,14 +141,32 @@ fun MainScreen(
 
     val lazyListStates = remember { mutableStateMapOf<String, LazyListState>() }
     val lazyGridStates = remember { mutableStateMapOf<String, LazyGridState>() }
+    val groupIds = remember(groups) { groups.map { it.id } }
+    val onTabClick: (Int) -> Unit = remember(pagerState, scope) {
+        { targetIndex ->
+            scope.launch {
+                pagerState.navigateToPageOptimized(
+                    targetPage = targetIndex,
+                    animateAdjacentPage = true
+                )
+            }
+        }
+    }
+    val currentOnNavigate by rememberUpdatedState(onNavigate)
+    val onDrawerNavigate: (MainDestination) -> Unit = remember(drawerState, scope) {
+        { route ->
+            scope.launch { drawerState.close() }
+            currentOnNavigate(route)
+        }
+    }
 
-    LaunchedEffect(groups) {
-        val validGroupIds = groups.map { it.id }.toSet()
+    LaunchedEffect(groupIds) {
+        val validGroupIds = groupIds.toSet()
         lazyListStates.keys.retainAll(validGroupIds)
         lazyGridStates.keys.retainAll(validGroupIds)
     }
 
-    LaunchedEffect(groups, uiState.selectedGroupId) {
+    LaunchedEffect(groupIds, uiState.selectedGroupId) {
         if (groups.isEmpty()) return@LaunchedEffect
         val selectedIndex = groups.indexOfFirst { it.id == uiState.selectedGroupId }
             .takeIf { it >= 0 } ?: 0
@@ -102,7 +183,7 @@ fun MainScreen(
             .collect { page ->
                 val currentGroups = latestGroups
                 if (page in currentGroups.indices) {
-                    onAction(MainAction.SelectGroup(currentGroups[page].id))
+                    currentOnAction(MainAction.SelectGroup(currentGroups[page].id))
                 }
             }
     }
@@ -129,7 +210,7 @@ fun MainScreen(
             profile = profile,
             more = more,
             onDismiss = { shareTarget = null },
-            onAction = onAction,
+            onAction = dispatchAction,
             onRemove = removeServer,
         )
     }
@@ -142,10 +223,7 @@ fun MainScreen(
         drawerContent = {
             MainDrawerContent(
                 drawerState = drawerState,
-                onNavigate = { route ->
-                    scope.launch { drawerState.close() }
-                    onNavigate(route)
-                }
+                onNavigate = onDrawerNavigate
             )
         }
     ) {
@@ -156,32 +234,12 @@ fun MainScreen(
                     isLoading = isLoading,
                     showSearch = showSearch,
                     searchQuery = searchQuery,
-                    onSearchQueryChange = { query: String ->
-                        searchQuery = query
-                        onAction(MainAction.Search(query))
-                    },
-                    onSearchClose = {
-                        searchQuery = ""
-                        onAction(MainAction.Search(""))
-                        showSearch = false
-                    },
-                    onSearchToggle = { show: Boolean -> showSearch = show },
-                    onMenuClick = { scope.launch { drawerState.open() } },
-                    onAction = onAction,
-                    onMoreMenuAction = { action ->
-                        when (action) {
-                            MainMoreMenuAction.RestartService -> onAction(MainAction.RestartService)
-                            MainMoreMenuAction.DeleteAll -> showDelAllConfirm = true
-                            MainMoreMenuAction.DeleteDuplicate -> showDelDuplicateConfirm = true
-                            MainMoreMenuAction.DeleteInvalid -> showDelInvalidConfirm = true
-                            MainMoreMenuAction.ExportAll -> onAction(MainAction.ExportAll)
-                            MainMoreMenuAction.LocateSelected -> onAction(MainAction.LocateSelectedServer)
-                            MainMoreMenuAction.SortByTestResults -> onAction(MainAction.SortByTestResults)
-                            MainMoreMenuAction.TestAll -> onAction(MainAction.TestAllServers)
-                            MainMoreMenuAction.TestAllRealPing -> onAction(MainAction.TestRealAllServers)
-                            MainMoreMenuAction.UpdateSubscriptions -> onAction(MainAction.UpdateSubscriptions)
-                        }
-                    }
+                    onSearchQueryChange = onSearchQueryChange,
+                    onSearchClose = onSearchClose,
+                    onSearchToggle = onSearchToggle,
+                    onMenuClick = onMenuClick,
+                    onAction = dispatchAction,
+                    onMoreMenuAction = onMoreMenuAction
                 )
             },
             bottomBar = {
@@ -189,7 +247,7 @@ fun MainScreen(
                     displayText = displayText,
                     isRunning = isRunning,
                     isDarkTheme = isDarkTheme,
-                    onAction = onAction
+                    onAction = dispatchAction
                 )
             },
             floatingActionButton = {},
@@ -205,16 +263,9 @@ fun MainScreen(
                     if (groups.size > 1) {
                         GroupTabBar(
                             groups = groups,
-                            selectedTabIndex = pagerState.currentPage.coerceIn(0, groups.lastIndex),
+                            selectedTabIndex = { pagerState.currentPage },
                             mainViewModel = mainViewModel,
-                            onTabClick = { targetIndex ->
-                                scope.launch {
-                                    pagerState.navigateToPageOptimized(
-                                        targetPage = targetIndex,
-                                        animateAdjacentPage = true
-                                    )
-                                }
-                            }
+                            onTabClick = onTabClick
                         )
                     }
 
@@ -236,24 +287,15 @@ fun MainScreen(
                             searchQuery = searchQuery,
                             lazyListStates = lazyListStates,
                             lazyGridStates = lazyGridStates,
-                            onSelectServer = { guid -> onAction(MainAction.SelectServer(guid)) },
-                            onEditServer = { guid, profile -> onAction(MainAction.EditServer(guid, profile)) },
-                            onShareServer = { guid, profile ->
-                                shareTarget = Triple(guid, profile, false)
-                            },
-                            onMoreServer = { guid, profile ->
-                                shareTarget = Triple(guid, profile, true)
-                            },
+                            onSelectServer = selectServer,
+                            onEditServer = editServer,
+                            onShareServer = shareServer,
+                            onMoreServer = moreServer,
                             onRemoveServer = removeServer,
                             usageInfo = group.usageInfo,
                             groupTitle = group.remarks,
-                            onOpenLink = { url -> onAction(MainAction.OpenSubscriptionLink(url)) },
-                            contentPadding = PaddingValues(
-                                start = 0.dp,
-                                top = 0.dp,
-                                end = 0.dp,
-                                bottom = 80.dp
-                            )
+                            onOpenLink = openSubscriptionLink,
+                            contentPadding = pageContentPadding
                         )
                     }
                 }

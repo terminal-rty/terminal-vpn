@@ -5,13 +5,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -36,10 +34,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -94,19 +96,20 @@ fun GroupPagerPage(
     }
     val groupState by groupStateFlow.collectAsStateWithLifecycle()
     val canReorder = groupId.isNotEmpty() && searchQuery.isEmpty()
-    val actions = remember(
-        onSelectServer,
-        onEditServer,
-        onShareServer,
-        onMoreServer,
-        onRemoveServer,
-    ) {
+    // Keep one stable row-action object instead of recreating it on every parent recomposition,
+    // so unchanged rows can skip recomposition while results stream in.
+    val latestOnSelectServer by rememberUpdatedState(onSelectServer)
+    val latestOnEditServer by rememberUpdatedState(onEditServer)
+    val latestOnShareServer by rememberUpdatedState(onShareServer)
+    val latestOnMoreServer by rememberUpdatedState(onMoreServer)
+    val latestOnRemoveServer by rememberUpdatedState(onRemoveServer)
+    val actions = remember {
         ServerRowActions(
-            select = onSelectServer,
-            edit = onEditServer,
-            share = onShareServer,
-            more = onMoreServer,
-            remove = onRemoveServer,
+            select = { guid -> latestOnSelectServer(guid) },
+            edit = { guid, profile -> latestOnEditServer(guid, profile) },
+            share = { guid, profile -> latestOnShareServer(guid, profile) },
+            more = { guid, profile -> latestOnMoreServer(guid, profile) },
+            remove = { guid, name -> latestOnRemoveServer(guid, name) },
         )
     }
     // The box floats over the list (the list scrolls underneath it), so the list is padded by the box height.
@@ -353,10 +356,28 @@ private fun ServerListItem(
     } else {
         null
     }
+    // Hoist the repeated style allocation out of the per-row recomposition path.
+    val remarksStyle = remember(MaterialTheme.typography.bodyLarge) {
+        MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Paragraph)
+    }
+    val indicatorColor = MaterialTheme.colorScheme.primary
+    // Draw the selected marker behind the row instead of an IntrinsicSize.Min/fillMaxHeight
+    // column, which measured every visible row twice during scrolling.
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(IntrinsicSize.Min)
+            .drawBehind {
+                if (isSelected) {
+                    val x = 6.dp.toPx()
+                    val width = 4.dp.toPx()
+                    val vertical = 10.dp.toPx()
+                    drawRect(
+                        color = indicatorColor,
+                        topLeft = Offset(x, vertical),
+                        size = Size(width, (size.height - vertical * 2f).coerceAtLeast(0f))
+                    )
+                }
+            }
             .semantics {
                 if (selectedStateDescription != null) {
                     stateDescription = selectedStateDescription
@@ -364,32 +385,13 @@ private fun ServerListItem(
             }
             .clickable { actions.select(row.guid) }
     ) {
-        Box(
-            Modifier
-                .width(10.dp)
-                .fillMaxHeight()
-        ) {
-            if (isSelected) {
-                Row {
-                    Spacer(Modifier.width(6.dp))
-                    Box(
-                        Modifier
-                            .width(4.dp)
-                            .fillMaxHeight()
-                            .padding(vertical = 10.dp)
-                            .background(MaterialTheme.colorScheme.primary)
-                    )
-                }
-            }
-        }
-
         Column(
             Modifier
                 .weight(1f)
-                .padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 8.dp)
+                .padding(start = 18.dp, end = 12.dp, top = 8.dp, bottom = 8.dp)
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(row.remarks, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Paragraph), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(row.remarks, Modifier.weight(1f), style = remarksStyle, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (doubleColumnDisplay) {
                     IconButton(onClick = { actions.more(row.guid, row.profile) }, Modifier.size(36.dp)) {
                         Icon(
