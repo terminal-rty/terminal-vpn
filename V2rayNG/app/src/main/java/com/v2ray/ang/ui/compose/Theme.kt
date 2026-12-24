@@ -6,7 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
@@ -25,6 +25,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import com.v2ray.ang.AppConfig
@@ -67,12 +68,14 @@ val TerminalTypography = Typography(
     labelSmall = terminalStyle(DefaultTypography.labelSmall),
 )
 
+private val SharpShape = RoundedCornerShape(0.dp)
+
 val TerminalShapes = Shapes(
-    extraSmall = RectangleShape,
-    small = RectangleShape,
-    medium = RectangleShape,
-    large = RectangleShape,
-    extraLarge = RectangleShape,
+    extraSmall = SharpShape,
+    small = SharpShape,
+    medium = SharpShape,
+    large = SharpShape,
+    extraLarge = SharpShape,
 )
 
 // Terminal light theme: white background, dark green text.
