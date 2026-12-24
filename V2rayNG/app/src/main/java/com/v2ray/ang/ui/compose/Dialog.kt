@@ -14,14 +14,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.selection.TextSelectionColors
-import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -36,8 +36,10 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.v2ray.ang.R
 
@@ -60,9 +62,19 @@ fun ConfirmDialog(
         else confirmFocusRequester.requestFocus()
     }
 
-    AlertDialog(
+    TerminalAlertDialog(
         onDismissRequest = onDismiss,
-        title = title?.let { { Text(it) } },
+        title = title?.let {
+            {
+                Text(
+                    text = it,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        },
         text = {
             Text(
                 text = message,
@@ -90,8 +102,7 @@ fun ConfirmDialog(
                     Text(text)
                 }
             }
-        },
-        containerColor = MaterialTheme.colorScheme.surface
+        }
     )
 }
 
@@ -135,12 +146,22 @@ fun InputDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    AlertDialog(
+    TerminalAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(title) },
+        title = {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        },
         text = {
             Column(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 fields.forEachIndexed { index, field ->
@@ -170,8 +191,7 @@ fun InputDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(dismissText) }
-        },
-        containerColor = MaterialTheme.colorScheme.surface
+        }
     )
 }
 
@@ -181,7 +201,7 @@ fun QRCodeDialog(
     onDismiss: () -> Unit
 ) {
     if (bitmap == null) return
-    AlertDialog(
+    TerminalAlertDialog(
         onDismissRequest = onDismiss,
         text = {
             Image(
@@ -194,13 +214,12 @@ fun QRCodeDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) }
-        },
-        containerColor = MaterialTheme.colorScheme.surface
+        }
     )
 }
 
 /**
- * When showRadio is true, displays RadioButton (single selection mode);
+ * When showRadio is true, displays a square terminal radio marker (single selection mode);
  * otherwise, plain clickable list mode.
  * The selectedOption parameter is used to highlight the selected item only when showRadio is true.
  */
@@ -214,9 +233,19 @@ fun <T> SelectListDialog(
     selectedOption: T? = null,
     showRadio: Boolean = false
 ) {
-    AlertDialog(
+    TerminalAlertDialog(
         onDismissRequest = onDismiss,
-        title = title?.let { { Text(it) } },
+        title = title?.let {
+            {
+                Text(
+                    text = it,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        },
         text = {
             LazyColumn {
                 items(options) { option ->
@@ -235,15 +264,25 @@ fun <T> SelectListDialog(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         if (showRadio) {
-                            RadioButton(
-                                selected = isSelected,
-                                onClick = null
+                            Text(
+                                text = if (isSelected) "(●)" else "( )",
+                                color = if (isSelected) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                },
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(end = 8.dp)
                             )
-                            Spacer(modifier = Modifier.width(8.dp))
                         }
                         Text(
                             text = optionText(option),
                             style = MaterialTheme.typography.bodyMedium,
+                            color = if (isSelected && showRadio) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.onSurface
+                            },
                             modifier = Modifier.weight(1f)
                         )
                     }
@@ -255,7 +294,6 @@ fun <T> SelectListDialog(
             TextButton(onClick = onDismiss) {
                 Text(stringResource(R.string.action_cancel))
             }
-        },
-        containerColor = MaterialTheme.colorScheme.surface
+        }
     )
 }

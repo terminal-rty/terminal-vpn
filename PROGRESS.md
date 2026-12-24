@@ -22,9 +22,9 @@
 
 ## Phases
 - [x] **Phase 1 — Plan** (done): plan written, progress file created.
-- [ ] **Phase 2 — Get the source**: install `git` locally; download v2rayNG v2.3.15 + submodules at their pinned commits; init local git repo; create/connect GitHub repo (user creates empty repo + provides fine-grained PAT scoped to that repo only); push `master`.
-- [ ] **Phase 3 — First unchanged APK build on GitHub**: add a secret-free workflow that runs the upstream build (hevtun compile, libv2ray.aar download, `assembleDebug` or debug-signed release) and uploads an `arm64-v8a` APK artifact; user downloads artifact from Actions and installs it.
-- [ ] **Phase 4 — New UI + branding**:
+- [x] **Phase 2 — Get the source**: install `git` locally; download v2rayNG v2.3.15 + submodules at their pinned commits; init local git repo; create/connect GitHub repo (user creates empty repo + provides fine-grained PAT scoped to that repo only); push `master`.
+- [x] **Phase 3 — First unchanged APK build on GitHub**: add a secret-free workflow that runs the upstream build (hevtun compile, libv2ray.aar download, `assembleDebug` or debug-signed release) and uploads an `arm64-v8a` APK artifact; user downloads artifact from Actions and installs it.
+- [ ] **Phase 4 — New UI + branding** (in progress):
   - Keep ALL networking: Xray-core integration, Android `VpnService`, tun2socks/hev-socks5-tunnel, routing, DNS, config parsing.
   - Keep/verify features: VMess, VLESS (incl. REALITY), Trojan, Shadowsocks, Hysteria2; import from clipboard/QR/subscription + subscription update; server list, delay test (single/all), sort by delay; connect/disconnect; live speed & traffic; logs; per-app proxy; routing rules; DNS settings.
   - Terminal look: monospace font, sharp corners (no rounded cards), ASCII borders, `>` prompts, blinking cursor, status line like `[ CONNECTED ]`.
@@ -39,12 +39,17 @@
 - Keystore/signing credentials (if used): GitHub Secrets only.
 - User's VPN configs: never in repo or CI logs.
 
-## Current status
-- Phase 1 complete.
-- Phase 2 in progress:
-  - Installed `git` 2.53.0 and `gh` 2.46.0 via apt.
-  - Downloaded v2rayNG `2.3.15` (commit `57907cf354d9769200ed4717b4430d605abe0952`) with submodules (`AndroidLibXrayLite` @ 2ffe5f7, `hev-socks5-tunnel` @ c5584fe and nested submodules) into `/tmp/opencode/v2rayNG`, copied source to `/root/projects/termvpn` (removed nested `.git`), initialized local git repo on `master`, commit `83c8c34` "Import v2rayNG 2.3.15 source".
-  - Source has `AGENTS.md` rules (Compose/Material3 app, Kotlin, flavors fdroid/playstore, debug/release).
-  - GitHub not authenticated yet. Waiting for user to run in their Ubuntu terminal:
-    `gh auth login -h github.com -p https -w -s repo,workflow`
-  - After login: `gh repo create termvpn --private --source=. --remote=origin --push` (or similar), then add CI workflow and trigger first build.
+## Current status (resume notes)
+- Phase 1, 2, 3 done.
+  - Repo `terminal-rty/terminal-vpn` (public), branch `master`. Pushed commits: `83c8c34` import, `ccce6cb` progress, `9a0a5c5` CI workflow, `f4610eb` gradle-wrapper.jar. Remote `origin` = https://github.com/terminal-rty/terminal-vpn.git (token from `~/.config/termvpn/gh_token`, never committed).
+  - CI workflow `.github/workflows/build.yml` builds `assemblePlaystoreRelease` signed via secrets (`APP_KEYSTORE_BASE64`, `APP_KEYSTORE_PASSWORD`, `APP_KEYSTORE_ALIAS`, `APP_KEY_PASSWORD`), uploads 4 APK artifacts (`arm64-v8a`, `armeabi-v7a`, `x86_64`, `universal`); `workflow_dispatch` with `release_tag` publishes GitHub Release with APKs + `SHA256SUMS.txt`. AAR `libv2ray.aar` downloaded from `2dust/AndroidLibXrayLite` tag `v26.10.31` (gitlink `2ffe5f79`); NDK injected by sed. Signing key local copy `~/.config/termvpn/android_keystore.jks` + `keystore.env` (outside repo, 600). Verified APK signing cert `CN=Terminal, ...` SHA-256 `d12ab1092ecaffd0cddf325a59bcea59a3815c6976c4737902d5fdfc749c6815`.
+  - First CI run `51585639008` succeeded: all 4 signed APKs built; arm64 APK contains `libgojni.so`, `libhev-socks5-tunnel.so`, `libhevsockstun.so`, `libmmkv.so`.
+- Phase 4 UI work in working tree (not committed yet):
+  - Branding: `applicationId = "com.terminal.vpn"` (namespace stays `com.v2ray.ang`), `app_name` & all `v2rayNG` strings -> `Terminal` in all 10 `values*/strings.xml` locales, `res/xml/shortcuts.xml` targetPackage -> `com.terminal.vpn`, `Utils.isXray()` -> `true` (keeps Xray-core/REALITY/XTLS under new package).
+  - Icons: all `mipmap-*/ic_launcher*.png`, `ic_banner*.png`, `drawable-*/ic_stat_*.png` regenerated as green `>_` terminal prompt glyph on black (Python PIL script `/tmp/opencode/gen_icons.py`); `ic_launcher_background` black; theme window bg dark `#FF000000`.
+  - Font: `res/font/vazir_code_hack.ttf` (Vazir Code Hack, Persian monospace, public domain/Bitstream license) + `licenses/VAZIR_CODE_LICENSE.txt`.
+  - Theme: `ui/compose/Theme.kt` rewritten: Terminal dark (black bg, green #33FF66 text) and light (white bg, dark green text) schemes, all shapes RectangleShape, all typography on Vazir Code monospace, dynamic color disabled, `ThemeManager.setThemeMode` persists `PREF_UI_MODE_NIGHT`, default mode "2" (dark); SettingsActivity default aligned to "2".
+  - New `ui/compose/Terminal.kt`: `TerminalRule`, `BlinkingCursor`, `TerminalPrompt`, `TerminalToggleLabel`, `TerminalSwitch`, `TerminalLogLine`, `TerminalAlertDialog` (sharp border, `>` title, blinking cursor, ASCII rules).
+  - Restyled: `Compose/Components.kt` AppTopBar (`> title █` + divider, all screens inherit), AppListItem checkbox -> `[x]/[ ]`; `MainBottomBar.kt` (`[ CONNECTED ]`/`[ OFFLINE ]` + blinking cursor + `> status`, square FAB, keeps test-current-server click & toggle action); `SnackBar.kt` (rectangle, green border, `> ` prefix, toast bg black in both themes); `Dialog.kt` (all dialogs use `TerminalAlertDialog`, terminal radio list); `SettingsItem.kt` Switch -> `TerminalToggleLabel`; `MainDrawer.kt` (`> TERMINAL █` header, `> ` menu labels); `MainGroupTab.kt` & `MainServerPager.kt` & `MainSubscriptionInfo.kt` rounded clips -> rectangle; `NotificationManager.kt` (title `> name`, content `[ CONNECTED ]`, speed lines `> ...`).
+  - Added keys `terminal_status_connected`/`terminal_status_offline` to all `values*/strings.xml` (untranslatable, English literal).
+- Next: commit UI changes, push, trigger CI (`gh workflow run build.yml` or push), watch run with `GH_TOKEN="$(cat ~/.config/termvpn/gh_token)" gh run view <id> --log-failed`, fix compile errors. Then README.md bilingual rewrite, release run, final test checklist in Persian.

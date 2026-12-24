@@ -18,7 +18,7 @@ import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RectangleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -187,7 +187,7 @@ private fun GroupTabItem(
         modifier = Modifier
             .bringIntoViewRequester(bringIntoView)
             .onSizeChanged { size = it }
-            .clip(CircleShape)
+            .clip(RectangleShape)
             .background(if (selected) colors.primary.copy(alpha = 0.12f) else Color.Transparent)
             .selectable(selected = selected, role = Role.Tab, onClick = onClick)
             .padding(horizontal = 12.dp),
@@ -208,7 +208,7 @@ private fun GroupTabItem(
             Box(
                 modifier = Modifier
                     .defaultMinSize(minWidth = 16.dp, minHeight = 16.dp)
-                    .clip(CircleShape)
+                    .clip(RectangleShape)
                     .background(if (selected) colors.primary else colors.onSurfaceVariant.copy(alpha = 0.55f))
                     .padding(horizontal = 4.dp),
                 contentAlignment = Alignment.Center

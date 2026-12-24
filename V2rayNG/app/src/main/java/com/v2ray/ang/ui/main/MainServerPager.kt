@@ -428,7 +428,7 @@ private fun ServerListItem(
                     Box(
                         Modifier
                             .size(24.dp)
-                            .clip(CircleShape)
+                            .clip(androidx.compose.foundation.shape.RectangleShape)
                             .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)), Alignment.Center
                     ) {
                         Text(row.subscriptionBadge.uppercase(), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)

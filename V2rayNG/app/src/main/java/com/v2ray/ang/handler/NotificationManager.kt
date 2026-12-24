@@ -93,7 +93,8 @@ object NotificationManager {
 
         mBuilder = NotificationCompat.Builder(service, channelId)
             .setSmallIcon(R.drawable.ic_stat_name)
-            .setContentTitle(currentConfig?.remarks ?: service.getString(R.string.app_name))
+            .setContentTitle("> " + (currentConfig?.remarks ?: service.getString(R.string.app_name)))
+            .setContentText(service.getString(R.string.terminal_status_connected))
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setOngoing(true)
             .setShowWhen(false)
@@ -146,7 +147,11 @@ object NotificationManager {
         speedNotificationJob?.let {
             it.cancel()
             speedNotificationJob = null
-            updateNotification("", 0, 0)
+            updateNotification(
+                getService()?.getString(R.string.terminal_status_connected).orEmpty(),
+                0,
+                0
+            )
         }
     }
 
@@ -218,7 +223,7 @@ object NotificationManager {
         for (i in n.length..6 step 2) {
             text.append("\t")
         }
-        text.append("•  ${up.toLong().toSpeedString()}↑  ${down.toLong().toSpeedString()}↓\n")
+        text.append("> ${up.toLong().toSpeedString()}↑  ${down.toLong().toSpeedString()}↓\n")
     }
 
     /**
