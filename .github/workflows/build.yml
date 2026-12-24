@@ -1,162 +1,179 @@
-name: Build APK
+name: Build Terminal APK
 
 on:
   workflow_dispatch:
     inputs:
       release_tag:
+        description: "Optional release tag (e.g. v1.0.0). Leave empty to only upload build artifacts."
         required: false
         type: string
   push:
     branches:
       - master
+    tags:
+      - "v*"
 
 permissions:
   contents: write
+
+env:
+  LIBV2RAY_TAG: v26.10.31
+  NDK_VERSION: 30.0.16248370
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v7
-      with:
-        submodules: 'recursive'
-        fetch-depth: '0'
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: '0'
 
-    - name: Setup Android SDK
-      uses: android-actions/setup-android@v4
-      with:
-        log-accepted-android-sdk-licenses: false
-        cmdline-tools-version: '14742923'
-        packages: 'platforms;android-37.0 build-tools;37.0.0 platform-tools'
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          log-accepted-android-sdk-licenses: false
+          cmdline-tools-version: '14742923'
+          packages: 'platforms;android-37.0 build-tools;37.0.0 platform-tools'
 
-    - name: Install NDK
-      run: |
-        echo "y" | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager \
-          --channel=0 \
-          --install "ndk;30.0.16248370"
-        echo "NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370" >> $GITHUB_ENV
-        sed -i '10i\
-        \
-            ndkVersion = "30.0.16248370"' ${{ github.workspace }}/V2rayNG/app/build.gradle.kts
+      - name: Install NDK
+        run: |
+          echo "y" | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            --channel=0 \
+            --install "ndk;${NDK_VERSION}"
+          echo "NDK_HOME=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+          sed -i "/^android {/a\\    ndkVersion = \"${NDK_VERSION}\"" V2rayNG/app/build.gradle.kts
 
-    - name: Restore cached libhevtun
-      id: cache-libhevtun-restore
-      uses: actions/cache/restore@v6
-      with:
-        path: ${{ github.workspace }}/libs
-        key: libhevtun-${{ runner.os }}-${{ env.NDK_HOME }}-${{ hashFiles('.git/modules/hev-socks5-tunnel/HEAD') }}-${{ hashFiles('compile-hevtun.sh') }}
+      - name: Restore cached hev-socks5-tunnel libs
+        id: cache-libhevtun-restore
+        uses: actions/cache/restore@v6
+        with:
+          path: libs
+          key: libhevtun-${{ runner.os }}-${{ env.NDK_VERSION }}-${{ hashFiles('compile-hevtun.sh', 'hev-socks5-tunnel/Android.mk', 'hev-socks5-tunnel/src/**') }}
 
-    - name: Build libhevtun
-      if: steps.cache-libhevtun-restore.outputs.cache-hit != 'true'
-      run: |
-        bash compile-hevtun.sh
-    
-    - name: Save libhevtun
-      if: steps.cache-libhevtun-restore.outputs.cache-hit != 'true'
-      uses: actions/cache/save@v6
-      with:
-        path: ${{ github.workspace }}/libs
-        key: libhevtun-${{ runner.os }}-${{ env.NDK_HOME }}-${{ hashFiles('.git/modules/hev-socks5-tunnel/HEAD') }}-${{ hashFiles('compile-hevtun.sh') }}
+      - name: Build hev-socks5-tunnel
+        if: steps.cache-libhevtun-restore.outputs.cache-hit != 'true'
+        run: bash compile-hevtun.sh
 
-    - name: Copy libhevtun
-      run: |
-        cp -r ${{ github.workspace }}/libs ${{ github.workspace }}/V2rayNG/app
+      - name: Save cached hev-socks5-tunnel libs
+        if: steps.cache-libhevtun-restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: libs
+          key: libhevtun-${{ runner.os }}-${{ env.NDK_VERSION }}-${{ hashFiles('compile-hevtun.sh', 'hev-socks5-tunnel/Android.mk', 'hev-socks5-tunnel/src/**') }}
 
-    - name: Fetch AndroidLibXrayLite tag
-      run: |
-        pushd AndroidLibXrayLite
-        CURRENT_TAG=$(git describe --tags --abbrev=0)
-        echo "Current tag in this repo: $CURRENT_TAG"
-        echo "CURRENT_TAG=$CURRENT_TAG" >> $GITHUB_ENV
-        popd
+      - name: Copy hev-socks5-tunnel libs
+        run: cp -r libs V2rayNG/app/
 
-    - name: Download libv2ray
-      uses: robinraju/release-downloader@v1.13
-      with:
-        repository: '2dust/AndroidLibXrayLite'
-        tag: ${{ env.CURRENT_TAG }}
-        fileName: 'libv2ray.aar'
-        out-file-path: V2rayNG/app/libs/
+      - name: Download libv2ray.aar
+        run: |
+          mkdir -p V2rayNG/app/libs
+          curl -fL --retry 3 -o V2rayNG/app/libs/libv2ray.aar \
+            "https://github.com/2dust/AndroidLibXrayLite/releases/download/${LIBV2RAY_TAG}/libv2ray.aar"
+          ls -l V2rayNG/app/libs/libv2ray.aar
 
-    - name: Setup Java
-      uses: actions/setup-java@v6.1.0
-      with:
-        distribution: 'temurin'
-        java-version: '21'
+      - name: Setup Java
+        uses: actions/setup-java@v6.1.0
+        with:
+          distribution: 'temurin'
+          java-version: '21'
 
-    - name: Decode Keystore
-      uses: timheuer/base64-to-file@v2.0.0
-      id: android_keystore
-      with:
-        fileName: "android_keystore.jks"
-        encodedString: ${{ secrets.APP_KEYSTORE_BASE64 }}
+      - name: Decode keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.APP_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::APP_KEYSTORE_BASE64 secret is missing"
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/android_keystore.jks"
 
-    - name: Build APK
-      run: |
-        cd ${{ github.workspace }}/V2rayNG
-        echo "sdk.dir=${ANDROID_HOME}" > local.properties
-        chmod 755 gradlew
-        ./gradlew licenseFdroidReleaseReport
-        ./gradlew assembleRelease -Pandroid.injected.signing.store.file=${{ steps.android_keystore.outputs.filePath }} -Pandroid.injected.signing.store.password=${{ secrets.APP_KEYSTORE_PASSWORD }} -Pandroid.injected.signing.key.alias=${{ secrets.APP_KEYSTORE_ALIAS }} -Pandroid.injected.signing.key.password=${{ secrets.APP_KEY_PASSWORD }}
-    
-    - name: Upload arm64-v8a APK
-      uses: actions/upload-artifact@v7
-      if: ${{  success() }}
-      with:
-        name: arm64-v8a
-        path: ${{ github.workspace }}/V2rayNG/app/build/outputs/apk/*/release/*arm64-v8a*.apk
+      - name: Build signed release APKs
+        env:
+          KEYSTORE_PATH: ${{ runner.temp }}/android_keystore.jks
+          KEYSTORE_PASSWORD: ${{ secrets.APP_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.APP_KEYSTORE_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.APP_KEY_PASSWORD }}
+        run: |
+          cd V2rayNG
+          echo "sdk.dir=${ANDROID_HOME}" > local.properties
+          chmod 755 gradlew
+          ./gradlew assemblePlaystoreRelease \
+            -Pandroid.injected.signing.store.file="$KEYSTORE_PATH" \
+            -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
 
-    - name: Upload armeabi-v7a APK
-      uses: actions/upload-artifact@v7
-      if: ${{  success() }}
-      with:
-        name: armeabi-v7a
-        path: ${{ github.workspace }}/V2rayNG/app/build/outputs/apk/*/release/*armeabi-v7a*.apk
+      - name: Upload arm64-v8a APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: terminal-arm64-v8a
+          path: V2rayNG/app/build/outputs/apk/playstore/release/*arm64-v8a*.apk
 
-    - name: Upload x86 APK
-      uses: actions/upload-artifact@v7
-      if: ${{  success() }}
-      with:
-        name: x86-apk
-        path: ${{ github.workspace }}/V2rayNG/app/build/outputs/apk/*/release/*x86*.apk
+      - name: Upload armeabi-v7a APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: terminal-armeabi-v7a
+          path: V2rayNG/app/build/outputs/apk/playstore/release/*armeabi-v7a*.apk
 
-    - name: Upload universal APK
-      uses: actions/upload-artifact@v7
-      if: ${{ success() }}
-      with:
-        name: universal-apk
-        path: ${{ github.workspace }}/V2rayNG/app/build/outputs/apk/*/release/*universal*.apk
+      - name: Upload x86_64 APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: terminal-x86_64
+          path: V2rayNG/app/build/outputs/apk/playstore/release/*x86_64*.apk
 
-  sign-and-release:
+      - name: Upload universal APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: terminal-universal
+          path: V2rayNG/app/build/outputs/apk/playstore/release/*universal*.apk
+
+  release:
     needs: build
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
     if: github.event_name == 'workflow_dispatch' && inputs.release_tag != ''
-
     steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
       - name: Download APK artifacts
         uses: actions/download-artifact@v8
         with:
-          path: release
+          path: release-assets
 
-      - name: Sign APK files
+      - name: Prepare release files
         run: |
-          printf '%s' "${{ secrets.GPG_PRIVATE_KEY }}" | gpg --batch --import
-          KEY=$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr:/ {print $10; exit}')
-          mkdir -p release-files
+          mkdir -p dist
+          cp release-assets/terminal-arm64-v8a/*.apk dist/Terminal-${INPUT_TAG}-arm64-v8a.apk
+          cp release-assets/terminal-armeabi-v7a/*.apk dist/Terminal-${INPUT_TAG}-armeabi-v7a.apk
+          cp release-assets/terminal-x86_64/*.apk dist/Terminal-${INPUT_TAG}-x86_64.apk
+          cp release-assets/terminal-universal/*.apk dist/Terminal-${INPUT_TAG}-universal.apk
+          cd dist
+          sha256sum *.apk > SHA256SUMS.txt
+          ls -lh
+        env:
+          INPUT_TAG: ${{ inputs.release_tag }}
 
-          find release -type f -name '*.apk' | while read apk; do
-            cp "$apk" release-files/
-            gpg --batch --yes --local-user "$KEY" --detach-sign --output "release-files/$(basename "$apk").sig" "$apk"
-          done
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.release_tag }}
+        run: |
+          cat > release-notes.md <<'EOF'
+          # Terminal VPN
 
-          gpg --armor --export "$KEY" > release-files/v2rayN-public-key.asc
+          **English:** Signed APK builds of Terminal (based on v2rayNG, GPL-3.0). Pick the APK for your device (`arm64-v8a` for most modern phones, `universal` if unsure). The same signing key is used for every release, so newer versions install over older ones.
 
-      - name: Upload APKs, signatures and public key to release
-        uses: svenstaro/upload-release-action@v2
-        with:
-          file: release-files/*
-          tag: ${{ inputs.release_tag }}
-          file_glob: true
-          prerelease: true
+          **فارسی:** نسخه‌های امضاشدهٔ اپلیکیشن Terminal (بر پایهٔ v2rayNG با پروانهٔ GPL-3.0). فایل مناسب گوشی خود را دانلود کنید (برای بیشتر گوشی‌های اندرویدی `arm64-v8a` و در صورت تردید `universal`). همهٔ نسخه‌ها با یک کلید امضا می‌شوند، پس نسخهٔ جدید روی نسخهٔ قبلی نصب می‌شود.
+
+          - `Terminal-*-arm64-v8a.apk` — ARM 64-bit
+          - `Terminal-*-armeabi-v7a.apk` — ARM 32-bit
+          - `Terminal-*-x86_64.apk` — x86 64-bit (emulators)
+          - `Terminal-*-universal.apk` — all architectures
+          EOF
+          if gh release view "$INPUT_TAG" >/dev/null 2>&1; then
+            gh release upload "$INPUT_TAG" dist/* --clobber
+          else
+            gh release create "$INPUT_TAG" dist/* --title "Terminal $INPUT_TAG" --notes-file release-notes.md
+          fi
