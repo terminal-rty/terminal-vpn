@@ -40,5 +40,11 @@
 - User's VPN configs: never in repo or CI logs.
 
 ## Current status
-- Phase 1 complete. Waiting for user to confirm plan and proceed to Phase 2.
-- Next action (user): create a **private empty** GitHub repository (suggested name `termvpn`) and a fine-grained Personal Access Token with `Contents: Read and write` access to only that repo, then send the repo URL + token (and GitHub username) for Phase 2.
+- Phase 1 complete.
+- Phase 2 in progress:
+  - Installed `git` 2.53.0 and `gh` 2.46.0 via apt.
+  - Downloaded v2rayNG `2.3.15` (commit `57907cf354d9769200ed4717b4430d605abe0952`) with submodules (`AndroidLibXrayLite` @ 2ffe5f7, `hev-socks5-tunnel` @ c5584fe and nested submodules) into `/tmp/opencode/v2rayNG`, copied source to `/root/projects/termvpn` (removed nested `.git`), initialized local git repo on `master`, commit `83c8c34` "Import v2rayNG 2.3.15 source".
+  - Source has `AGENTS.md` rules (Compose/Material3 app, Kotlin, flavors fdroid/playstore, debug/release).
+  - GitHub not authenticated yet. Waiting for user to run in their Ubuntu terminal:
+    `gh auth login -h github.com -p https -w -s repo,workflow`
+  - After login: `gh repo create termvpn --private --source=. --remote=origin --push` (or similar), then add CI workflow and trigger first build.
