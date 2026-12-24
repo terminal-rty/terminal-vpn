@@ -1,7 +1,7 @@
 package com.v2ray.ang.ui.compose
 
 import android.app.Activity
-import android.graphics.ColorDrawable
+import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme

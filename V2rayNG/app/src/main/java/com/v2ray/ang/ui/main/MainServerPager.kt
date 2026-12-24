@@ -357,8 +357,9 @@ private fun ServerListItem(
         null
     }
     // Hoist the repeated style allocation out of the per-row recomposition path.
-    val remarksStyle = remember(MaterialTheme.typography.bodyLarge) {
-        MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Paragraph)
+    val bodyLargeStyle = MaterialTheme.typography.bodyLarge
+    val remarksStyle = remember(bodyLargeStyle) {
+        bodyLargeStyle.copy(lineBreak = LineBreak.Paragraph)
     }
     val indicatorColor = MaterialTheme.colorScheme.primary
     // Draw the selected marker behind the row instead of an IntrinsicSize.Min/fillMaxHeight
