@@ -1,90 +1,105 @@
-# v2rayNG
+# Terminal VPN
 
-A V2Ray client for Android, support [Xray core](https://github.com/XTLS/Xray-core) and [v2fly core](https://github.com/v2fly/v2ray-core)
+<div dir="rtl">
 
-[![API](https://img.shields.io/badge/API-24%2B-yellow.svg?style=flat)](https://developer.android.com/about/versions/lollipop)
-[![Kotlin Version](https://img.shields.io/badge/Kotlin-2.4.0-blue.svg)](https://kotlinlang.org)
-[![GitHub commit activity](https://img.shields.io/github/commit-activity/m/2dust/v2rayNG)](https://github.com/2dust/v2rayNG/commits/master)
-[![CodeFactor](https://www.codefactor.io/repository/github/2dust/v2rayng/badge)](https://www.codefactor.io/repository/github/2dust/v2rayng)
-[![GitHub Releases](https://img.shields.io/github/downloads/2dust/v2rayNG/latest/total?logo=github)](https://github.com/2dust/v2rayNG/releases)
-[![Chat on Telegram](https://img.shields.io/badge/Chat%20on-Telegram-brightgreen.svg)](https://t.me/v2rayn)
+# ترمینال VPN
 
----
+یک کلاینت شخصی VPN و پروکسی برای اندروید با ظاهر ترمینال (فونت مونواسپیس، گوشه‌های تیز، خطوط اسکی‌مانند، نشانگر `>` و وضعیت `[ CONNECTED ]` / `[ OFFLINE ]`)، تم تیره (پس‌زمینه مشکی، متن سبز) و تم روشن (پس‌زمینه سفید، متن سبز)، رابط کاربری انگلیسی و فارسی (راست‌به‌چپ).
 
-## Download / 下载
+این برنامه بر پایه پروژه متن‌باز [v2rayNG](https://github.com/2dust/v2rayNG) نسخه ۲.۳.۱۵ ساخته شده و تحت مجوز GPL-3.0 منتشر می‌شود. هسته Xray-core، سرویس VPN اندروید، tun2socks / hev-socks5-tunnel، مسیریابی، DNS و تحلیل کانفیگ‌ها دست‌نخورده باقی مانده‌اند.
 
-Download the latest release here:
+## دانلود
 
-在这里下载最新版本：
+آخرین نسخه از بخش [Releases](https://github.com/terminal-rty/terminal-vpn/releases) قابل دانلود است:
 
-[https://github.com/2dust/v2rayNG/releases](https://github.com/2dust/v2rayNG/releases)
+- `Terminal-<tag>-arm64-v8a.apk` (پیشنهادی برای اکثر گوشی‌های امروزی)
+- `Terminal-<tag>-armeabi-v7a.apk`
+- `Terminal-<tag>-x86_64.apk`
+- `Terminal-<tag>-universal.apk`
+- `SHA256SUMS.txt` (برای بررسی سلامت فایل‌ها)
 
-> [!TIP]
-> v2rayNG is the mobile version. For the desktop version, please visit the v2rayN \
-> v2rayNG 是手机版，电脑版请访问 v2rayN
->
-> https://github.com/2dust/v2rayN
+شناسه بسته (Package ID): `com.terminal.vpn`
 
----
+## امکانات
 
-### Geoip and Geosite
+- پروتکل‌ها: VMess، VLESS (شامل REALITY و XTLS)، Trojan، Shadowsocks، Hysteria2، WireGuard، SOCKS، HTTP
+- انتقال‌ها: TCP، WebSocket، gRPC، HTTPUpgrade، XHTTP، mKCP
+- امنیت: TLS، Fragment، Mux
+- افزودن سرور از کلیپ‌بورد، بارکد QR، فایل، ورود دستی و اشتراک (Subscription) با به‌روزرسانی خودکار
+- مدیریت سرورها: گروه‌بندی، جستجو، ویرایش، اشتراک‌گذاری، حذف، حذف تکراری‌ها و نامعتبر‌ها
+- تست تاخیر TCP و Real Ping برای یک سرور یا همه سرورها و مرتب‌سازی بر اساس تاخیر
+- اتصال / قطع اتصال، کاشی سریع (Quick Settings Tile)، نمایش زنده سرعت و مصرف ترافیک، گزارش‌ها (Logcat)
+- پروکسی به تفکیک برنامه (Per-app proxy)، قوانین مسیریابی، دور زدن سایت‌های ایران و شبکه محلی (LAN)، DNS سفارشی، به‌روزرسانی فایل‌های Geo
+- تم تیره و روشن، زبان فارسی (راست‌به‌چپ) و انگلیسی، فونت مونواسپیس وزیر کد (Vazir Code)
+- آیکون و نام جدید «Terminal»
 
-- geoip.dat and geosite.dat files are in `Android/data/com.v2ray.ang/files/assets` (path may differ on some Android device)
-- download feature will get enhanced version in this [repo](https://github.com/Loyalsoldier/v2ray-rules-dat) (note: it needs a working proxy)
-- latest official [domain list](https://github.com/Loyalsoldier/v2ray-rules-dat) and [ip list](https://github.com/Loyalsoldier/geoip) can be imported manually
-- possible to use a third-party dat file in the same folder, like [h2y](https://guide.v2fly.org/routing/sitedata.html#%E5%A4%96%E7%BD%AE%E7%9A%84%E5%9F%9F%E5%90%8D%E6%96%87%E4%BB%B6)
+## ساخت
 
-More in our [wiki](https://github.com/2dust/v2rayNG/wiki)
+ساخت APK فقط از طریق GitHub Actions انجام می‌شود (فایل `.github/workflows/build.yml`). این گردش‌کار:
 
-### Geoip 与 Geosite
+1. کتابخانه‌های بومی `libhevtun` و `libv2ray.aar` را آماده می‌کند.
+2. نسخه `assemblePlaystoreRelease` را با کلید امضای ذخیره‌شده در GitHub Secrets امضا می‌کند.
+3. چهار APK (بر اساس معماری) را به‌عنوان خروجی ذخیره می‌کند.
+4. با اجرای دستی گردش‌کار و وارد کردن `release_tag`، فایل‌ها را در GitHub Releases منتشر می‌کند.
 
-- geoip.dat 和 geosite.dat 文件位于 `Android/data/com.v2ray.ang/files/assets`（部分设备路径可能不同）
-- 下载功能将获取该 [仓库](https://github.com/Loyalsoldier/v2ray-rules-dat) 中的增强版本（注意：此功能需要一个可用的代理）
-- 最新官方 [域名列表](https://github.com/Loyalsoldier/v2ray-rules-dat) 和 [IP 列表](https://github.com/Loyalsoldier/geoip) 可手动导入
-- 也可在同一文件夹中使用第三方 dat 文件，例如 [h2y](https://guide.v2fly.org/routing/sitedata.html#%E5%A4%96%E7%BD%AE%E7%9A%84%E5%9F%9F%E5%90%8D%E6%96%87%E4%BB%B6)
+کلید امضا، رمزها و توکن‌ها هرگز در مخزن ذخیره نمی‌شوند.
 
-更多内容请见我们的 [wiki](https://github.com/2dust/v2rayNG/wiki)
+## مجوز و اعتبارها
 
----
+- کد پایه: [v2rayNG](https://github.com/2dust/v2rayNG) اثر 2dust و مشارکت‌کنندگان، مجوز [GPL-3.0](LICENSE)
+- هسته: [Xray-core](https://github.com/XTLS/Xray-core)
+- تونل: [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel)
+- فونت: [Vazir Code](https://github.com/rastikerdar/vazir-code-font) اثر صابر راستی‌کردار (مجوز در `licenses/VAZIR_CODE_LICENSE.txt`)
 
-## Development guide / 开发指南
-
-### Note
-
-- Android project under the V2rayNG folder can be compiled directly in Android Studio, or using the Gradle wrapper. But the v2ray core inside the aar is (probably) outdated.
-- The aar can be compiled from the Golang project [AndroidLibV2rayLite](https://github.com/2dust/AndroidLibV2rayLite) or [AndroidLibXrayLite](https://github.com/2dust/AndroidLibXrayLite). For a quick start, read the guides for [Go Mobile](https://github.com/golang/go/wiki/Mobile) and [Makefiles for Go Developers](https://tutorialedge.net/golang/makefiles-for-go-developers/).
-- v2rayNG can run on Android Emulators. For WSA, VPN permission needs to be granted via `appops set [package name] ACTIVATE_VPN allow`.
-
-### 提示
-
-- V2rayNG 文件夹下的 Android 项目可直接在 Android Studio 中编译，或使用 Gradle wrapper 编译。但 aar 内置的 v2ray core（可能）已过时。
-- aar 可由 Golang 项目 [AndroidLibV2rayLite](https://github.com/2dust/AndroidLibV2rayLite) 或 [AndroidLibXrayLite](https://github.com/2dust/AndroidLibXrayLite) 编译而成。快速入门可参考 [Go Mobile](https://github.com/golang/go/wiki/Mobile) 指南和 [Makefiles for Go Developers](https://tutorialedge.net/golang/makefiles-for-go-developers/)。
-- v2rayNG 可在 Android 模拟器上运行。对于 WSA，需要通过 `appops set [package name] ACTIVATE_VPN allow` 授予 VPN 权限。
+</div>
 
 ---
 
+# Terminal VPN (English)
 
-## GPG Verification / GPG 签名校验
+A personal Android VPN/proxy client with a terminal look: monospace font, sharp corners, ASCII-like rules, `>` prompts, `[ CONNECTED ]` / `[ OFFLINE ]` status, blinking cursor, dark theme (black background, green text) and light theme (white background, green text), with English and Persian (RTL) UI.
 
-Release files are signed with GPG to verify authenticity and integrity, helping prevent mirror, ISP, or CDN hijacking.
+Built on [v2rayNG](https://github.com/2dust/v2rayNG) v2.3.15 (GPL-3.0). Xray-core, Android `VpnService`, tun2socks / hev-socks5-tunnel, routing, DNS, and config parsing are preserved.
 
-发布文件已使用 GPG 签名，可用于校验文件真实性与完整性，预防镜像站、运营商或 CDN 劫持。
+## Download
 
-### Fingerprint / 公钥指纹
+Grab the latest release from [Releases](https://github.com/terminal-rty/terminal-vpn/releases):
 
-```text
-7694 5E9F 3E9A 168F 8070 F195 805D 661C
-134D FAF6 8903 C199 463C 31E5 AE90 3AE0
-```
+- `Terminal-<tag>-arm64-v8a.apk` (recommended for most modern phones)
+- `Terminal-<tag>-armeabi-v7a.apk`
+- `Terminal-<tag>-x86_64.apk`
+- `Terminal-<tag>-universal.apk`
+- `SHA256SUMS.txt`
 
----
+Package ID: `com.terminal.vpn`
 
-## Community / 社区
+## Features
 
-Telegram Group / Telegram 群组：
+- Protocols: VMess, VLESS (with REALITY and XTLS), Trojan, Shadowsocks, Hysteria2, WireGuard, SOCKS, HTTP
+- Transports: TCP, WebSocket, gRPC, HTTPUpgrade, XHTTP, mKCP
+- TLS, Fragment, Mux
+- Import via clipboard, QR code, file, manual entry, and subscriptions with auto-update
+- Server management: groups, search, edit, share, delete, remove duplicates/invalid
+- TCP delay and Real Ping tests for one or all servers, sort by delay
+- Connect/disconnect, Quick Settings tile, live speed and traffic counters, logs (Logcat)
+- Per-app proxy, routing rules, bypass Iran sites and LAN, custom DNS, geo file updates
+- Dark and light themes, Persian (RTL) and English, Vazir Code monospace font
+- New "Terminal" name and icon
 
-[https://t.me/v2rayN](https://t.me/v2rayN)
+## Build
 
-Telegram Channel / Telegram 频道：
+APKs are built only on GitHub Actions (`.github/workflows/build.yml`). The workflow:
 
-[https://t.me/github_2dust](https://t.me/github_2dust)
+1. Prepares the native `libhevtun` and `libv2ray.aar` libraries.
+2. Builds and signs `assemblePlaystoreRelease` using the keystore stored in GitHub Secrets.
+3. Uploads the four ABI APKs as artifacts.
+4. When run manually with a `release_tag` input, publishes the APKs and `SHA256SUMS.txt` to GitHub Releases.
+
+Signing keys, passwords, and tokens are never committed to the repository.
+
+## License and credits
+
+- Based on [v2rayNG](https://github.com/2dust/v2rayNG) by 2dust and contributors, licensed under [GPL-3.0](LICENSE)
+- Core: [Xray-core](https://github.com/XTLS/Xray-core)
+- Tunnel: [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel)
+- Font: [Vazir Code](https://github.com/rastikerdar/vazir-code-font) by Saber Rastikerdar (license in `licenses/VAZIR_CODE_LICENSE.txt`)

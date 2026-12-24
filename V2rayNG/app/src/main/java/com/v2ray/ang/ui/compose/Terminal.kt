@@ -4,7 +4,7 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.keyframes
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -66,17 +66,10 @@ fun BlinkingCursor(
     val transition = rememberInfiniteTransition(label = "terminal_cursor")
     val alpha by transition.animateFloat(
         initialValue = 1f,
-        targetValue = 1f,
+        targetValue = 0f,
         animationSpec = infiniteRepeatable(
-            animation = keyframes {
-                durationMillis = 1060
-                1f at 0
-                1f at 529
-                0f at 530
-                0f at 1059
-            },
-            repeatMode = RepeatMode.Restart,
-            initialStartOffset = androidx.compose.animation.core.StartOffset(0)
+            animation = tween(durationMillis = 530, easing = LinearEasing),
+            repeatMode = RepeatMode.Reverse
         ),
         label = "terminal_cursor_alpha"
     )
