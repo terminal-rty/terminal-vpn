@@ -19,6 +19,7 @@ permissions:
 
 env:
   CORE_ZIP_URL: https://raw.githubusercontent.com/2dust/v2rayN-core-bin/5c92230b526c3e4471afb0555501b4143b1a75da/v2rayN-windows-64.zip
+  CORE_ZIP_COMMIT: 5c92230b526c3e4471afb0555501b4143b1a75da
   CORE_ZIP_SHA256: 09da5f44edf2411d56aa997aab354ab4aa61367b24947e45486bf12610feeefd
 
 jobs:
@@ -44,7 +45,26 @@ jobs:
           "VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
           $coreZip = Join-Path $env:RUNNER_TEMP 'core.zip'
-          Invoke-WebRequest -Uri $env:CORE_ZIP_URL -OutFile $coreZip -UseBasicParsing
+          $coreUrls = @(
+            $env:CORE_ZIP_URL,
+            "https://github.com/2dust/v2rayN-core-bin/raw/$env:CORE_ZIP_COMMIT/v2rayN-windows-64.zip"
+          )
+          $downloaded = $false
+          foreach ($url in $coreUrls) {
+            foreach ($attempt in 1..6) {
+              try {
+                if (Test-Path $coreZip) { Remove-Item $coreZip -Force }
+                Invoke-WebRequest -Uri $url -OutFile $coreZip -UseBasicParsing -Headers @{ 'User-Agent' = 'Terminal-Windows-CI' }
+                $downloaded = $true
+                break
+              } catch {
+                Write-Host "Core download attempt $attempt failed from ${url}: $($_.Exception.Message)"
+                if ($attempt -lt 6) { Start-Sleep -Seconds (5 * $attempt) }
+              }
+            }
+            if ($downloaded) { break }
+          }
+          if (-not $downloaded) { throw 'Failed to download the Windows core bundle after retries.' }
           $hash = (Get-FileHash $coreZip -Algorithm SHA256).Hash.ToLowerInvariant()
           if ($hash -ne $env:CORE_ZIP_SHA256) { throw "Core bundle hash mismatch: $hash" }
           Expand-Archive -Path $coreZip -DestinationPath (Join-Path $env:RUNNER_TEMP 'core') -Force
