@@ -67,3 +67,10 @@ V2rayNG/app/google-services.json
 # Ignore OS-specific files
 Thumbs.db
 .DS_Store
+
+# Windows desktop build outputs and local dependencies
+Desktop/**/bin/
+Desktop/**/obj/
+Desktop/.vs/
+Desktop/.idea/
+Desktop/v2rayN.Desktop/*.user

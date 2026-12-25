@@ -1,0 +1,195 @@
+name: Build Terminal for Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Optional release tag (e.g. windows-v1.0.0). Leave empty to only upload build artifacts."
+        required: false
+        type: string
+  push:
+    branches:
+      - master
+    paths:
+      - 'Desktop/**'
+      - '.github/workflows/windows.yml'
+
+permissions:
+  contents: write
+
+env:
+  CORE_ZIP_URL: https://raw.githubusercontent.com/2dust/v2rayN-core-bin/5c92230b526c3e4471afb0555501b4143b1a75da/v2rayN-windows-64.zip
+  CORE_ZIP_SHA256: 09da5f44edf2411d56aa997aab354ab4aa61367b24947e45486bf12610feeefd
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Resolve version and download core bundle
+        shell: pwsh
+        run: |
+          [xml]$props = Get-Content 'Desktop/Directory.Build.props'
+          $version = ($props.Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1)
+          $version = "$version".Trim()
+          if (-not $version) { throw 'Version not found in Desktop/Directory.Build.props' }
+          "VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+          $coreZip = Join-Path $env:RUNNER_TEMP 'core.zip'
+          Invoke-WebRequest -Uri $env:CORE_ZIP_URL -OutFile $coreZip -UseBasicParsing
+          $hash = (Get-FileHash $coreZip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($hash -ne $env:CORE_ZIP_SHA256) { throw "Core bundle hash mismatch: $hash" }
+          Expand-Archive -Path $coreZip -DestinationPath (Join-Path $env:RUNNER_TEMP 'core') -Force
+
+      - name: Publish Terminal
+        shell: pwsh
+        run: |
+          dotnet publish Desktop/v2rayN.Desktop/v2rayN.Desktop.csproj -c Release -r win-x64 --self-contained true -p:EnableWindowsTargeting=true -o publish
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Merge Windows core bundle
+        shell: pwsh
+        run: |
+          Get-ChildItem 'publish' -Recurse -Filter '*.pdb' | Remove-Item -Force -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Force -Path 'publish/bin' | Out-Null
+          $coreBin = Join-Path $env:RUNNER_TEMP 'core/v2rayN-windows-64/bin'
+          Copy-Item -Path (Join-Path $coreBin '*') -Destination 'publish/bin' -Recurse -Force
+          Copy-Item 'Desktop/LICENSE' 'publish/LICENSE' -Force
+          Copy-Item 'Desktop/NOTICE.md' 'publish/NOTICE.md' -Force
+          Copy-Item 'Desktop/FONT-LICENSES.md' 'publish/FONT-LICENSES.md' -Force
+
+          foreach ($required in @(
+            'publish/Terminal.exe',
+            'publish/bin/xray/xray.exe',
+            'publish/bin/sing_box/sing-box.exe',
+            'publish/bin/mihomo/mihomo.exe',
+            'publish/bin/xray/wintun.dll',
+            'publish/bin/geoip.dat',
+            'publish/bin/geosite.dat'
+          )) {
+            if (-not (Test-Path $required)) { throw "Missing required file: $required" }
+          }
+          Get-ChildItem 'publish' | Format-Table Name, Length
+
+      - name: Sign Terminal.exe (optional)
+        shell: pwsh
+        env:
+          CERT_PFX_BASE64: ${{ secrets.WINDOWS_CERT_PFX_BASE64 }}
+          CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:CERT_PFX_BASE64)) {
+            Write-Host 'No Windows signing certificate configured; skipping Authenticode signing.'
+            exit 0
+          }
+          if ([string]::IsNullOrWhiteSpace($env:CERT_PASSWORD)) { throw 'WINDOWS_CERT_PASSWORD secret is missing.' }
+          $pfx = Join-Path $env:RUNNER_TEMP 'terminal-signing.pfx'
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:CERT_PFX_BASE64))
+          $signtool = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin' -Filter signtool.exe -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match '\\x64\\' } | Sort-Object FullName -Descending | Select-Object -First 1
+          if (-not $signtool) { throw 'signtool.exe was not found in the Windows SDK.' }
+          & $signtool.FullName sign /f $pfx /p $env:CERT_PASSWORD /fd sha256 /tr http://timestamp.digicert.com /td sha256 'publish\Terminal.exe'
+          $code = $LASTEXITCODE
+          Remove-Item $pfx -Force -ErrorAction SilentlyContinue
+          if ($code -ne 0) { exit $code }
+
+      - name: Build portable ZIP and installer
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path 'dist' | Out-Null
+          $zip = "dist/Terminal-$($env:VERSION)-windows-x64.zip"
+          Compress-Archive -Path 'publish\*' -DestinationPath $zip -CompressionLevel Optimal -Force
+
+          choco install innosetup -y --no-progress
+          $iscc = @('C:\Program Files (x86)\Inno Setup 6\ISCC.exe', 'C:\Program Files\Inno Setup 6\ISCC.exe') | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) { $iscc = (Get-ChildItem 'C:\Program Files*\Inno Setup*\ISCC.exe' -ErrorAction SilentlyContinue | Select-Object -First 1).FullName }
+          if (-not $iscc) { throw 'ISCC.exe not found after installing Inno Setup.' }
+
+          $env:TERMINAL_APP_NAME = 'Terminal'
+          $env:TERMINAL_VERSION = $env:VERSION
+          $env:TERMINAL_PUBLISH_DIR = (Resolve-Path 'publish').Path
+          $env:TERMINAL_OUTPUT_DIR = (Resolve-Path 'dist').Path
+          $env:TERMINAL_ICON = (Resolve-Path 'Desktop/v2rayN.Desktop/Assets/Terminal.ico').Path
+          $env:TERMINAL_LICENSE = (Resolve-Path 'Desktop/LICENSE').Path
+
+          & $iscc (Resolve-Path 'Desktop/installer/Terminal.iss').Path
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Sign installer (optional)
+        shell: pwsh
+        env:
+          CERT_PFX_BASE64: ${{ secrets.WINDOWS_CERT_PFX_BASE64 }}
+          CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:CERT_PFX_BASE64)) {
+            Write-Host 'No Windows signing certificate configured; skipping installer signing.'
+            exit 0
+          }
+          if ([string]::IsNullOrWhiteSpace($env:CERT_PASSWORD)) { throw 'WINDOWS_CERT_PASSWORD secret is missing.' }
+          $installer = "dist\Terminal-Setup-$($env:VERSION)-x64.exe"
+          if (-not (Test-Path $installer)) { throw "Installer not found: $installer" }
+          $pfx = Join-Path $env:RUNNER_TEMP 'terminal-signing.pfx'
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:CERT_PFX_BASE64))
+          $signtool = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin' -Filter signtool.exe -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match '\\x64\\' } | Sort-Object FullName -Descending | Select-Object -First 1
+          if (-not $signtool) { throw 'signtool.exe was not found in the Windows SDK.' }
+          & $signtool.FullName sign /f $pfx /p $env:CERT_PASSWORD /fd sha256 /tr http://timestamp.digicert.com /td sha256 $installer
+          $code = $LASTEXITCODE
+          Remove-Item $pfx -Force -ErrorAction SilentlyContinue
+          if ($code -ne 0) { exit $code }
+
+      - name: Generate checksums
+        shell: pwsh
+        run: |
+          $lines = Get-ChildItem 'dist' -File | Sort-Object Name | ForEach-Object {
+            $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$h  $($_.Name)"
+          }
+          $lines | Set-Content 'dist/SHA256SUMS.txt' -Encoding ascii
+          Get-ChildItem 'dist' | Format-Table Name, Length
+          Get-Content 'dist/SHA256SUMS.txt'
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: terminal-windows-x64
+          path: dist/*
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' && inputs.release_tag != ''
+    steps:
+      - name: Download Windows artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: terminal-windows-x64
+          path: dist
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          INPUT_TAG: ${{ inputs.release_tag }}
+        run: |
+          cat > release-notes.md <<'RELEASE_NOTES'
+          # Terminal for Windows
+
+          **English:** Terminal VPN client for Windows x64 (based on v2rayN, GPL-3.0). Use `Terminal-Setup-*-x64.exe` for normal installation, or extract the portable `.zip` and run `Terminal.exe`. These builds are unsigned unless the repository signing secrets are configured, so Windows SmartScreen may show a warning (More info -> Run anyway).
+
+          **فارسی:** کلاینت VPN ترمینال برای ویندوز ۶۴ بیتی (بر پایه v2rayN با پروانه GPL-3.0). برای نصب معمولی فایل `Terminal-Setup-*-x64.exe` را اجرا کنید، یا نسخه پرتابل `.zip` را استخراج کرده و `Terminal.exe` را اجرا کنید. این فایل‌ها تا زمانی که کلید امضای مخزن تنظیم نشده باشد بدون امضای دیجیتال هستند، بنابراین ممکن است ویندوز هشدار SmartScreen را نشان دهد (More info → Run anyway).
+
+          - `Terminal-Setup-*-x64.exe` — Windows x64 installer
+          - `Terminal-*-windows-x64.zip` — portable Windows x64 build
+          - `SHA256SUMS.txt` — SHA-256 checksums
+          RELEASE_NOTES
+          if gh release view "$INPUT_TAG" >/dev/null 2>&1; then
+            gh release upload "$INPUT_TAG" dist/* --clobber
+          else
+            gh release create "$INPUT_TAG" dist/* --title "Terminal for Windows $INPUT_TAG" --notes-file release-notes.md
+          fi

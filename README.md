@@ -4,23 +4,43 @@
 
 # ترمینال VPN
 
-یک کلاینت شخصی VPN و پروکسی برای اندروید با ظاهر ترمینال (فونت مونواسپیس، گوشه‌های تیز، خطوط اسکی‌مانند، نشانگر `>` و وضعیت `[ CONNECTED ]` / `[ OFFLINE ]`)، تم تیره (پس‌زمینه مشکی، متن سبز) و تم روشن (پس‌زمینه سفید، متن سبز)، رابط کاربری انگلیسی و فارسی (راست‌به‌چپ).
+یک کلاینت شخصی VPN و پروکسی برای اندروید و ویندوز با ظاهر ترمینال (فونت مونواسپیس، گوشه‌های تیز، خطوط اسکی‌مانند، نشانگر `>` و وضعیت `[ CONNECTED ]` / `[ OFFLINE ]`)، تم تیره (پس‌زمینه مشکی، متن سبز) و تم روشن (پس‌زمینه سفید، متن سبز)، رابط کاربری انگلیسی و فارسی (راست‌به‌چپ).
 
-این برنامه بر پایه پروژه متن‌باز [v2rayNG](https://github.com/2dust/v2rayNG) نسخه ۲.۳.۱۵ ساخته شده و تحت مجوز GPL-3.0 منتشر می‌شود. هسته Xray-core، سرویس VPN اندروید، tun2socks / hev-socks5-tunnel، مسیریابی، DNS و تحلیل کانفیگ‌ها دست‌نخورده باقی مانده‌اند.
+نسخه اندروید بر پایه پروژه متن‌باز [v2rayNG](https://github.com/2dust/v2rayNG) نسخه ۲.۳.۱۵ و نسخه ویندوز بر پایه [v2rayN](https://github.com/2dust/v2rayN) دسکتاپ نسخه ۷.۲۵.۶ ساخته شده و هر دو تحت مجوز GPL-3.0 منتشر می‌شوند. هسته Xray-core، سرویس VPN اندروید، tun2socks / hev-socks5-tunnel، مسیریابی، DNS و تحلیل کانفیگ‌ها دست‌نخورده باقی مانده‌اند.
 
 ## دانلود
 
-آخرین نسخه از بخش [Releases](https://github.com/terminal-rty/terminal-vpn/releases) قابل دانلود است:
+### اندروید
+آخرین نسخه اندروید: [v1.0.2](https://github.com/terminal-rty/terminal-vpn/releases/tag/v1.0.2)
 
-- `Terminal-<tag>-arm64-v8a.apk` (پیشنهادی برای اکثر گوشی‌های امروزی)
-- `Terminal-<tag>-armeabi-v7a.apk`
-- `Terminal-<tag>-x86_64.apk`
-- `Terminal-<tag>-universal.apk`
+- `Terminal-v1.0.2-arm64-v8a.apk` (پیشنهادی برای اکثر گوشی‌های امروزی)
+- `Terminal-v1.0.2-armeabi-v7a.apk`
+- `Terminal-v1.0.2-x86_64.apk`
+- `Terminal-v1.0.2-universal.apk`
 - `SHA256SUMS.txt` (برای بررسی سلامت فایل‌ها)
 
 شناسه بسته (Package ID): `com.terminal.vpn`
 
-## امکانات
+### ویندوز (۶۴ بیتی)
+نسخه ویندوز: [windows-v1.0.0](https://github.com/terminal-rty/terminal-vpn/releases/tag/windows-v1.0.0)
+
+- `Terminal-Setup-1.0.0-x64.exe` — نصب‌کننده ویندوز (پیشنهادی)
+- `Terminal-1.0.0-windows-x64.zip` — نسخه پرتابل (استخراج و اجرای `Terminal.exe`)
+- `SHA256SUMS.txt` (برای بررسی سلامت فایل‌ها)
+
+> فایل‌های ویندوز در حال حاضر امضای دیجیتال (Authenticode) ندارند؛ بنابراین ویندوز ممکن است هشدار SmartScreen نشان دهد. برای اجرا روی `More info` و سپس `Run anyway` بزنید. اگر کلید امضا موجود باشد، با تنظیم Secrets در GitHub Actions به‌صورت خودکار امضا می‌شوند.
+
+## ویندوز
+
+- کلاینت کامل دسکتاپ شبیه v2rayN با هسته‌های Xray-core، sing-box و mihomo (Clash Meta)
+- افزودن سرور از کلیپ‌بورد، بارکد QR یا تصویر، ورود دستی، وارد کردن کانفیگ و اشتراک (Subscription) با به‌روزرسانی خودکار
+- تست تأخیر TCP/Real Ping و سرعت برای یک یا همه سرورها، مرتب‌سازی، گروه‌بندی و مدیریت سرورها
+- پروکسی سیستم ویندوز، حالت TUN، مسیریابی، DNS، به‌روزرسانی فایل‌های Geo و هات‌کی جهانی
+- تم تیره (مشکی/سبز) و روشن (سفید/سبز)، گوشه‌های تیز، فونت وزیر کد، نشانگر چشمک‌زن و وضعیت `[ CONNECTED ]` / `[ OFFLINE ]`
+- رابط فارسی (راست‌به‌چپ) و انگلیسی: از دکمه سه‌نقطه کنار نوار ابزار، بخش تنظیمات تم/فونت/زبان را باز کنید؛ پس از تغییر زبان، برنامه را دوباره اجرا کنید.
+- محل داده‌ها: کنار فایل اجرایی (نسخه پرتابل)، یا در `%LOCALAPPDATA%\Terminal` وقتی پوشه نصب قابل نوشتن نباشد (نصب در Program Files).
+
+## امکانات اندروید
 
 - پروتکل‌ها: VMess، VLESS (شامل REALITY و XTLS)، Trojan، Shadowsocks، Hysteria2، WireGuard، SOCKS، HTTP
 - انتقال‌ها: TCP، WebSocket، gRPC، HTTPUpgrade، XHTTP، mKCP
@@ -35,19 +55,18 @@
 
 ## ساخت
 
-ساخت APK فقط از طریق GitHub Actions انجام می‌شود (فایل `.github/workflows/build.yml`). این گردش‌کار:
-
-1. کتابخانه‌های بومی `libhevtun` و `libv2ray.aar` را آماده می‌کند.
-2. نسخه `assemblePlaystoreRelease` را با کلید امضای ذخیره‌شده در GitHub Secrets امضا می‌کند.
-3. چهار APK (بر اساس معماری) را به‌عنوان خروجی ذخیره می‌کند.
-4. با اجرای دستی گردش‌کار و وارد کردن `release_tag`، فایل‌ها را در GitHub Releases منتشر می‌کند.
+- **اندروید:** فایل `.github/workflows/build.yml` — آماده‌سازی `libhevtun` و `libv2ray.aar`، ساخت و امضای `assemblePlaystoreRelease`، آپلود چهار APK و انتشار در GitHub Releases با ورودی `release_tag`.
+- **ویندوز:** فایل `.github/workflows/windows.yml` — نصب .NET 10، انتشار self-contained برای `win-x64`، دانلود و بررسی SHA-256 بسته هسته‌های ویندوز از `2dust/v2rayN-core-bin` (نسخه ثابت `5c92230`)، ساخت فایل ZIP پرتابل و نصب‌کننده Inno Setup، تولید `SHA256SUMS.txt` و انتشار در GitHub Releases با ورودی `release_tag`.
+- امضای اختیاری ویندوز با Secrets های `WINDOWS_CERT_PFX_BASE64` و `WINDOWS_CERT_PASSWORD` انجام می‌شود؛ در صورت نبودن آن‌ها خروجی‌ها بدون امضا ساخته می‌شوند.
 
 کلید امضا، رمزها و توکن‌ها هرگز در مخزن ذخیره نمی‌شوند.
 
 ## مجوز و اعتبارها
 
-- کد پایه: [v2rayNG](https://github.com/2dust/v2rayNG) اثر 2dust و مشارکت‌کنندگان، مجوز [GPL-3.0](LICENSE)
-- هسته: [Xray-core](https://github.com/XTLS/Xray-core)
+- کد پایه اندروید: [v2rayNG](https://github.com/2dust/v2rayNG) اثر 2dust و مشارکت‌کنندگان، مجوز [GPL-3.0](LICENSE)
+- کد پایه ویندوز: [v2rayN](https://github.com/2dust/v2rayN) نسخه ۷.۲۵.۶ اثر 2dust و مشارکت‌کنندگان، مجوز [GPL-3.0](Desktop/LICENSE)
+- هسته‌ها: [Xray-core](https://github.com/XTLS/Xray-core)، [sing-box](https://github.com/SagerNet/sing-box)، [mihomo](https://github.com/MetaCubeX/mihomo)
+- کتابخانه‌ها و جزئیات ویندوز: [Desktop/NOTICE.md](Desktop/NOTICE.md)
 - تونل: [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel)
 - فونت: [Vazir Code](https://github.com/rastikerdar/vazir-code-font) اثر صابر راستی‌کردار (مجوز در `licenses/VAZIR_CODE_LICENSE.txt`)
 
@@ -57,23 +76,43 @@
 
 # Terminal VPN (English)
 
-A personal Android VPN/proxy client with a terminal look: monospace font, sharp corners, ASCII-like rules, `>` prompts, `[ CONNECTED ]` / `[ OFFLINE ]` status, blinking cursor, dark theme (black background, green text) and light theme (white background, green text), with English and Persian (RTL) UI.
+A personal Android and Windows VPN/proxy client with a terminal look: monospace font, sharp corners, ASCII-like rules, `>` prompts, `[ CONNECTED ]` / `[ OFFLINE ]` status, blinking cursor, dark theme (black background, green text) and light theme (white background, green text), with English and Persian (RTL) UI.
 
-Built on [v2rayNG](https://github.com/2dust/v2rayNG) v2.3.15 (GPL-3.0). Xray-core, Android `VpnService`, tun2socks / hev-socks5-tunnel, routing, DNS, and config parsing are preserved.
+The Android app is built on [v2rayNG](https://github.com/2dust/v2rayNG) v2.3.15 and the Windows desktop client is built on [v2rayN](https://github.com/2dust/v2rayN) Desktop v7.25.6; both are released under GPL-3.0. Xray-core, Android `VpnService`, tun2socks / hev-socks5-tunnel, routing, DNS, and config parsing are preserved.
 
 ## Download
 
-Grab the latest release from [Releases](https://github.com/terminal-rty/terminal-vpn/releases):
+### Android
+Latest Android release: [v1.0.2](https://github.com/terminal-rty/terminal-vpn/releases/tag/v1.0.2)
 
-- `Terminal-<tag>-arm64-v8a.apk` (recommended for most modern phones)
-- `Terminal-<tag>-armeabi-v7a.apk`
-- `Terminal-<tag>-x86_64.apk`
-- `Terminal-<tag>-universal.apk`
+- `Terminal-v1.0.2-arm64-v8a.apk` (recommended for most modern phones)
+- `Terminal-v1.0.2-armeabi-v7a.apk`
+- `Terminal-v1.0.2-x86_64.apk`
+- `Terminal-v1.0.2-universal.apk`
 - `SHA256SUMS.txt`
 
 Package ID: `com.terminal.vpn`
 
-## Features
+### Windows (64-bit)
+Windows release: [windows-v1.0.0](https://github.com/terminal-rty/terminal-vpn/releases/tag/windows-v1.0.0)
+
+- `Terminal-Setup-1.0.0-x64.exe` — Windows installer (recommended)
+- `Terminal-1.0.0-windows-x64.zip` — portable build (extract and run `Terminal.exe`)
+- `SHA256SUMS.txt`
+
+> The Windows executables are currently unsigned (no Authenticode certificate), so SmartScreen may warn you. Click `More info` then `Run anyway`. If a signing certificate is added through the optional GitHub Actions secrets, builds are signed automatically.
+
+## Windows
+
+- Full desktop client modeled on v2rayN with Xray-core, sing-box, and mihomo (Clash Meta) cores
+- Import servers from clipboard, QR code, or image; manual entry; import configs and subscriptions with auto-update
+- TCP/Real Ping and speed tests for one or all servers, sorting, grouping, and server management
+- Windows system proxy, TUN mode, routing, DNS, geo file updates, and global hotkeys
+- Dark (black/green) and light (white/green) themes, sharp corners, Vazir Code monospace font, blinking cursor, and `[ CONNECTED ]` / `[ OFFLINE ]` status
+- English and Persian (RTL) UI: open the settings menu (three-dot button next to the toolbar) to change theme/font/language. Restart the app after changing the language.
+- Data location: next to the executable for the portable build, or `%LOCALAPPDATA%\Terminal` when the install folder is not writable (Program Files installation).
+
+## Android features
 
 - Protocols: VMess, VLESS (with REALITY and XTLS), Trojan, Shadowsocks, Hysteria2, WireGuard, SOCKS, HTTP
 - Transports: TCP, WebSocket, gRPC, HTTPUpgrade, XHTTP, mKCP
@@ -88,18 +127,17 @@ Package ID: `com.terminal.vpn`
 
 ## Build
 
-APKs are built only on GitHub Actions (`.github/workflows/build.yml`). The workflow:
-
-1. Prepares the native `libhevtun` and `libv2ray.aar` libraries.
-2. Builds and signs `assemblePlaystoreRelease` using the keystore stored in GitHub Secrets.
-3. Uploads the four ABI APKs as artifacts.
-4. When run manually with a `release_tag` input, publishes the APKs and `SHA256SUMS.txt` to GitHub Releases.
+- **Android:** `.github/workflows/build.yml` prepares `libhevtun` and `libv2ray.aar`, builds and signs `assemblePlaystoreRelease`, uploads the four ABI APKs, and publishes them to GitHub Releases when run manually with `release_tag`.
+- **Windows:** `.github/workflows/windows.yml` sets up .NET 10, publishes a self-contained `win-x64` build, downloads and SHA-256 verifies the Windows core bundle from `2dust/v2rayN-core-bin` (pinned commit `5c92230`), builds the portable ZIP and Inno Setup installer, writes `SHA256SUMS.txt`, and publishes to GitHub Releases when run manually with `release_tag`.
+- Optional Windows Authenticode signing uses the `WINDOWS_CERT_PFX_BASE64` and `WINDOWS_CERT_PASSWORD` GitHub Actions secrets; without them, artifacts are built unsigned.
 
 Signing keys, passwords, and tokens are never committed to the repository.
 
 ## License and credits
 
-- Based on [v2rayNG](https://github.com/2dust/v2rayNG) by 2dust and contributors, licensed under [GPL-3.0](LICENSE)
-- Core: [Xray-core](https://github.com/XTLS/Xray-core)
+- Android base: [v2rayNG](https://github.com/2dust/v2rayNG) by 2dust and contributors, licensed under [GPL-3.0](LICENSE)
+- Windows base: [v2rayN](https://github.com/2dust/v2rayN) v7.25.6 by 2dust and contributors, licensed under [GPL-3.0](Desktop/LICENSE)
+- Cores: [Xray-core](https://github.com/XTLS/Xray-core), [sing-box](https://github.com/SagerNet/sing-box), [mihomo](https://github.com/MetaCubeX/mihomo)
+- Windows libraries and notices: [Desktop/NOTICE.md](Desktop/NOTICE.md)
 - Tunnel: [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel)
 - Font: [Vazir Code](https://github.com/rastikerdar/vazir-code-font) by Saber Rastikerdar (license in `licenses/VAZIR_CODE_LICENSE.txt`)
