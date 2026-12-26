@@ -1,6 +1,5 @@
 package com.v2ray.ang.ui.compose
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -11,12 +10,12 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
-import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarVisuals
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -28,7 +27,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -174,13 +172,12 @@ fun AppSnackbarHost(
             modifier = Modifier.fillMaxSize()
         ) { data ->
             val type = (data.visuals as? AppSnackbarVisuals)?.type ?: ToastType.NORMAL
-
-            val isDark = LocalDarkTheme.current
-            val bgColor = when (type) {
-                ToastType.NORMAL -> if (isDark) toastNormalBgDark else toastNormalBgLight
-                ToastType.SUCCESS -> toastSuccessBg
-                ToastType.ERROR -> toastErrorBg
-                ToastType.INFO -> toastInfoBg
+            val glass = LocalGlassColors.current
+            val contentColor = when (type) {
+                ToastType.SUCCESS -> MaterialTheme.colorScheme.primary
+                ToastType.ERROR -> MaterialTheme.colorScheme.error
+                ToastType.INFO -> MaterialTheme.colorScheme.secondary
+                ToastType.NORMAL -> MaterialTheme.colorScheme.onSurface
             }
 
             Box(
@@ -189,14 +186,14 @@ fun AppSnackbarHost(
                     .padding(bottom = ToastBottomOffset + navigationBarHeight),
                 contentAlignment = Alignment.BottomCenter
             ) {
-                Surface(
+                GlassPanel(
                     modifier = Modifier
                         .wrapContentWidth()
                         .widthIn(max = maxSnackbarWidth),
-                    shape = RectangleShape,
-                    color = bgColor,
-                    border = BorderStroke(1.dp, toastTextColor.copy(alpha = 0.7f)),
-                    shadowElevation = 0.dp,
+                    shape = RoundedCornerShape(20.dp),
+                    brush = glass.dialogBrush,
+                    borderColor = contentColor.copy(alpha = 0.55f),
+                    shadowElevation = 16.dp,
                 ) {
                     Row(
                         modifier = Modifier.padding(
@@ -208,8 +205,8 @@ fun AppSnackbarHost(
                     ) {
                         Text(
                             text = "> ${data.visuals.message}",
-                            color = toastTextColor,
-                            fontSize = 14.sp,
+                            color = contentColor,
+                            style = MaterialTheme.typography.bodyMedium,
                             maxLines = ToastMaxLines,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.wrapContentWidth()

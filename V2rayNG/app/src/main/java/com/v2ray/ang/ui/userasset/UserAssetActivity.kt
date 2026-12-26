@@ -59,6 +59,7 @@ import com.v2ray.ang.ui.compose.AppDropdownMenuItems
 import com.v2ray.ang.ui.compose.AppTopBar
 import com.v2ray.ang.ui.compose.DeleteConfirmDialog
 import com.v2ray.ang.ui.compose.ItemDivider
+import com.v2ray.ang.ui.compose.LocalGlassColors
 import com.v2ray.ang.ui.compose.NavigationBarsBottomPadding
 import com.v2ray.ang.ui.compose.SettingsListItem
 import com.v2ray.ang.ui.compose.verticalScrollbar
@@ -266,6 +267,7 @@ internal fun UserAssetScreen(
 ) {
     var showAddMenu by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<AssetDeleteTarget?>(null) }
+    val glass = LocalGlassColors.current
     val listState = rememberLazyListState()
 
     Scaffold(
@@ -283,7 +285,7 @@ internal fun UserAssetScreen(
                         DropdownMenu(
                             expanded = showAddMenu,
                             onDismissRequest = { showAddMenu = false },
-                            containerColor = MaterialTheme.colorScheme.surface,
+                            containerColor = glass.dialogColor,
                             offset = DpOffset(x = 0.dp, y = 0.dp),
                             modifier = Modifier.wrapContentWidth(Alignment.End)
                         ) {

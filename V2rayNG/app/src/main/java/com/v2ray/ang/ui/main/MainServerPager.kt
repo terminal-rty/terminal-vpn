@@ -1,6 +1,7 @@
 package com.v2ray.ang.ui.main
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,7 +25,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.pager.PagerState
-import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -40,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.layout.onSizeChanged
@@ -60,6 +62,7 @@ import com.v2ray.ang.dto.LocateTarget
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.dto.entities.SubscriptionUsageInfo
 import com.v2ray.ang.ui.compose.ItemDivider
+import com.v2ray.ang.ui.compose.LocalGlassColors
 import com.v2ray.ang.ui.compose.ReorderableGridItem
 import com.v2ray.ang.ui.compose.ReorderableListItem
 import com.v2ray.ang.ui.compose.colorConfigType
@@ -362,20 +365,32 @@ private fun ServerListItem(
         bodyLargeStyle.copy(lineBreak = LineBreak.Paragraph)
     }
     val indicatorColor = MaterialTheme.colorScheme.primary
+    val glass = LocalGlassColors.current
+    val rowShape = RoundedCornerShape(16.dp)
     // Draw the selected marker behind the row instead of an IntrinsicSize.Min/fillMaxHeight
     // column, which measured every visible row twice during scrolling.
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .padding(horizontal = 10.dp, vertical = 3.dp)
+            .clip(rowShape)
+            .background(glass.panelColor)
+            .background(glass.panelBrush)
+            .border(
+                width = 1.dp,
+                color = if (isSelected) glass.panelBorderStrong else glass.panelBorder,
+                shape = rowShape
+            )
             .drawBehind {
                 if (isSelected) {
                     val x = 6.dp.toPx()
                     val width = 4.dp.toPx()
                     val vertical = 10.dp.toPx()
-                    drawRect(
+                    drawRoundRect(
                         color = indicatorColor,
                         topLeft = Offset(x, vertical),
-                        size = Size(width, (size.height - vertical * 2f).coerceAtLeast(0f))
+                        size = Size(width, (size.height - vertical * 2f).coerceAtLeast(0f)),
+                        cornerRadius = CornerRadius(999.dp.toPx())
                     )
                 }
             }
@@ -389,7 +404,7 @@ private fun ServerListItem(
         Column(
             Modifier
                 .weight(1f)
-                .padding(start = 18.dp, end = 12.dp, top = 8.dp, bottom = 8.dp)
+                .padding(start = 18.dp, end = 10.dp, top = 8.dp, bottom = 8.dp)
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(row.remarks, Modifier.weight(1f), style = remarksStyle, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -431,7 +446,7 @@ private fun ServerListItem(
                     Box(
                         Modifier
                             .size(24.dp)
-                            .clip(androidx.compose.ui.graphics.RectangleShape)
+                            .clip(RoundedCornerShape(8.dp))
                             .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)), Alignment.Center
                     ) {
                         Text(row.subscriptionBadge.uppercase(), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)

@@ -13,8 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -34,6 +33,8 @@ import com.v2ray.ang.dto.TranslatorsCredit
 import com.v2ray.ang.dto.TranslatorsParser
 import com.v2ray.ang.ui.base.BaseComponentActivity
 import com.v2ray.ang.ui.compose.AppTopBar
+import com.v2ray.ang.ui.compose.GlassPanel
+import com.v2ray.ang.ui.compose.LocalGlassColors
 import com.v2ray.ang.ui.compose.NavigationBarsSpacer
 import com.v2ray.ang.util.Utils
 
@@ -84,13 +85,12 @@ fun TranslatorsScreen(onBackClick: () -> Unit) {
 
 @Composable
 private fun TranslationCreditCard(credit: TranslatorsCredit) {
-    Card(
+    GlassPanel(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        )
+        shape = RoundedCornerShape(18.dp),
+        shadowElevation = 4.dp
     ) {
-        Column {
+        Column(Modifier.fillMaxWidth()) {
             Text(
                 text = credit.language,
                 style = MaterialTheme.typography.titleMedium,
@@ -100,7 +100,7 @@ private fun TranslationCreditCard(credit: TranslatorsCredit) {
                 if (index > 0) {
                     HorizontalDivider(
                         modifier = Modifier.padding(horizontal = 16.dp),
-                        color = MaterialTheme.colorScheme.outlineVariant,
+                        color = LocalGlassColors.current.divider,
                         thickness = 0.5.dp
                     )
                 }

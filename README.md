@@ -4,19 +4,19 @@
 
 # ترمینال VPN
 
-یک کلاینت شخصی VPN و پروکسی برای اندروید و ویندوز؛ نسخه اندروید با ظاهر ترمینال (فونت مونواسپیس، گوشه‌های تیز، خطوط اسکی‌مانند، نشانگر `>` و وضعیت `[ CONNECTED ]` / `[ OFFLINE ]`، تم تیره مشکی/سبز و تم روشن سفید/سبز) و نسخه ویندوز با طراحی Liquid Glass (پنل‌ها و نوارهای شیشه‌ای نیمه‌شفاف، گوشه‌های گرد، حاشیه‌های درخشان و پس‌زمینه لایه‌ای؛ تم تیره سرمه‌ای/بنفش با لهجه فیروزه‌ای و تم روشن شیشه‌ای)، با رابط کاربری انگلیسی و فارسی (راست‌به‌چپ).
+یک کلاینت شخصی VPN و پروکسی برای اندروید و ویندوز؛ هر دو نسخه با طراحی Liquid Glass (پنل‌ها و نوارهای شیشه‌ای نیمه‌شفاف، گوشه‌های گرد، حاشیه‌های درخشان، سایه‌های نرم و پس‌زمینه لایه‌ای؛ تم تیره سرمه‌ای/بنفش با لهجه فیروزه‌ای و تم روشن شیشه‌ای)، همراه با نشانگر `>` و وضعیت `[ CONNECTED ]` / `[ OFFLINE ]`، فونت وزیرمتن برای رابط کاربری و فونت وزیر کد برای بخش ترمینال، و رابط کاربری انگلیسی و فارسی (راست‌به‌چپ).
 
 نسخه اندروید بر پایه پروژه متن‌باز [v2rayNG](https://github.com/2dust/v2rayNG) نسخه ۲.۳.۱۵ و نسخه ویندوز بر پایه [v2rayN](https://github.com/2dust/v2rayN) دسکتاپ نسخه ۷.۲۵.۶ ساخته شده و هر دو تحت مجوز GPL-3.0 منتشر می‌شوند. هسته Xray-core، سرویس VPN اندروید، tun2socks / hev-socks5-tunnel، مسیریابی، DNS و تحلیل کانفیگ‌ها دست‌نخورده باقی مانده‌اند.
 
 ## دانلود
 
 ### اندروید
-آخرین نسخه اندروید: [v1.0.2](https://github.com/terminal-rty/terminal-vpn/releases/tag/v1.0.2)
+آخرین نسخه اندروید: [v1.0.3](https://github.com/terminal-rty/terminal-vpn/releases/tag/v1.0.3)
 
-- `Terminal-v1.0.2-arm64-v8a.apk` (پیشنهادی برای اکثر گوشی‌های امروزی)
-- `Terminal-v1.0.2-armeabi-v7a.apk`
-- `Terminal-v1.0.2-x86_64.apk`
-- `Terminal-v1.0.2-universal.apk`
+- `Terminal-v1.0.3-arm64-v8a.apk` (پیشنهادی برای اکثر گوشی‌های امروزی)
+- `Terminal-v1.0.3-armeabi-v7a.apk`
+- `Terminal-v1.0.3-x86_64.apk`
+- `Terminal-v1.0.3-universal.apk`
 - `SHA256SUMS.txt` (برای بررسی سلامت فایل‌ها)
 
 شناسه بسته (Package ID): `com.terminal.vpn`
@@ -51,7 +51,8 @@
 - تست تاخیر TCP و Real Ping برای یک سرور یا همه سرورها و مرتب‌سازی بر اساس تاخیر
 - اتصال / قطع اتصال، کاشی سریع (Quick Settings Tile)، نمایش زنده سرعت و مصرف ترافیک، گزارش‌ها (Logcat)
 - پروکسی به تفکیک برنامه (Per-app proxy)، قوانین مسیریابی، دور زدن سایت‌های ایران و شبکه محلی (LAN)، DNS سفارشی، به‌روزرسانی فایل‌های Geo
-- تم تیره و روشن، زبان فارسی (راست‌به‌چپ) و انگلیسی، فونت مونواسپیس وزیر کد (Vazir Code)
+- طراحی Liquid Glass با پنل‌ها و نوارهای شیشه‌ای نیمه‌شفاف، گوشه‌های گرد، حاشیه‌های درخشان و سایه‌های نرم؛ تم تیره سرمه‌ای/بنفش با لهجه فیروزه‌ای و تم روشن شیشه‌ای
+- فونت وزیرمتن برای رابط کاربری و فونت وزیر کد برای بخش ترمینال؛ زبان فارسی (راست‌به‌چپ) و انگلیسی
 - آیکون و نام جدید «Terminal»
 
 ## ساخت
@@ -69,7 +70,7 @@
 - هسته‌ها: [Xray-core](https://github.com/XTLS/Xray-core)، [sing-box](https://github.com/SagerNet/sing-box)، [mihomo](https://github.com/MetaCubeX/mihomo)
 - کتابخانه‌ها و جزئیات ویندوز: [Desktop/NOTICE.md](Desktop/NOTICE.md)
 - تونل: [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel)
-- فونت‌ها: [Vazirmatn](https://github.com/rastikerdar/vazirmatn) و [Vazir Code](https://github.com/rastikerdar/vazir-code-font) اثر صابر راستی‌کردار (مجوزها در `licenses/VAZIR_CODE_LICENSE.txt` و `Desktop/FONT-LICENSES.md`)
+- فونت‌ها: [Vazirmatn](https://github.com/rastikerdar/vazirmatn) و [Vazir Code](https://github.com/rastikerdar/vazir-code-font) اثر صابر راستی‌کردار (مجوزها در `licenses/VAZIRMATN_LICENSE.txt`، `licenses/VAZIR_CODE_LICENSE.txt` و `Desktop/FONT-LICENSES.md`)
 
 </div>
 
@@ -77,19 +78,19 @@
 
 # Terminal VPN (English)
 
-A personal Android and Windows VPN/proxy client: the Android app keeps a terminal look (monospace font, sharp corners, ASCII-like rules, `>` prompts, `[ CONNECTED ]` / `[ OFFLINE ]` status, blinking cursor, dark black/green and light white/green themes), while the Windows desktop client uses a Liquid Glass design (translucent frosted panels and bars, rounded corners, luminous borders, soft shadows and layered gradient background; deep blue/violet dark theme with mint/cyan accents and a light glass theme), with English and Persian (RTL) UI.
+A personal Android and Windows VPN/proxy client: both platforms use a Liquid Glass design (translucent frosted panels and bars, rounded corners, luminous borders, soft shadows and layered gradient background; deep blue/violet dark theme with mint/cyan accents and a light glass theme), with `>` prompts, `[ CONNECTED ]` / `[ OFFLINE ]` status, Vazirmatn UI typography, Vazir Code for terminal elements, and English and Persian (RTL) UI.
 
 The Android app is built on [v2rayNG](https://github.com/2dust/v2rayNG) v2.3.15 and the Windows desktop client is built on [v2rayN](https://github.com/2dust/v2rayN) Desktop v7.25.6; both are released under GPL-3.0. Xray-core, Android `VpnService`, tun2socks / hev-socks5-tunnel, routing, DNS, and config parsing are preserved.
 
 ## Download
 
 ### Android
-Latest Android release: [v1.0.2](https://github.com/terminal-rty/terminal-vpn/releases/tag/v1.0.2)
+Latest Android release: [v1.0.3](https://github.com/terminal-rty/terminal-vpn/releases/tag/v1.0.3)
 
-- `Terminal-v1.0.2-arm64-v8a.apk` (recommended for most modern phones)
-- `Terminal-v1.0.2-armeabi-v7a.apk`
-- `Terminal-v1.0.2-x86_64.apk`
-- `Terminal-v1.0.2-universal.apk`
+- `Terminal-v1.0.3-arm64-v8a.apk` (recommended for most modern phones)
+- `Terminal-v1.0.3-armeabi-v7a.apk`
+- `Terminal-v1.0.3-x86_64.apk`
+- `Terminal-v1.0.3-universal.apk`
 - `SHA256SUMS.txt`
 
 Package ID: `com.terminal.vpn`
@@ -124,7 +125,8 @@ Windows release: [windows-v1.1.0](https://github.com/terminal-rty/terminal-vpn/r
 - TCP delay and Real Ping tests for one or all servers, sort by delay
 - Connect/disconnect, Quick Settings tile, live speed and traffic counters, logs (Logcat)
 - Per-app proxy, routing rules, bypass Iran sites and LAN, custom DNS, geo file updates
-- Dark and light themes, Persian (RTL) and English, Vazir Code monospace font
+- Liquid Glass design with translucent frosted panels and bars, rounded corners, luminous borders, and soft shadows; deep blue/violet dark theme with mint/cyan accents and a light glass theme
+- Vazirmatn UI typography with Vazir Code for terminal elements; Persian (RTL) and English
 - New "Terminal" name and icon
 
 ## Build
@@ -142,4 +144,4 @@ Signing keys, passwords, and tokens are never committed to the repository.
 - Cores: [Xray-core](https://github.com/XTLS/Xray-core), [sing-box](https://github.com/SagerNet/sing-box), [mihomo](https://github.com/MetaCubeX/mihomo)
 - Windows libraries and notices: [Desktop/NOTICE.md](Desktop/NOTICE.md)
 - Tunnel: [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel)
-- Fonts: [Vazirmatn](https://github.com/rastikerdar/vazirmatn) and [Vazir Code](https://github.com/rastikerdar/vazir-code-font) by Saber Rastikerdar (licenses in `licenses/VAZIR_CODE_LICENSE.txt` and `Desktop/FONT-LICENSES.md`)
+- Fonts: [Vazirmatn](https://github.com/rastikerdar/vazirmatn) and [Vazir Code](https://github.com/rastikerdar/vazir-code-font) by Saber Rastikerdar (licenses in `licenses/VAZIRMATN_LICENSE.txt`, `licenses/VAZIR_CODE_LICENSE.txt` and `Desktop/FONT-LICENSES.md`)

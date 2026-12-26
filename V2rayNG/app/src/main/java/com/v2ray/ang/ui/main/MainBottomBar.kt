@@ -2,7 +2,6 @@ package com.v2ray.ang.ui.main
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,6 +17,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -39,6 +40,9 @@ import androidx.compose.ui.unit.dp
 import com.v2ray.ang.R
 import com.v2ray.ang.ui.compose.AppDivider
 import com.v2ray.ang.ui.compose.BlinkingCursor
+import com.v2ray.ang.ui.compose.GlassPanel
+import com.v2ray.ang.ui.compose.LocalGlassColors
+import com.v2ray.ang.ui.compose.TerminalMonoFontFamily
 import kotlinx.coroutines.launch
 
 @Composable
@@ -49,6 +53,7 @@ fun MainBottomBar(
     onAction: (MainAction) -> Unit
 ) {
     val scope = rememberCoroutineScope()
+    val glass = LocalGlassColors.current
     val rotationAnim = remember { Animatable(0f) }
     val statusText = stringResource(
         if (isRunning) R.string.terminal_status_connected else R.string.terminal_status_offline
@@ -66,42 +71,51 @@ fun MainBottomBar(
     }
 
     Box(modifier = Modifier.fillMaxWidth()) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surface)
-                .clickable(onClick = { onAction(MainAction.TestCurrentServer) })
-                .windowInsetsPadding(WindowInsets.navigationBars)
+        GlassPanel(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+            color = glass.toolbarColor,
+            borderColor = glass.panelBorder,
+            shadowElevation = 12.dp
         ) {
-            AppDivider()
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 16.dp, end = 84.dp, top = 10.dp, bottom = 12.dp)
+                    .clickable(onClick = { onAction(MainAction.TestCurrentServer) })
+                    .windowInsetsPadding(WindowInsets.navigationBars)
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                AppDivider()
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 16.dp, end = 84.dp, top = 10.dp, bottom = 12.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = statusText,
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = statusColor
+                        )
+                        if (isRunning) {
+                            Spacer(modifier = Modifier.width(6.dp))
+                            BlinkingCursor(color = statusColor)
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = statusText,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = statusColor
+                        text = "> $displayText",
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            fontFamily = TerminalMonoFontFamily
+                        ),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.semantics {
+                            contentDescription = displayText
+                        }
                     )
-                    if (isRunning) {
-                        Spacer(modifier = Modifier.width(6.dp))
-                        BlinkingCursor(color = statusColor)
-                    }
                 }
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = "> $displayText",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.semantics {
-                        contentDescription = displayText
-                    }
-                )
             }
         }
         FloatingActionButton(
@@ -121,10 +135,11 @@ fun MainBottomBar(
                 .padding(end = 24.dp)
                 .offset(y = (-28).dp)
                 .navigationBarsPadding(),
+            shape = CircleShape,
             containerColor = if (isRunning) {
                 MaterialTheme.colorScheme.primary
             } else {
-                MaterialTheme.colorScheme.surfaceVariant
+                glass.panelColor
             },
             contentColor = if (isRunning) {
                 MaterialTheme.colorScheme.onPrimary
