@@ -94,7 +94,7 @@
         </Style.Animations>
     </Style>
 
-    <!--  Liquid Glass surfaces  -->
+    <!--  Terminal Glass surfaces (muted green/black)  -->
     <Style Selector="Border.glassPanel">
         <Setter Property="Background" Value="{DynamicResource GlassPanelBackground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource GlassPanelBorder}" />

@@ -1,1178 +1,1178 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <!-- Terminal Liquid Glass dark theme override for Semi.Avalonia -->
+    <!-- Terminal muted green/black glass dark theme override for Semi.Avalonia -->
     <FontFamily x:Key="TerminalFontFamily">avares://Terminal/Assets/Fonts#Vazirmatn</FontFamily>
     <FontFamily x:Key="TerminalMonoFontFamily">avares://Terminal/Assets/Fonts#Vazir Code Hack</FontFamily>
-    <SolidColorBrush x:Key="TerminalBackground" Color="#07101D" />
-    <SolidColorBrush x:Key="TerminalSurface" Color="#1F2B4050" />
-    <SolidColorBrush x:Key="TerminalSurfaceAlt" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="TerminalHeaderBackground" Color="#26FFFFFF" />
-    <SolidColorBrush x:Key="TerminalBorder" Color="#33C7E8FF" />
-    <SolidColorBrush x:Key="TerminalGridLine" Color="#1FC7E8FF" />
-    <SolidColorBrush x:Key="TerminalAccent" Color="#63E6BE" />
-    <SolidColorBrush x:Key="TerminalAccentHover" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="TerminalAccentSubtle" Color="#2963E6BE" />
-    <SolidColorBrush x:Key="TerminalText" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="TerminalMuted" Color="#8FA9C0" />
-    <SolidColorBrush x:Key="TerminalDanger" Color="#FF7A8A" />
-    <SolidColorBrush x:Key="TerminalWarning" Color="#FFD48A" />
-    <SolidColorBrush x:Key="TerminalSelection" Color="#3363E6BE" />
-    <Color x:Key="SemiWhiteColor">#F2F8FF</Color>
-    <Color x:Key="SemiBlackColor">#060C16</Color>
-    <Color x:Key="SemiRed0Color">#391A21</Color>
-    <Color x:Key="SemiRed1Color">#4A1F29</Color>
-    <Color x:Key="SemiRed2Color">#612733</Color>
-    <Color x:Key="SemiRed3Color">#75303E</Color>
-    <Color x:Key="SemiRed4Color">#A84552</Color>
-    <Color x:Key="SemiRed5Color">#FF7A8A</Color>
-    <Color x:Key="SemiRed6Color">#FF9BA8</Color>
-    <Color x:Key="SemiRed7Color">#FFC2C8</Color>
-    <Color x:Key="SemiRed8Color">#FFE1E4</Color>
-    <Color x:Key="SemiRed9Color">#FFF1F2</Color>
-    <Color x:Key="SemiPink0Color">#391A21</Color>
-    <Color x:Key="SemiPink1Color">#4A1F29</Color>
-    <Color x:Key="SemiPink2Color">#612733</Color>
-    <Color x:Key="SemiPink3Color">#75303E</Color>
-    <Color x:Key="SemiPink4Color">#A84552</Color>
-    <Color x:Key="SemiPink5Color">#FF7A8A</Color>
-    <Color x:Key="SemiPink6Color">#FF9BA8</Color>
-    <Color x:Key="SemiPink7Color">#FFC2C8</Color>
-    <Color x:Key="SemiPink8Color">#FFE1E4</Color>
-    <Color x:Key="SemiPink9Color">#FFF1F2</Color>
-    <Color x:Key="SemiPurple0Color">#0E2438</Color>
-    <Color x:Key="SemiPurple1Color">#112C44</Color>
-    <Color x:Key="SemiPurple2Color">#163A58</Color>
-    <Color x:Key="SemiPurple3Color">#1B486B</Color>
-    <Color x:Key="SemiPurple4Color">#205F8C</Color>
-    <Color x:Key="SemiPurple5Color">#63E6BE</Color>
-    <Color x:Key="SemiPurple6Color">#8BF0D4</Color>
-    <Color x:Key="SemiPurple7Color">#A9F5E0</Color>
-    <Color x:Key="SemiPurple8Color">#D9F5FF</Color>
-    <Color x:Key="SemiPurple9Color">#F0FBFF</Color>
-    <Color x:Key="SemiViolet0Color">#0E2438</Color>
-    <Color x:Key="SemiViolet1Color">#112C44</Color>
-    <Color x:Key="SemiViolet2Color">#163A58</Color>
-    <Color x:Key="SemiViolet3Color">#1B486B</Color>
-    <Color x:Key="SemiViolet4Color">#205F8C</Color>
-    <Color x:Key="SemiViolet5Color">#63E6BE</Color>
-    <Color x:Key="SemiViolet6Color">#8BF0D4</Color>
-    <Color x:Key="SemiViolet7Color">#A9F5E0</Color>
-    <Color x:Key="SemiViolet8Color">#D9F5FF</Color>
-    <Color x:Key="SemiViolet9Color">#F0FBFF</Color>
-    <Color x:Key="SemiIndigo0Color">#0E2438</Color>
-    <Color x:Key="SemiIndigo1Color">#112C44</Color>
-    <Color x:Key="SemiIndigo2Color">#163A58</Color>
-    <Color x:Key="SemiIndigo3Color">#1B486B</Color>
-    <Color x:Key="SemiIndigo4Color">#205F8C</Color>
-    <Color x:Key="SemiIndigo5Color">#63E6BE</Color>
-    <Color x:Key="SemiIndigo6Color">#8BF0D4</Color>
-    <Color x:Key="SemiIndigo7Color">#A9F5E0</Color>
-    <Color x:Key="SemiIndigo8Color">#D9F5FF</Color>
-    <Color x:Key="SemiIndigo9Color">#F0FBFF</Color>
-    <Color x:Key="SemiBlue0Color">#0E2438</Color>
-    <Color x:Key="SemiBlue1Color">#112C44</Color>
-    <Color x:Key="SemiBlue2Color">#163A58</Color>
-    <Color x:Key="SemiBlue3Color">#1B486B</Color>
-    <Color x:Key="SemiBlue4Color">#205F8C</Color>
-    <Color x:Key="SemiBlue5Color">#63E6BE</Color>
-    <Color x:Key="SemiBlue6Color">#8BF0D4</Color>
-    <Color x:Key="SemiBlue7Color">#A9F5E0</Color>
-    <Color x:Key="SemiBlue8Color">#D9F5FF</Color>
-    <Color x:Key="SemiBlue9Color">#F0FBFF</Color>
-    <Color x:Key="SemiLightBlue0Color">#060C16</Color>
-    <Color x:Key="SemiLightBlue1Color">#060C16</Color>
-    <Color x:Key="SemiLightBlue2Color">#060C16</Color>
-    <Color x:Key="SemiLightBlue3Color">#060C16</Color>
-    <Color x:Key="SemiLightBlue4Color">#060C16</Color>
-    <Color x:Key="SemiLightBlue5Color">#060C16</Color>
-    <Color x:Key="SemiLightBlue6Color">#060C16</Color>
-    <Color x:Key="SemiLightBlue7Color">#060C16</Color>
-    <Color x:Key="SemiLightBlue8Color">#060C16</Color>
-    <Color x:Key="SemiLightBlue9Color">#060C16</Color>
-    <Color x:Key="SemiCyan0Color">#0E2438</Color>
-    <Color x:Key="SemiCyan1Color">#112C44</Color>
-    <Color x:Key="SemiCyan2Color">#163A58</Color>
-    <Color x:Key="SemiCyan3Color">#1B486B</Color>
-    <Color x:Key="SemiCyan4Color">#205F8C</Color>
-    <Color x:Key="SemiCyan5Color">#63E6BE</Color>
-    <Color x:Key="SemiCyan6Color">#8BF0D4</Color>
-    <Color x:Key="SemiCyan7Color">#A9F5E0</Color>
-    <Color x:Key="SemiCyan8Color">#D9F5FF</Color>
-    <Color x:Key="SemiCyan9Color">#F0FBFF</Color>
-    <Color x:Key="SemiTeal0Color">#0E2438</Color>
-    <Color x:Key="SemiTeal1Color">#112C44</Color>
-    <Color x:Key="SemiTeal2Color">#163A58</Color>
-    <Color x:Key="SemiTeal3Color">#1B486B</Color>
-    <Color x:Key="SemiTeal4Color">#205F8C</Color>
-    <Color x:Key="SemiTeal5Color">#63E6BE</Color>
-    <Color x:Key="SemiTeal6Color">#8BF0D4</Color>
-    <Color x:Key="SemiTeal7Color">#A9F5E0</Color>
-    <Color x:Key="SemiTeal8Color">#D9F5FF</Color>
-    <Color x:Key="SemiTeal9Color">#F0FBFF</Color>
-    <Color x:Key="SemiGreen0Color">#0E2438</Color>
-    <Color x:Key="SemiGreen1Color">#112C44</Color>
-    <Color x:Key="SemiGreen2Color">#163A58</Color>
-    <Color x:Key="SemiGreen3Color">#1B486B</Color>
-    <Color x:Key="SemiGreen4Color">#205F8C</Color>
-    <Color x:Key="SemiGreen5Color">#63E6BE</Color>
-    <Color x:Key="SemiGreen6Color">#8BF0D4</Color>
-    <Color x:Key="SemiGreen7Color">#A9F5E0</Color>
-    <Color x:Key="SemiGreen8Color">#D9F5FF</Color>
-    <Color x:Key="SemiGreen9Color">#F0FBFF</Color>
-    <Color x:Key="SemiLightGreen0Color">#060C16</Color>
-    <Color x:Key="SemiLightGreen1Color">#060C16</Color>
-    <Color x:Key="SemiLightGreen2Color">#060C16</Color>
-    <Color x:Key="SemiLightGreen3Color">#060C16</Color>
-    <Color x:Key="SemiLightGreen4Color">#060C16</Color>
-    <Color x:Key="SemiLightGreen5Color">#060C16</Color>
-    <Color x:Key="SemiLightGreen6Color">#060C16</Color>
-    <Color x:Key="SemiLightGreen7Color">#060C16</Color>
-    <Color x:Key="SemiLightGreen8Color">#060C16</Color>
-    <Color x:Key="SemiLightGreen9Color">#060C16</Color>
-    <Color x:Key="SemiLime0Color">#322815</Color>
-    <Color x:Key="SemiLime1Color">#45361A</Color>
-    <Color x:Key="SemiLime2Color">#5C4A1E</Color>
-    <Color x:Key="SemiLime3Color">#765B24</Color>
-    <Color x:Key="SemiLime4Color">#A88238</Color>
-    <Color x:Key="SemiLime5Color">#FFD48A</Color>
-    <Color x:Key="SemiLime6Color">#FFE0A6</Color>
-    <Color x:Key="SemiLime7Color">#FFECC4</Color>
-    <Color x:Key="SemiLime8Color">#FFF5E2</Color>
-    <Color x:Key="SemiLime9Color">#FFFBF2</Color>
-    <Color x:Key="SemiYellow0Color">#322815</Color>
-    <Color x:Key="SemiYellow1Color">#45361A</Color>
-    <Color x:Key="SemiYellow2Color">#5C4A1E</Color>
-    <Color x:Key="SemiYellow3Color">#765B24</Color>
-    <Color x:Key="SemiYellow4Color">#A88238</Color>
-    <Color x:Key="SemiYellow5Color">#FFD48A</Color>
-    <Color x:Key="SemiYellow6Color">#FFE0A6</Color>
-    <Color x:Key="SemiYellow7Color">#FFECC4</Color>
-    <Color x:Key="SemiYellow8Color">#FFF5E2</Color>
-    <Color x:Key="SemiYellow9Color">#FFFBF2</Color>
-    <Color x:Key="SemiAmber0Color">#322815</Color>
-    <Color x:Key="SemiAmber1Color">#45361A</Color>
-    <Color x:Key="SemiAmber2Color">#5C4A1E</Color>
-    <Color x:Key="SemiAmber3Color">#765B24</Color>
-    <Color x:Key="SemiAmber4Color">#A88238</Color>
-    <Color x:Key="SemiAmber5Color">#FFD48A</Color>
-    <Color x:Key="SemiAmber6Color">#FFE0A6</Color>
-    <Color x:Key="SemiAmber7Color">#FFECC4</Color>
-    <Color x:Key="SemiAmber8Color">#FFF5E2</Color>
-    <Color x:Key="SemiAmber9Color">#FFFBF2</Color>
-    <Color x:Key="SemiOrange0Color">#322815</Color>
-    <Color x:Key="SemiOrange1Color">#45361A</Color>
-    <Color x:Key="SemiOrange2Color">#5C4A1E</Color>
-    <Color x:Key="SemiOrange3Color">#765B24</Color>
-    <Color x:Key="SemiOrange4Color">#A88238</Color>
-    <Color x:Key="SemiOrange5Color">#FFD48A</Color>
-    <Color x:Key="SemiOrange6Color">#FFE0A6</Color>
-    <Color x:Key="SemiOrange7Color">#FFECC4</Color>
-    <Color x:Key="SemiOrange8Color">#FFF5E2</Color>
-    <Color x:Key="SemiOrange9Color">#FFFBF2</Color>
-    <Color x:Key="SemiGrey0Color">#0B131F</Color>
-    <Color x:Key="SemiGrey1Color">#111D2E</Color>
-    <Color x:Key="SemiGrey2Color">#192A40</Color>
-    <Color x:Key="SemiGrey3Color">#233952</Color>
-    <Color x:Key="SemiGrey4Color">#304B68</Color>
-    <Color x:Key="SemiGrey5Color">#4A6580</Color>
-    <Color x:Key="SemiGrey6Color">#768CA3</Color>
-    <Color x:Key="SemiGrey7Color">#A0B3C5</Color>
-    <Color x:Key="SemiGrey8Color">#CDDCE8</Color>
-    <Color x:Key="SemiGrey9Color">#EDF5FC</Color>
-    <Color x:Key="SemiBackground0Color">#0E2438</Color>
-    <Color x:Key="SemiBackground1Color">#112C44</Color>
-    <Color x:Key="SemiBackground2Color">#163A58</Color>
-    <Color x:Key="SemiBackground3Color">#1B486B</Color>
-    <Color x:Key="SemiBackground4Color">#205F8C</Color>
-    <Color x:Key="SemiAIPurple0Color">#060C16</Color>
-    <Color x:Key="SemiAIPurple1Color">#060C16</Color>
-    <Color x:Key="SemiAIPurple2Color">#060C16</Color>
-    <Color x:Key="SemiAIPurple3Color">#060C16</Color>
-    <Color x:Key="SemiAIPurple4Color">#060C16</Color>
-    <Color x:Key="SemiAIPurple5Color">#060C16</Color>
-    <Color x:Key="SemiAIPurple6Color">#060C16</Color>
-    <Color x:Key="SemiAIPurple7Color">#060C16</Color>
-    <Color x:Key="SemiAIPurple8Color">#060C16</Color>
-    <Color x:Key="SemiAIPurple9Color">#060C16</Color>
-    <SolidColorBrush x:Key="SemiWhite" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiBlack" Color="#060C16" />
-    <SolidColorBrush x:Key="SemiRed0" Color="#391A21" />
-    <SolidColorBrush x:Key="SemiRed1" Color="#4A1F29" />
-    <SolidColorBrush x:Key="SemiRed2" Color="#612733" />
-    <SolidColorBrush x:Key="SemiRed3" Color="#75303E" />
-    <SolidColorBrush x:Key="SemiRed4" Color="#A84552" />
-    <SolidColorBrush x:Key="SemiRed5" Color="#FF7A8A" />
-    <SolidColorBrush x:Key="SemiRed6" Color="#FF9BA8" />
-    <SolidColorBrush x:Key="SemiRed7" Color="#FFC2C8" />
-    <SolidColorBrush x:Key="SemiRed8" Color="#FFE1E4" />
-    <SolidColorBrush x:Key="SemiRed9" Color="#FFF1F2" />
-    <SolidColorBrush x:Key="SemiPink0" Color="#391A21" />
-    <SolidColorBrush x:Key="SemiPink1" Color="#4A1F29" />
-    <SolidColorBrush x:Key="SemiPink2" Color="#612733" />
-    <SolidColorBrush x:Key="SemiPink3" Color="#75303E" />
-    <SolidColorBrush x:Key="SemiPink4" Color="#A84552" />
-    <SolidColorBrush x:Key="SemiPink5" Color="#FF7A8A" />
-    <SolidColorBrush x:Key="SemiPink6" Color="#FF9BA8" />
-    <SolidColorBrush x:Key="SemiPink7" Color="#FFC2C8" />
-    <SolidColorBrush x:Key="SemiPink8" Color="#FFE1E4" />
-    <SolidColorBrush x:Key="SemiPink9" Color="#FFF1F2" />
-    <SolidColorBrush x:Key="SemiPurple0" Color="#0E2438" />
-    <SolidColorBrush x:Key="SemiPurple1" Color="#112C44" />
-    <SolidColorBrush x:Key="SemiPurple2" Color="#163A58" />
-    <SolidColorBrush x:Key="SemiPurple3" Color="#1B486B" />
-    <SolidColorBrush x:Key="SemiPurple4" Color="#205F8C" />
-    <SolidColorBrush x:Key="SemiPurple5" Color="#63E6BE" />
-    <SolidColorBrush x:Key="SemiPurple6" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="SemiPurple7" Color="#A9F5E0" />
-    <SolidColorBrush x:Key="SemiPurple8" Color="#D9F5FF" />
-    <SolidColorBrush x:Key="SemiPurple9" Color="#F0FBFF" />
-    <SolidColorBrush x:Key="SemiViolet0" Color="#0E2438" />
-    <SolidColorBrush x:Key="SemiViolet1" Color="#112C44" />
-    <SolidColorBrush x:Key="SemiViolet2" Color="#163A58" />
-    <SolidColorBrush x:Key="SemiViolet3" Color="#1B486B" />
-    <SolidColorBrush x:Key="SemiViolet4" Color="#205F8C" />
-    <SolidColorBrush x:Key="SemiViolet5" Color="#63E6BE" />
-    <SolidColorBrush x:Key="SemiViolet6" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="SemiViolet7" Color="#A9F5E0" />
-    <SolidColorBrush x:Key="SemiViolet8" Color="#D9F5FF" />
-    <SolidColorBrush x:Key="SemiViolet9" Color="#F0FBFF" />
-    <SolidColorBrush x:Key="SemiIndigo0" Color="#0E2438" />
-    <SolidColorBrush x:Key="SemiIndigo1" Color="#112C44" />
-    <SolidColorBrush x:Key="SemiIndigo2" Color="#163A58" />
-    <SolidColorBrush x:Key="SemiIndigo3" Color="#1B486B" />
-    <SolidColorBrush x:Key="SemiIndigo4" Color="#205F8C" />
-    <SolidColorBrush x:Key="SemiIndigo5" Color="#63E6BE" />
-    <SolidColorBrush x:Key="SemiIndigo6" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="SemiIndigo7" Color="#A9F5E0" />
-    <SolidColorBrush x:Key="SemiIndigo8" Color="#D9F5FF" />
-    <SolidColorBrush x:Key="SemiIndigo9" Color="#F0FBFF" />
-    <SolidColorBrush x:Key="SemiBlue0" Color="#0E2438" />
-    <SolidColorBrush x:Key="SemiBlue1" Color="#112C44" />
-    <SolidColorBrush x:Key="SemiBlue2" Color="#163A58" />
-    <SolidColorBrush x:Key="SemiBlue3" Color="#1B486B" />
-    <SolidColorBrush x:Key="SemiBlue4" Color="#205F8C" />
-    <SolidColorBrush x:Key="SemiBlue5" Color="#63E6BE" />
-    <SolidColorBrush x:Key="SemiBlue6" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="SemiBlue7" Color="#A9F5E0" />
-    <SolidColorBrush x:Key="SemiBlue8" Color="#D9F5FF" />
-    <SolidColorBrush x:Key="SemiBlue9" Color="#F0FBFF" />
-    <SolidColorBrush x:Key="SemiLightBlue0" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiLightBlue1" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiLightBlue2" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiLightBlue3" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiLightBlue4" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiLightBlue5" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiLightBlue6" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiLightBlue7" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiLightBlue8" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiLightBlue9" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiCyan0" Color="#0E2438" />
-    <SolidColorBrush x:Key="SemiCyan1" Color="#112C44" />
-    <SolidColorBrush x:Key="SemiCyan2" Color="#163A58" />
-    <SolidColorBrush x:Key="SemiCyan3" Color="#1B486B" />
-    <SolidColorBrush x:Key="SemiCyan4" Color="#205F8C" />
-    <SolidColorBrush x:Key="SemiCyan5" Color="#63E6BE" />
-    <SolidColorBrush x:Key="SemiCyan6" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="SemiCyan7" Color="#A9F5E0" />
-    <SolidColorBrush x:Key="SemiCyan8" Color="#D9F5FF" />
-    <SolidColorBrush x:Key="SemiCyan9" Color="#F0FBFF" />
-    <SolidColorBrush x:Key="SemiTeal0" Color="#0E2438" />
-    <SolidColorBrush x:Key="SemiTeal1" Color="#112C44" />
-    <SolidColorBrush x:Key="SemiTeal2" Color="#163A58" />
-    <SolidColorBrush x:Key="SemiTeal3" Color="#1B486B" />
-    <SolidColorBrush x:Key="SemiTeal4" Color="#205F8C" />
-    <SolidColorBrush x:Key="SemiTeal5" Color="#63E6BE" />
-    <SolidColorBrush x:Key="SemiTeal6" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="SemiTeal7" Color="#A9F5E0" />
-    <SolidColorBrush x:Key="SemiTeal8" Color="#D9F5FF" />
-    <SolidColorBrush x:Key="SemiTeal9" Color="#F0FBFF" />
-    <SolidColorBrush x:Key="SemiGreen0" Color="#0E2438" />
-    <SolidColorBrush x:Key="SemiGreen1" Color="#112C44" />
-    <SolidColorBrush x:Key="SemiGreen2" Color="#163A58" />
-    <SolidColorBrush x:Key="SemiGreen3" Color="#1B486B" />
-    <SolidColorBrush x:Key="SemiGreen4" Color="#205F8C" />
-    <SolidColorBrush x:Key="SemiGreen5" Color="#63E6BE" />
-    <SolidColorBrush x:Key="SemiGreen6" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="SemiGreen7" Color="#A9F5E0" />
-    <SolidColorBrush x:Key="SemiGreen8" Color="#D9F5FF" />
-    <SolidColorBrush x:Key="SemiGreen9" Color="#F0FBFF" />
-    <SolidColorBrush x:Key="SemiLightGreen0" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiLightGreen1" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiLightGreen2" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiLightGreen3" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiLightGreen4" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiLightGreen5" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiLightGreen6" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiLightGreen7" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiLightGreen8" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiLightGreen9" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiLime0" Color="#322815" />
-    <SolidColorBrush x:Key="SemiLime1" Color="#45361A" />
-    <SolidColorBrush x:Key="SemiLime2" Color="#5C4A1E" />
-    <SolidColorBrush x:Key="SemiLime3" Color="#765B24" />
-    <SolidColorBrush x:Key="SemiLime4" Color="#A88238" />
-    <SolidColorBrush x:Key="SemiLime5" Color="#FFD48A" />
-    <SolidColorBrush x:Key="SemiLime6" Color="#FFE0A6" />
-    <SolidColorBrush x:Key="SemiLime7" Color="#FFECC4" />
-    <SolidColorBrush x:Key="SemiLime8" Color="#FFF5E2" />
-    <SolidColorBrush x:Key="SemiLime9" Color="#FFFBF2" />
-    <SolidColorBrush x:Key="SemiYellow0" Color="#322815" />
-    <SolidColorBrush x:Key="SemiYellow1" Color="#45361A" />
-    <SolidColorBrush x:Key="SemiYellow2" Color="#5C4A1E" />
-    <SolidColorBrush x:Key="SemiYellow3" Color="#765B24" />
-    <SolidColorBrush x:Key="SemiYellow4" Color="#A88238" />
-    <SolidColorBrush x:Key="SemiYellow5" Color="#FFD48A" />
-    <SolidColorBrush x:Key="SemiYellow6" Color="#FFE0A6" />
-    <SolidColorBrush x:Key="SemiYellow7" Color="#FFECC4" />
-    <SolidColorBrush x:Key="SemiYellow8" Color="#FFF5E2" />
-    <SolidColorBrush x:Key="SemiYellow9" Color="#FFFBF2" />
-    <SolidColorBrush x:Key="SemiAmber0" Color="#322815" />
-    <SolidColorBrush x:Key="SemiAmber1" Color="#45361A" />
-    <SolidColorBrush x:Key="SemiAmber2" Color="#5C4A1E" />
-    <SolidColorBrush x:Key="SemiAmber3" Color="#765B24" />
-    <SolidColorBrush x:Key="SemiAmber4" Color="#A88238" />
-    <SolidColorBrush x:Key="SemiAmber5" Color="#FFD48A" />
-    <SolidColorBrush x:Key="SemiAmber6" Color="#FFE0A6" />
-    <SolidColorBrush x:Key="SemiAmber7" Color="#FFECC4" />
-    <SolidColorBrush x:Key="SemiAmber8" Color="#FFF5E2" />
-    <SolidColorBrush x:Key="SemiAmber9" Color="#FFFBF2" />
-    <SolidColorBrush x:Key="SemiOrange0" Color="#322815" />
-    <SolidColorBrush x:Key="SemiOrange1" Color="#45361A" />
-    <SolidColorBrush x:Key="SemiOrange2" Color="#5C4A1E" />
-    <SolidColorBrush x:Key="SemiOrange3" Color="#765B24" />
-    <SolidColorBrush x:Key="SemiOrange4" Color="#A88238" />
-    <SolidColorBrush x:Key="SemiOrange5" Color="#FFD48A" />
-    <SolidColorBrush x:Key="SemiOrange6" Color="#FFE0A6" />
-    <SolidColorBrush x:Key="SemiOrange7" Color="#FFECC4" />
-    <SolidColorBrush x:Key="SemiOrange8" Color="#FFF5E2" />
-    <SolidColorBrush x:Key="SemiOrange9" Color="#FFFBF2" />
-    <SolidColorBrush x:Key="SemiGrey0" Color="#0B131F" />
-    <SolidColorBrush x:Key="SemiGrey1" Color="#111D2E" />
-    <SolidColorBrush x:Key="SemiGrey2" Color="#192A40" />
-    <SolidColorBrush x:Key="SemiGrey3" Color="#233952" />
-    <SolidColorBrush x:Key="SemiGrey4" Color="#304B68" />
-    <SolidColorBrush x:Key="SemiGrey5" Color="#4A6580" />
-    <SolidColorBrush x:Key="SemiGrey6" Color="#768CA3" />
-    <SolidColorBrush x:Key="SemiGrey7" Color="#A0B3C5" />
-    <SolidColorBrush x:Key="SemiGrey8" Color="#CDDCE8" />
-    <SolidColorBrush x:Key="SemiGrey9" Color="#EDF5FC" />
-    <SolidColorBrush x:Key="SemiAIPurple0" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiAIPurple1" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiAIPurple2" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiAIPurple3" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiAIPurple4" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiAIPurple5" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiAIPurple6" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiAIPurple7" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiAIPurple8" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiAIPurple9" Color="#F2F8FF" />
+    <SolidColorBrush x:Key="TerminalBackground" Color="#060A07" />
+    <SolidColorBrush x:Key="TerminalSurface" Color="#1F27312B" />
+    <SolidColorBrush x:Key="TerminalSurfaceAlt" Color="#29E3ECE6" />
+    <SolidColorBrush x:Key="TerminalHeaderBackground" Color="#26E3ECE6" />
+    <SolidColorBrush x:Key="TerminalBorder" Color="#337BB392" />
+    <SolidColorBrush x:Key="TerminalGridLine" Color="#1F7BB392" />
+    <SolidColorBrush x:Key="TerminalAccent" Color="#7BB392" />
+    <SolidColorBrush x:Key="TerminalAccentHover" Color="#99C4AB" />
+    <SolidColorBrush x:Key="TerminalAccentSubtle" Color="#297BB392" />
+    <SolidColorBrush x:Key="TerminalText" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="TerminalMuted" Color="#8FA598" />
+    <SolidColorBrush x:Key="TerminalDanger" Color="#D6949D" />
+    <SolidColorBrush x:Key="TerminalWarning" Color="#D7C49E" />
+    <SolidColorBrush x:Key="TerminalSelection" Color="#337BB392" />
+    <Color x:Key="SemiWhiteColor">#E0E9E4</Color>
+    <Color x:Key="SemiBlackColor">#060A07</Color>
+    <Color x:Key="SemiRed0Color">#302022</Color>
+    <Color x:Key="SemiRed1Color">#3E272A</Color>
+    <Color x:Key="SemiRed2Color">#513236</Color>
+    <Color x:Key="SemiRed3Color">#613D42</Color>
+    <Color x:Key="SemiRed4Color">#8C585F</Color>
+    <Color x:Key="SemiRed5Color">#D6949D</Color>
+    <Color x:Key="SemiRed6Color">#DFABB2</Color>
+    <Color x:Key="SemiRed7Color">#E9C6CA</Color>
+    <Color x:Key="SemiRed8Color">#F1DBDE</Color>
+    <Color x:Key="SemiRed9Color">#F6E6E8</Color>
+    <Color x:Key="SemiPink0Color">#302022</Color>
+    <Color x:Key="SemiPink1Color">#3E272A</Color>
+    <Color x:Key="SemiPink2Color">#513236</Color>
+    <Color x:Key="SemiPink3Color">#613D42</Color>
+    <Color x:Key="SemiPink4Color">#8C585F</Color>
+    <Color x:Key="SemiPink5Color">#D6949D</Color>
+    <Color x:Key="SemiPink6Color">#DFABB2</Color>
+    <Color x:Key="SemiPink7Color">#E9C6CA</Color>
+    <Color x:Key="SemiPink8Color">#F1DBDE</Color>
+    <Color x:Key="SemiPink9Color">#F6E6E8</Color>
+    <Color x:Key="SemiPurple0Color">#131F18</Color>
+    <Color x:Key="SemiPurple1Color">#18261D</Color>
+    <Color x:Key="SemiPurple2Color">#1F3126</Color>
+    <Color x:Key="SemiPurple3Color">#253B2E</Color>
+    <Color x:Key="SemiPurple4Color">#314F3D</Color>
+    <Color x:Key="SemiPurple5Color">#7BB392</Color>
+    <Color x:Key="SemiPurple6Color">#99C4AB</Color>
+    <Color x:Key="SemiPurple7Color">#ADD0BC</Color>
+    <Color x:Key="SemiPurple8Color">#D3DFD8</Color>
+    <Color x:Key="SemiPurple9Color">#DFE8E3</Color>
+    <Color x:Key="SemiViolet0Color">#131F18</Color>
+    <Color x:Key="SemiViolet1Color">#18261D</Color>
+    <Color x:Key="SemiViolet2Color">#1F3126</Color>
+    <Color x:Key="SemiViolet3Color">#253B2E</Color>
+    <Color x:Key="SemiViolet4Color">#314F3D</Color>
+    <Color x:Key="SemiViolet5Color">#7BB392</Color>
+    <Color x:Key="SemiViolet6Color">#99C4AB</Color>
+    <Color x:Key="SemiViolet7Color">#ADD0BC</Color>
+    <Color x:Key="SemiViolet8Color">#D3DFD8</Color>
+    <Color x:Key="SemiViolet9Color">#DFE8E3</Color>
+    <Color x:Key="SemiIndigo0Color">#131F18</Color>
+    <Color x:Key="SemiIndigo1Color">#18261D</Color>
+    <Color x:Key="SemiIndigo2Color">#1F3126</Color>
+    <Color x:Key="SemiIndigo3Color">#253B2E</Color>
+    <Color x:Key="SemiIndigo4Color">#314F3D</Color>
+    <Color x:Key="SemiIndigo5Color">#7BB392</Color>
+    <Color x:Key="SemiIndigo6Color">#99C4AB</Color>
+    <Color x:Key="SemiIndigo7Color">#ADD0BC</Color>
+    <Color x:Key="SemiIndigo8Color">#D3DFD8</Color>
+    <Color x:Key="SemiIndigo9Color">#DFE8E3</Color>
+    <Color x:Key="SemiBlue0Color">#131F18</Color>
+    <Color x:Key="SemiBlue1Color">#18261D</Color>
+    <Color x:Key="SemiBlue2Color">#1F3126</Color>
+    <Color x:Key="SemiBlue3Color">#253B2E</Color>
+    <Color x:Key="SemiBlue4Color">#314F3D</Color>
+    <Color x:Key="SemiBlue5Color">#7BB392</Color>
+    <Color x:Key="SemiBlue6Color">#99C4AB</Color>
+    <Color x:Key="SemiBlue7Color">#ADD0BC</Color>
+    <Color x:Key="SemiBlue8Color">#D3DFD8</Color>
+    <Color x:Key="SemiBlue9Color">#DFE8E3</Color>
+    <Color x:Key="SemiLightBlue0Color">#080C0A</Color>
+    <Color x:Key="SemiLightBlue1Color">#080C0A</Color>
+    <Color x:Key="SemiLightBlue2Color">#080C0A</Color>
+    <Color x:Key="SemiLightBlue3Color">#080C0A</Color>
+    <Color x:Key="SemiLightBlue4Color">#080C0A</Color>
+    <Color x:Key="SemiLightBlue5Color">#080C0A</Color>
+    <Color x:Key="SemiLightBlue6Color">#080C0A</Color>
+    <Color x:Key="SemiLightBlue7Color">#080C0A</Color>
+    <Color x:Key="SemiLightBlue8Color">#080C0A</Color>
+    <Color x:Key="SemiLightBlue9Color">#080C0A</Color>
+    <Color x:Key="SemiCyan0Color">#131F18</Color>
+    <Color x:Key="SemiCyan1Color">#18261D</Color>
+    <Color x:Key="SemiCyan2Color">#1F3126</Color>
+    <Color x:Key="SemiCyan3Color">#253B2E</Color>
+    <Color x:Key="SemiCyan4Color">#314F3D</Color>
+    <Color x:Key="SemiCyan5Color">#7BB392</Color>
+    <Color x:Key="SemiCyan6Color">#99C4AB</Color>
+    <Color x:Key="SemiCyan7Color">#ADD0BC</Color>
+    <Color x:Key="SemiCyan8Color">#D3DFD8</Color>
+    <Color x:Key="SemiCyan9Color">#DFE8E3</Color>
+    <Color x:Key="SemiTeal0Color">#131F18</Color>
+    <Color x:Key="SemiTeal1Color">#18261D</Color>
+    <Color x:Key="SemiTeal2Color">#1F3126</Color>
+    <Color x:Key="SemiTeal3Color">#253B2E</Color>
+    <Color x:Key="SemiTeal4Color">#314F3D</Color>
+    <Color x:Key="SemiTeal5Color">#7BB392</Color>
+    <Color x:Key="SemiTeal6Color">#99C4AB</Color>
+    <Color x:Key="SemiTeal7Color">#ADD0BC</Color>
+    <Color x:Key="SemiTeal8Color">#D3DFD8</Color>
+    <Color x:Key="SemiTeal9Color">#DFE8E3</Color>
+    <Color x:Key="SemiGreen0Color">#131F18</Color>
+    <Color x:Key="SemiGreen1Color">#18261D</Color>
+    <Color x:Key="SemiGreen2Color">#1F3126</Color>
+    <Color x:Key="SemiGreen3Color">#253B2E</Color>
+    <Color x:Key="SemiGreen4Color">#314F3D</Color>
+    <Color x:Key="SemiGreen5Color">#7BB392</Color>
+    <Color x:Key="SemiGreen6Color">#99C4AB</Color>
+    <Color x:Key="SemiGreen7Color">#ADD0BC</Color>
+    <Color x:Key="SemiGreen8Color">#D3DFD8</Color>
+    <Color x:Key="SemiGreen9Color">#DFE8E3</Color>
+    <Color x:Key="SemiLightGreen0Color">#080C0A</Color>
+    <Color x:Key="SemiLightGreen1Color">#080C0A</Color>
+    <Color x:Key="SemiLightGreen2Color">#080C0A</Color>
+    <Color x:Key="SemiLightGreen3Color">#080C0A</Color>
+    <Color x:Key="SemiLightGreen4Color">#080C0A</Color>
+    <Color x:Key="SemiLightGreen5Color">#080C0A</Color>
+    <Color x:Key="SemiLightGreen6Color">#080C0A</Color>
+    <Color x:Key="SemiLightGreen7Color">#080C0A</Color>
+    <Color x:Key="SemiLightGreen8Color">#080C0A</Color>
+    <Color x:Key="SemiLightGreen9Color">#080C0A</Color>
+    <Color x:Key="SemiLime0Color">#29241A</Color>
+    <Color x:Key="SemiLime1Color">#383122</Color>
+    <Color x:Key="SemiLime2Color">#4A3F2A</Color>
+    <Color x:Key="SemiLime3Color">#5F5034</Color>
+    <Color x:Key="SemiLime4Color">#88744D</Color>
+    <Color x:Key="SemiLime5Color">#D7C49E</Color>
+    <Color x:Key="SemiLime6Color">#DFD0B1</Color>
+    <Color x:Key="SemiLime7Color">#E7DCC5</Color>
+    <Color x:Key="SemiLime8Color">#F0E8D9</Color>
+    <Color x:Key="SemiLime9Color">#F4EFE4</Color>
+    <Color x:Key="SemiYellow0Color">#29241A</Color>
+    <Color x:Key="SemiYellow1Color">#383122</Color>
+    <Color x:Key="SemiYellow2Color">#4A3F2A</Color>
+    <Color x:Key="SemiYellow3Color">#5F5034</Color>
+    <Color x:Key="SemiYellow4Color">#88744D</Color>
+    <Color x:Key="SemiYellow5Color">#D7C49E</Color>
+    <Color x:Key="SemiYellow6Color">#DFD0B1</Color>
+    <Color x:Key="SemiYellow7Color">#E7DCC5</Color>
+    <Color x:Key="SemiYellow8Color">#F0E8D9</Color>
+    <Color x:Key="SemiYellow9Color">#F4EFE4</Color>
+    <Color x:Key="SemiAmber0Color">#29241A</Color>
+    <Color x:Key="SemiAmber1Color">#383122</Color>
+    <Color x:Key="SemiAmber2Color">#4A3F2A</Color>
+    <Color x:Key="SemiAmber3Color">#5F5034</Color>
+    <Color x:Key="SemiAmber4Color">#88744D</Color>
+    <Color x:Key="SemiAmber5Color">#D7C49E</Color>
+    <Color x:Key="SemiAmber6Color">#DFD0B1</Color>
+    <Color x:Key="SemiAmber7Color">#E7DCC5</Color>
+    <Color x:Key="SemiAmber8Color">#F0E8D9</Color>
+    <Color x:Key="SemiAmber9Color">#F4EFE4</Color>
+    <Color x:Key="SemiOrange0Color">#29241A</Color>
+    <Color x:Key="SemiOrange1Color">#383122</Color>
+    <Color x:Key="SemiOrange2Color">#4A3F2A</Color>
+    <Color x:Key="SemiOrange3Color">#5F5034</Color>
+    <Color x:Key="SemiOrange4Color">#88744D</Color>
+    <Color x:Key="SemiOrange5Color">#D7C49E</Color>
+    <Color x:Key="SemiOrange6Color">#DFD0B1</Color>
+    <Color x:Key="SemiOrange7Color">#E7DCC5</Color>
+    <Color x:Key="SemiOrange8Color">#F0E8D9</Color>
+    <Color x:Key="SemiOrange9Color">#F4EFE4</Color>
+    <Color x:Key="SemiGrey0Color">#0C120F</Color>
+    <Color x:Key="SemiGrey1Color">#131B16</Color>
+    <Color x:Key="SemiGrey2Color">#1B251F</Color>
+    <Color x:Key="SemiGrey3Color">#243129</Color>
+    <Color x:Key="SemiGrey4Color">#2F3E35</Color>
+    <Color x:Key="SemiGrey5Color">#46564D</Color>
+    <Color x:Key="SemiGrey6Color">#708278</Color>
+    <Color x:Key="SemiGrey7Color">#9CADA3</Color>
+    <Color x:Key="SemiGrey8Color">#C1D1C8</Color>
+    <Color x:Key="SemiGrey9Color">#DCE6E0</Color>
+    <Color x:Key="SemiBackground0Color">#131F18</Color>
+    <Color x:Key="SemiBackground1Color">#18261D</Color>
+    <Color x:Key="SemiBackground2Color">#1F3126</Color>
+    <Color x:Key="SemiBackground3Color">#253B2E</Color>
+    <Color x:Key="SemiBackground4Color">#314F3D</Color>
+    <Color x:Key="SemiAIPurple0Color">#080C0A</Color>
+    <Color x:Key="SemiAIPurple1Color">#080C0A</Color>
+    <Color x:Key="SemiAIPurple2Color">#080C0A</Color>
+    <Color x:Key="SemiAIPurple3Color">#080C0A</Color>
+    <Color x:Key="SemiAIPurple4Color">#080C0A</Color>
+    <Color x:Key="SemiAIPurple5Color">#080C0A</Color>
+    <Color x:Key="SemiAIPurple6Color">#080C0A</Color>
+    <Color x:Key="SemiAIPurple7Color">#080C0A</Color>
+    <Color x:Key="SemiAIPurple8Color">#080C0A</Color>
+    <Color x:Key="SemiAIPurple9Color">#080C0A</Color>
+    <SolidColorBrush x:Key="SemiWhite" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiBlack" Color="#080C0A" />
+    <SolidColorBrush x:Key="SemiRed0" Color="#302022" />
+    <SolidColorBrush x:Key="SemiRed1" Color="#3E272A" />
+    <SolidColorBrush x:Key="SemiRed2" Color="#513236" />
+    <SolidColorBrush x:Key="SemiRed3" Color="#613D42" />
+    <SolidColorBrush x:Key="SemiRed4" Color="#8C585F" />
+    <SolidColorBrush x:Key="SemiRed5" Color="#D6949D" />
+    <SolidColorBrush x:Key="SemiRed6" Color="#DFABB2" />
+    <SolidColorBrush x:Key="SemiRed7" Color="#E9C6CA" />
+    <SolidColorBrush x:Key="SemiRed8" Color="#F1DBDE" />
+    <SolidColorBrush x:Key="SemiRed9" Color="#F6E6E8" />
+    <SolidColorBrush x:Key="SemiPink0" Color="#302022" />
+    <SolidColorBrush x:Key="SemiPink1" Color="#3E272A" />
+    <SolidColorBrush x:Key="SemiPink2" Color="#513236" />
+    <SolidColorBrush x:Key="SemiPink3" Color="#613D42" />
+    <SolidColorBrush x:Key="SemiPink4" Color="#8C585F" />
+    <SolidColorBrush x:Key="SemiPink5" Color="#D6949D" />
+    <SolidColorBrush x:Key="SemiPink6" Color="#DFABB2" />
+    <SolidColorBrush x:Key="SemiPink7" Color="#E9C6CA" />
+    <SolidColorBrush x:Key="SemiPink8" Color="#F1DBDE" />
+    <SolidColorBrush x:Key="SemiPink9" Color="#F6E6E8" />
+    <SolidColorBrush x:Key="SemiPurple0" Color="#131F18" />
+    <SolidColorBrush x:Key="SemiPurple1" Color="#18261D" />
+    <SolidColorBrush x:Key="SemiPurple2" Color="#1F3126" />
+    <SolidColorBrush x:Key="SemiPurple3" Color="#253B2E" />
+    <SolidColorBrush x:Key="SemiPurple4" Color="#314F3D" />
+    <SolidColorBrush x:Key="SemiPurple5" Color="#7BB392" />
+    <SolidColorBrush x:Key="SemiPurple6" Color="#99C4AB" />
+    <SolidColorBrush x:Key="SemiPurple7" Color="#ADD0BC" />
+    <SolidColorBrush x:Key="SemiPurple8" Color="#D3DFD8" />
+    <SolidColorBrush x:Key="SemiPurple9" Color="#DFE8E3" />
+    <SolidColorBrush x:Key="SemiViolet0" Color="#131F18" />
+    <SolidColorBrush x:Key="SemiViolet1" Color="#18261D" />
+    <SolidColorBrush x:Key="SemiViolet2" Color="#1F3126" />
+    <SolidColorBrush x:Key="SemiViolet3" Color="#253B2E" />
+    <SolidColorBrush x:Key="SemiViolet4" Color="#314F3D" />
+    <SolidColorBrush x:Key="SemiViolet5" Color="#7BB392" />
+    <SolidColorBrush x:Key="SemiViolet6" Color="#99C4AB" />
+    <SolidColorBrush x:Key="SemiViolet7" Color="#ADD0BC" />
+    <SolidColorBrush x:Key="SemiViolet8" Color="#D3DFD8" />
+    <SolidColorBrush x:Key="SemiViolet9" Color="#DFE8E3" />
+    <SolidColorBrush x:Key="SemiIndigo0" Color="#131F18" />
+    <SolidColorBrush x:Key="SemiIndigo1" Color="#18261D" />
+    <SolidColorBrush x:Key="SemiIndigo2" Color="#1F3126" />
+    <SolidColorBrush x:Key="SemiIndigo3" Color="#253B2E" />
+    <SolidColorBrush x:Key="SemiIndigo4" Color="#314F3D" />
+    <SolidColorBrush x:Key="SemiIndigo5" Color="#7BB392" />
+    <SolidColorBrush x:Key="SemiIndigo6" Color="#99C4AB" />
+    <SolidColorBrush x:Key="SemiIndigo7" Color="#ADD0BC" />
+    <SolidColorBrush x:Key="SemiIndigo8" Color="#D3DFD8" />
+    <SolidColorBrush x:Key="SemiIndigo9" Color="#DFE8E3" />
+    <SolidColorBrush x:Key="SemiBlue0" Color="#131F18" />
+    <SolidColorBrush x:Key="SemiBlue1" Color="#18261D" />
+    <SolidColorBrush x:Key="SemiBlue2" Color="#1F3126" />
+    <SolidColorBrush x:Key="SemiBlue3" Color="#253B2E" />
+    <SolidColorBrush x:Key="SemiBlue4" Color="#314F3D" />
+    <SolidColorBrush x:Key="SemiBlue5" Color="#7BB392" />
+    <SolidColorBrush x:Key="SemiBlue6" Color="#99C4AB" />
+    <SolidColorBrush x:Key="SemiBlue7" Color="#ADD0BC" />
+    <SolidColorBrush x:Key="SemiBlue8" Color="#D3DFD8" />
+    <SolidColorBrush x:Key="SemiBlue9" Color="#DFE8E3" />
+    <SolidColorBrush x:Key="SemiLightBlue0" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiLightBlue1" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiLightBlue2" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiLightBlue3" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiLightBlue4" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiLightBlue5" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiLightBlue6" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiLightBlue7" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiLightBlue8" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiLightBlue9" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiCyan0" Color="#131F18" />
+    <SolidColorBrush x:Key="SemiCyan1" Color="#18261D" />
+    <SolidColorBrush x:Key="SemiCyan2" Color="#1F3126" />
+    <SolidColorBrush x:Key="SemiCyan3" Color="#253B2E" />
+    <SolidColorBrush x:Key="SemiCyan4" Color="#314F3D" />
+    <SolidColorBrush x:Key="SemiCyan5" Color="#7BB392" />
+    <SolidColorBrush x:Key="SemiCyan6" Color="#99C4AB" />
+    <SolidColorBrush x:Key="SemiCyan7" Color="#ADD0BC" />
+    <SolidColorBrush x:Key="SemiCyan8" Color="#D3DFD8" />
+    <SolidColorBrush x:Key="SemiCyan9" Color="#DFE8E3" />
+    <SolidColorBrush x:Key="SemiTeal0" Color="#131F18" />
+    <SolidColorBrush x:Key="SemiTeal1" Color="#18261D" />
+    <SolidColorBrush x:Key="SemiTeal2" Color="#1F3126" />
+    <SolidColorBrush x:Key="SemiTeal3" Color="#253B2E" />
+    <SolidColorBrush x:Key="SemiTeal4" Color="#314F3D" />
+    <SolidColorBrush x:Key="SemiTeal5" Color="#7BB392" />
+    <SolidColorBrush x:Key="SemiTeal6" Color="#99C4AB" />
+    <SolidColorBrush x:Key="SemiTeal7" Color="#ADD0BC" />
+    <SolidColorBrush x:Key="SemiTeal8" Color="#D3DFD8" />
+    <SolidColorBrush x:Key="SemiTeal9" Color="#DFE8E3" />
+    <SolidColorBrush x:Key="SemiGreen0" Color="#131F18" />
+    <SolidColorBrush x:Key="SemiGreen1" Color="#18261D" />
+    <SolidColorBrush x:Key="SemiGreen2" Color="#1F3126" />
+    <SolidColorBrush x:Key="SemiGreen3" Color="#253B2E" />
+    <SolidColorBrush x:Key="SemiGreen4" Color="#314F3D" />
+    <SolidColorBrush x:Key="SemiGreen5" Color="#7BB392" />
+    <SolidColorBrush x:Key="SemiGreen6" Color="#99C4AB" />
+    <SolidColorBrush x:Key="SemiGreen7" Color="#ADD0BC" />
+    <SolidColorBrush x:Key="SemiGreen8" Color="#D3DFD8" />
+    <SolidColorBrush x:Key="SemiGreen9" Color="#DFE8E3" />
+    <SolidColorBrush x:Key="SemiLightGreen0" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiLightGreen1" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiLightGreen2" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiLightGreen3" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiLightGreen4" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiLightGreen5" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiLightGreen6" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiLightGreen7" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiLightGreen8" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiLightGreen9" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiLime0" Color="#29241A" />
+    <SolidColorBrush x:Key="SemiLime1" Color="#383122" />
+    <SolidColorBrush x:Key="SemiLime2" Color="#4A3F2A" />
+    <SolidColorBrush x:Key="SemiLime3" Color="#5F5034" />
+    <SolidColorBrush x:Key="SemiLime4" Color="#88744D" />
+    <SolidColorBrush x:Key="SemiLime5" Color="#D7C49E" />
+    <SolidColorBrush x:Key="SemiLime6" Color="#DFD0B1" />
+    <SolidColorBrush x:Key="SemiLime7" Color="#E7DCC5" />
+    <SolidColorBrush x:Key="SemiLime8" Color="#F0E8D9" />
+    <SolidColorBrush x:Key="SemiLime9" Color="#F4EFE4" />
+    <SolidColorBrush x:Key="SemiYellow0" Color="#29241A" />
+    <SolidColorBrush x:Key="SemiYellow1" Color="#383122" />
+    <SolidColorBrush x:Key="SemiYellow2" Color="#4A3F2A" />
+    <SolidColorBrush x:Key="SemiYellow3" Color="#5F5034" />
+    <SolidColorBrush x:Key="SemiYellow4" Color="#88744D" />
+    <SolidColorBrush x:Key="SemiYellow5" Color="#D7C49E" />
+    <SolidColorBrush x:Key="SemiYellow6" Color="#DFD0B1" />
+    <SolidColorBrush x:Key="SemiYellow7" Color="#E7DCC5" />
+    <SolidColorBrush x:Key="SemiYellow8" Color="#F0E8D9" />
+    <SolidColorBrush x:Key="SemiYellow9" Color="#F4EFE4" />
+    <SolidColorBrush x:Key="SemiAmber0" Color="#29241A" />
+    <SolidColorBrush x:Key="SemiAmber1" Color="#383122" />
+    <SolidColorBrush x:Key="SemiAmber2" Color="#4A3F2A" />
+    <SolidColorBrush x:Key="SemiAmber3" Color="#5F5034" />
+    <SolidColorBrush x:Key="SemiAmber4" Color="#88744D" />
+    <SolidColorBrush x:Key="SemiAmber5" Color="#D7C49E" />
+    <SolidColorBrush x:Key="SemiAmber6" Color="#DFD0B1" />
+    <SolidColorBrush x:Key="SemiAmber7" Color="#E7DCC5" />
+    <SolidColorBrush x:Key="SemiAmber8" Color="#F0E8D9" />
+    <SolidColorBrush x:Key="SemiAmber9" Color="#F4EFE4" />
+    <SolidColorBrush x:Key="SemiOrange0" Color="#29241A" />
+    <SolidColorBrush x:Key="SemiOrange1" Color="#383122" />
+    <SolidColorBrush x:Key="SemiOrange2" Color="#4A3F2A" />
+    <SolidColorBrush x:Key="SemiOrange3" Color="#5F5034" />
+    <SolidColorBrush x:Key="SemiOrange4" Color="#88744D" />
+    <SolidColorBrush x:Key="SemiOrange5" Color="#D7C49E" />
+    <SolidColorBrush x:Key="SemiOrange6" Color="#DFD0B1" />
+    <SolidColorBrush x:Key="SemiOrange7" Color="#E7DCC5" />
+    <SolidColorBrush x:Key="SemiOrange8" Color="#F0E8D9" />
+    <SolidColorBrush x:Key="SemiOrange9" Color="#F4EFE4" />
+    <SolidColorBrush x:Key="SemiGrey0" Color="#0C120F" />
+    <SolidColorBrush x:Key="SemiGrey1" Color="#131B16" />
+    <SolidColorBrush x:Key="SemiGrey2" Color="#1B251F" />
+    <SolidColorBrush x:Key="SemiGrey3" Color="#243129" />
+    <SolidColorBrush x:Key="SemiGrey4" Color="#2F3E35" />
+    <SolidColorBrush x:Key="SemiGrey5" Color="#46564D" />
+    <SolidColorBrush x:Key="SemiGrey6" Color="#708278" />
+    <SolidColorBrush x:Key="SemiGrey7" Color="#9CADA3" />
+    <SolidColorBrush x:Key="SemiGrey8" Color="#C1D1C8" />
+    <SolidColorBrush x:Key="SemiGrey9" Color="#DCE6E0" />
+    <SolidColorBrush x:Key="SemiAIPurple0" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiAIPurple1" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiAIPurple2" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiAIPurple3" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiAIPurple4" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiAIPurple5" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiAIPurple6" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiAIPurple7" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiAIPurple8" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiAIPurple9" Color="#E0E9E4" />
     <LinearGradientBrush x:Key="SemiAIGeneral0" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#12223A" />
-        <GradientStop Offset="1" Color="#63E6BE" />
+        <GradientStop Offset="0" Color="#16211A" />
+        <GradientStop Offset="1" Color="#7BB392" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="SemiAIGeneral1" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#12223A" />
-        <GradientStop Offset="1" Color="#63E6BE" />
+        <GradientStop Offset="0" Color="#16211A" />
+        <GradientStop Offset="1" Color="#7BB392" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="SemiAIGeneral2" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#12223A" />
-        <GradientStop Offset="1" Color="#63E6BE" />
+        <GradientStop Offset="0" Color="#16211A" />
+        <GradientStop Offset="1" Color="#7BB392" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="SemiAIGeneral3" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#12223A" />
-        <GradientStop Offset="1" Color="#63E6BE" />
+        <GradientStop Offset="0" Color="#16211A" />
+        <GradientStop Offset="1" Color="#7BB392" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="SemiAIGeneral4" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#12223A" />
-        <GradientStop Offset="1" Color="#63E6BE" />
+        <GradientStop Offset="0" Color="#16211A" />
+        <GradientStop Offset="1" Color="#7BB392" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="SemiAIGeneral5" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#12223A" />
-        <GradientStop Offset="1" Color="#63E6BE" />
+        <GradientStop Offset="0" Color="#16211A" />
+        <GradientStop Offset="1" Color="#7BB392" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="SemiAIGeneral6" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#12223A" />
-        <GradientStop Offset="1" Color="#63E6BE" />
+        <GradientStop Offset="0" Color="#16211A" />
+        <GradientStop Offset="1" Color="#7BB392" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="SemiAIGeneral7" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#12223A" />
-        <GradientStop Offset="1" Color="#63E6BE" />
+        <GradientStop Offset="0" Color="#16211A" />
+        <GradientStop Offset="1" Color="#7BB392" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="SemiAIGeneral8" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#12223A" />
-        <GradientStop Offset="1" Color="#63E6BE" />
+        <GradientStop Offset="0" Color="#16211A" />
+        <GradientStop Offset="1" Color="#7BB392" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="SemiAIGeneral9" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#12223A" />
-        <GradientStop Offset="1" Color="#63E6BE" />
+        <GradientStop Offset="0" Color="#16211A" />
+        <GradientStop Offset="1" Color="#7BB392" />
     </LinearGradientBrush>
-    <SolidColorBrush x:Key="SemiColorWhite" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiColorBlack" Color="#060C16" />
-    <SolidColorBrush x:Key="SemiColorPrimary" Color="#63E6BE" />
-    <SolidColorBrush x:Key="SemiColorPrimaryPointerover" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="SemiColorPrimaryActive" Color="#B8F7E6" />
-    <SolidColorBrush x:Key="SemiColorPrimaryDisabled" Color="#1F5850" />
-    <SolidColorBrush x:Key="SemiColorPrimaryLight" Color="#63E6BE" Opacity="0.180" />
-    <SolidColorBrush x:Key="SemiColorPrimaryLightPointerover" Color="#63E6BE" Opacity="0.260" />
-    <SolidColorBrush x:Key="SemiColorPrimaryLightActive" Color="#63E6BE" Opacity="0.340" />
-    <SolidColorBrush x:Key="SemiColorSecondary" Color="#A9C4DA" />
-    <SolidColorBrush x:Key="SemiColorSecondaryPointerover" Color="#C8DFEE" />
-    <SolidColorBrush x:Key="SemiColorSecondaryActive" Color="#E6F3FB" />
-    <SolidColorBrush x:Key="SemiColorSecondaryDisabled" Color="#3F5469" />
-    <SolidColorBrush x:Key="SemiColorSecondaryLight" Color="#A9C4DA" Opacity="0.180" />
-    <SolidColorBrush x:Key="SemiColorSecondaryLightPointerover" Color="#A9C4DA" Opacity="0.260" />
-    <SolidColorBrush x:Key="SemiColorSecondaryLightActive" Color="#A9C4DA" Opacity="0.340" />
-    <SolidColorBrush x:Key="SemiColorTertiary" Color="#8096AC" />
-    <SolidColorBrush x:Key="SemiColorTertiaryPointerover" Color="#99AEC2" />
-    <SolidColorBrush x:Key="SemiColorTertiaryActive" Color="#B4C6D6" />
-    <SolidColorBrush x:Key="SemiColorTertiaryLight" Color="#8096AC" Opacity="0.180" />
-    <SolidColorBrush x:Key="SemiColorTertiaryLightPointerover" Color="#8096AC" Opacity="0.260" />
-    <SolidColorBrush x:Key="SemiColorTertiaryLightActive" Color="#8096AC" Opacity="0.340" />
-    <SolidColorBrush x:Key="SemiColorInformation" Color="#63E6BE" />
-    <SolidColorBrush x:Key="SemiColorInformationPointerover" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="SemiColorInformationActive" Color="#B8F7E6" />
-    <SolidColorBrush x:Key="SemiColorInformationDisabled" Color="#1F5850" />
-    <SolidColorBrush x:Key="SemiColorInformationLight" Color="#63E6BE" Opacity="0.180" />
-    <SolidColorBrush x:Key="SemiColorInformationLightPointerover" Color="#63E6BE" Opacity="0.260" />
-    <SolidColorBrush x:Key="SemiColorInformationLightActive" Color="#63E6BE" Opacity="0.340" />
-    <SolidColorBrush x:Key="SemiColorSuccess" Color="#63E6BE" />
-    <SolidColorBrush x:Key="SemiColorSuccessPointerover" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="SemiColorSuccessActive" Color="#B8F7E6" />
-    <SolidColorBrush x:Key="SemiColorSuccessDisabled" Color="#1F5850" />
-    <SolidColorBrush x:Key="SemiColorSuccessLight" Color="#63E6BE" Opacity="0.180" />
-    <SolidColorBrush x:Key="SemiColorSuccessLightPointerover" Color="#63E6BE" Opacity="0.260" />
-    <SolidColorBrush x:Key="SemiColorSuccessLightActive" Color="#63E6BE" Opacity="0.340" />
-    <SolidColorBrush x:Key="SemiColorWarning" Color="#FFD48A" />
-    <SolidColorBrush x:Key="SemiColorWarningPointerover" Color="#FFE0A6" />
-    <SolidColorBrush x:Key="SemiColorWarningActive" Color="#FFECC4" />
-    <SolidColorBrush x:Key="SemiColorWarningLight" Color="#FFD48A" Opacity="0.180" />
-    <SolidColorBrush x:Key="SemiColorWarningLightPointerover" Color="#FFD48A" Opacity="0.260" />
-    <SolidColorBrush x:Key="SemiColorWarningLightActive" Color="#FFD48A" Opacity="0.340" />
-    <SolidColorBrush x:Key="SemiColorDanger" Color="#FF7A8A" />
-    <SolidColorBrush x:Key="SemiColorDangerPointerover" Color="#FF9BA8" />
-    <SolidColorBrush x:Key="SemiColorDangerActive" Color="#FFC2C8" />
-    <SolidColorBrush x:Key="SemiColorDangerLight" Color="#FF7A8A" Opacity="0.180" />
-    <SolidColorBrush x:Key="SemiColorDangerLightPointerover" Color="#FF7A8A" Opacity="0.260" />
-    <SolidColorBrush x:Key="SemiColorDangerLightActive" Color="#FF7A8A" Opacity="0.340" />
+    <SolidColorBrush x:Key="SemiColorWhite" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiColorBlack" Color="#080C0A" />
+    <SolidColorBrush x:Key="SemiColorPrimary" Color="#7BB392" />
+    <SolidColorBrush x:Key="SemiColorPrimaryPointerover" Color="#99C4AB" />
+    <SolidColorBrush x:Key="SemiColorPrimaryActive" Color="#B7D6C4" />
+    <SolidColorBrush x:Key="SemiColorPrimaryDisabled" Color="#23332A" />
+    <SolidColorBrush x:Key="SemiColorPrimaryLight" Color="#7BB392" Opacity="0.180" />
+    <SolidColorBrush x:Key="SemiColorPrimaryLightPointerover" Color="#7BB392" Opacity="0.260" />
+    <SolidColorBrush x:Key="SemiColorPrimaryLightActive" Color="#7BB392" Opacity="0.340" />
+    <SolidColorBrush x:Key="SemiColorSecondary" Color="#A6BEB0" />
+    <SolidColorBrush x:Key="SemiColorSecondaryPointerover" Color="#BFD4C8" />
+    <SolidColorBrush x:Key="SemiColorSecondaryActive" Color="#D8E3DC" />
+    <SolidColorBrush x:Key="SemiColorSecondaryDisabled" Color="#38443D" />
+    <SolidColorBrush x:Key="SemiColorSecondaryLight" Color="#A6BEB0" Opacity="0.180" />
+    <SolidColorBrush x:Key="SemiColorSecondaryLightPointerover" Color="#A6BEB0" Opacity="0.260" />
+    <SolidColorBrush x:Key="SemiColorSecondaryLightActive" Color="#A6BEB0" Opacity="0.340" />
+    <SolidColorBrush x:Key="SemiColorTertiary" Color="#7B8E83" />
+    <SolidColorBrush x:Key="SemiColorTertiaryPointerover" Color="#97A99E" />
+    <SolidColorBrush x:Key="SemiColorTertiaryActive" Color="#ADBDB4" />
+    <SolidColorBrush x:Key="SemiColorTertiaryLight" Color="#7B8E83" Opacity="0.180" />
+    <SolidColorBrush x:Key="SemiColorTertiaryLightPointerover" Color="#7B8E83" Opacity="0.260" />
+    <SolidColorBrush x:Key="SemiColorTertiaryLightActive" Color="#7B8E83" Opacity="0.340" />
+    <SolidColorBrush x:Key="SemiColorInformation" Color="#7BB392" />
+    <SolidColorBrush x:Key="SemiColorInformationPointerover" Color="#99C4AB" />
+    <SolidColorBrush x:Key="SemiColorInformationActive" Color="#B7D6C4" />
+    <SolidColorBrush x:Key="SemiColorInformationDisabled" Color="#23332A" />
+    <SolidColorBrush x:Key="SemiColorInformationLight" Color="#7BB392" Opacity="0.180" />
+    <SolidColorBrush x:Key="SemiColorInformationLightPointerover" Color="#7BB392" Opacity="0.260" />
+    <SolidColorBrush x:Key="SemiColorInformationLightActive" Color="#7BB392" Opacity="0.340" />
+    <SolidColorBrush x:Key="SemiColorSuccess" Color="#7BB392" />
+    <SolidColorBrush x:Key="SemiColorSuccessPointerover" Color="#99C4AB" />
+    <SolidColorBrush x:Key="SemiColorSuccessActive" Color="#B7D6C4" />
+    <SolidColorBrush x:Key="SemiColorSuccessDisabled" Color="#23332A" />
+    <SolidColorBrush x:Key="SemiColorSuccessLight" Color="#7BB392" Opacity="0.180" />
+    <SolidColorBrush x:Key="SemiColorSuccessLightPointerover" Color="#7BB392" Opacity="0.260" />
+    <SolidColorBrush x:Key="SemiColorSuccessLightActive" Color="#7BB392" Opacity="0.340" />
+    <SolidColorBrush x:Key="SemiColorWarning" Color="#D7C49E" />
+    <SolidColorBrush x:Key="SemiColorWarningPointerover" Color="#DFD0B1" />
+    <SolidColorBrush x:Key="SemiColorWarningActive" Color="#E7DCC5" />
+    <SolidColorBrush x:Key="SemiColorWarningLight" Color="#D7C49E" Opacity="0.180" />
+    <SolidColorBrush x:Key="SemiColorWarningLightPointerover" Color="#D7C49E" Opacity="0.260" />
+    <SolidColorBrush x:Key="SemiColorWarningLightActive" Color="#D7C49E" Opacity="0.340" />
+    <SolidColorBrush x:Key="SemiColorDanger" Color="#D6949D" />
+    <SolidColorBrush x:Key="SemiColorDangerPointerover" Color="#DFABB2" />
+    <SolidColorBrush x:Key="SemiColorDangerActive" Color="#E9C6CA" />
+    <SolidColorBrush x:Key="SemiColorDangerLight" Color="#D6949D" Opacity="0.180" />
+    <SolidColorBrush x:Key="SemiColorDangerLightPointerover" Color="#D6949D" Opacity="0.260" />
+    <SolidColorBrush x:Key="SemiColorDangerLightActive" Color="#D6949D" Opacity="0.340" />
     <LinearGradientBrush x:Key="SemiColorAIGeneral" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#12223A" />
-        <GradientStop Offset="1" Color="#63E6BE" />
+        <GradientStop Offset="0" Color="#16211A" />
+        <GradientStop Offset="1" Color="#7BB392" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="SemiColorAIGeneralPointerover" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#12223A" />
-        <GradientStop Offset="1" Color="#63E6BE" />
+        <GradientStop Offset="0" Color="#16211A" />
+        <GradientStop Offset="1" Color="#7BB392" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="SemiColorAIGeneralActive" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#12223A" />
-        <GradientStop Offset="1" Color="#63E6BE" />
+        <GradientStop Offset="0" Color="#16211A" />
+        <GradientStop Offset="1" Color="#7BB392" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="SemiColorAIGeneralDisabled" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#0A1524" />
-        <GradientStop Offset="1" Color="#294760" />
+        <GradientStop Offset="0" Color="#0D1410" />
+        <GradientStop Offset="1" Color="#2A3930" />
     </LinearGradientBrush>
-    <SolidColorBrush x:Key="SemiColorAIPurple" Color="#63E6BE" />
-    <SolidColorBrush x:Key="SemiColorAIPurplePointerover" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="SemiColorAIPurpleActive" Color="#B8F7E6" />
-    <SolidColorBrush x:Key="SemiColorAIPurpleDisabled" Color="#1F5850" />
+    <SolidColorBrush x:Key="SemiColorAIPurple" Color="#7BB392" />
+    <SolidColorBrush x:Key="SemiColorAIPurplePointerover" Color="#99C4AB" />
+    <SolidColorBrush x:Key="SemiColorAIPurpleActive" Color="#B7D6C4" />
+    <SolidColorBrush x:Key="SemiColorAIPurpleDisabled" Color="#23332A" />
     <LinearGradientBrush x:Key="SemiColorAIBackgroundBottom" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#0C1728" />
-        <GradientStop Offset="1" Color="#162A45" />
+        <GradientStop Offset="0" Color="#0F1712" />
+        <GradientStop Offset="1" Color="#1A2720" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="SemiColorAIBackgroundBottomPointerover" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#0C1728" />
-        <GradientStop Offset="1" Color="#162A45" />
+        <GradientStop Offset="0" Color="#0F1712" />
+        <GradientStop Offset="1" Color="#1A2720" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="SemiColorAIBackgroundBottomActive" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#0C1728" />
-        <GradientStop Offset="1" Color="#162A45" />
+        <GradientStop Offset="0" Color="#0F1712" />
+        <GradientStop Offset="1" Color="#1A2720" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="SemiColorAIBackgroundTop" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#0C1728" />
-        <GradientStop Offset="1" Color="#162A45" />
+        <GradientStop Offset="0" Color="#0F1712" />
+        <GradientStop Offset="1" Color="#1A2720" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="SemiColorAIBackgroundTopPointerover" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#0C1728" />
-        <GradientStop Offset="1" Color="#162A45" />
+        <GradientStop Offset="0" Color="#0F1712" />
+        <GradientStop Offset="1" Color="#1A2720" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="SemiColorAIBackgroundTopActive" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#0C1728" />
-        <GradientStop Offset="1" Color="#162A45" />
+        <GradientStop Offset="0" Color="#0F1712" />
+        <GradientStop Offset="1" Color="#1A2720" />
     </LinearGradientBrush>
-    <SolidColorBrush x:Key="SemiColorText0" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SemiColorText1" Color="#F2F8FF" Opacity="0.800" />
-    <SolidColorBrush x:Key="SemiColorText2" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="SemiColorText3" Color="#F2F8FF" Opacity="0.380" />
-    <SolidColorBrush x:Key="SemiColorLink" Color="#63E6BE" />
-    <SolidColorBrush x:Key="SemiColorLinkPointerover" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="SemiColorLinkActive" Color="#B8F7E6" />
-    <SolidColorBrush x:Key="SemiColorLinkVisited" Color="#63E6BE" />
-    <SolidColorBrush x:Key="SemiColorBackground0" Color="#07101D" />
-    <SolidColorBrush x:Key="SemiColorBackground1" Color="#0C1728" />
-    <SolidColorBrush x:Key="SemiColorBackground2" Color="#12223A" />
-    <SolidColorBrush x:Key="SemiColorBackground3" Color="#162A45" />
-    <SolidColorBrush x:Key="SemiColorBackground4" Color="#203754" />
-    <SolidColorBrush x:Key="SemiColorFill0" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="SemiColorFill1" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="SemiColorFill2" Color="#38FFFFFF" />
-    <SolidColorBrush x:Key="SemiColorBorder" Color="#33C7E8FF" />
-    <SolidColorBrush x:Key="SemiColorFocusBorder" Color="#63E6BE" />
-    <SolidColorBrush x:Key="SemiColorDisabledText" Color="#7791A8" />
-    <SolidColorBrush x:Key="SemiColorDisabledBorder" Color="#294760" />
-    <SolidColorBrush x:Key="SemiColorDisabledBackground" Color="#0A1524" />
-    <SolidColorBrush x:Key="SemiColorDisabledFill" Color="#0DFFFFFF" />
-    <SolidColorBrush x:Key="SemiColorNavBackground" Color="#0C1728" />
-    <SolidColorBrush x:Key="SemiColorOverlayBackground" Color="#99040A12" />
-    <SolidColorBrush x:Key="SemiColorHighlightBackground" Color="#1C4657" />
-    <SolidColorBrush x:Key="SemiColorHighlight" Color="#F2F8FF" />
+    <SolidColorBrush x:Key="SemiColorText0" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SemiColorText1" Color="#E0E9E4" Opacity="0.800" />
+    <SolidColorBrush x:Key="SemiColorText2" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="SemiColorText3" Color="#E0E9E4" Opacity="0.380" />
+    <SolidColorBrush x:Key="SemiColorLink" Color="#7BB392" />
+    <SolidColorBrush x:Key="SemiColorLinkPointerover" Color="#99C4AB" />
+    <SolidColorBrush x:Key="SemiColorLinkActive" Color="#B7D6C4" />
+    <SolidColorBrush x:Key="SemiColorLinkVisited" Color="#7BB392" />
+    <SolidColorBrush x:Key="SemiColorBackground0" Color="#0A100C" />
+    <SolidColorBrush x:Key="SemiColorBackground1" Color="#0F1712" />
+    <SolidColorBrush x:Key="SemiColorBackground2" Color="#16211A" />
+    <SolidColorBrush x:Key="SemiColorBackground3" Color="#1A2720" />
+    <SolidColorBrush x:Key="SemiColorBackground4" Color="#233129" />
+    <SolidColorBrush x:Key="SemiColorFill0" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="SemiColorFill1" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="SemiColorFill2" Color="#38EFF1F0" />
+    <SolidColorBrush x:Key="SemiColorBorder" Color="#33C4DDCF" />
+    <SolidColorBrush x:Key="SemiColorFocusBorder" Color="#7BB392" />
+    <SolidColorBrush x:Key="SemiColorDisabledText" Color="#72877B" />
+    <SolidColorBrush x:Key="SemiColorDisabledBorder" Color="#2A3930" />
+    <SolidColorBrush x:Key="SemiColorDisabledBackground" Color="#0D1410" />
+    <SolidColorBrush x:Key="SemiColorDisabledFill" Color="#0DEFF1F0" />
+    <SolidColorBrush x:Key="SemiColorNavBackground" Color="#0F1712" />
+    <SolidColorBrush x:Key="SemiColorOverlayBackground" Color="#99060A08" />
+    <SolidColorBrush x:Key="SemiColorHighlightBackground" Color="#213128" />
+    <SolidColorBrush x:Key="SemiColorHighlight" Color="#E0E9E4" />
     <BoxShadows x:Key="SemiColorShadow">0 8 24 0 #26000000</BoxShadows>
     <BoxShadows x:Key="SemiShadowElevated">0 16 48 0 #59000000</BoxShadows>
 
-    <SolidColorBrush x:Key="AdornerLayerBorderBrush" Color="#63E6BE" Opacity="0.340" />
-    <SolidColorBrush x:Key="AdornerLayerSolidBorderBrush" Color="#F2F8FF" />
+    <SolidColorBrush x:Key="AdornerLayerBorderBrush" Color="#7BB392" Opacity="0.340" />
+    <SolidColorBrush x:Key="AdornerLayerSolidBorderBrush" Color="#E0E9E4" />
     <BoxShadows x:Key="AutoCompleteBoxPopupBoxShadow">0 16 40 0 #59000000</BoxShadows>
-    <SolidColorBrush x:Key="AutoCompleteBoxPopupBackground" Color="#E6142338" />
-    <SolidColorBrush x:Key="AutoCompleteBoxPopupBorderBrush" Color="#4DC7E8FF" />
+    <SolidColorBrush x:Key="AutoCompleteBoxPopupBackground" Color="#E616201B" />
+    <SolidColorBrush x:Key="AutoCompleteBoxPopupBorderBrush" Color="#4DC4DDCF" />
     <BoxShadows x:Key="BorderCardBoxShadow">0 8 24 0 #26000000</BoxShadows>
-    <SolidColorBrush x:Key="BorderCardBackground" Color="#26FFFFFF" />
-    <SolidColorBrush x:Key="BorderCardBorderBrush" Color="#38C7E8FF" />
-    <SolidColorBrush x:Key="ButtonDefaultPrimaryForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="ButtonDefaultSecondaryForeground" Color="#A9C4DA" />
-    <SolidColorBrush x:Key="ButtonDefaultTertiaryForeground" Color="#F2F8FF" Opacity="0.800" />
-    <SolidColorBrush x:Key="ButtonDefaultSuccessForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="ButtonDefaultWarningForeground" Color="#FFD48A" />
-    <SolidColorBrush x:Key="ButtonDefaultDangerForeground" Color="#FF7A8A" />
-    <SolidColorBrush x:Key="ButtonDefaultDisabledForeground" Color="#7791A8" />
-    <SolidColorBrush x:Key="ButtonDefaultBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="ButtonDefaultPointeroverBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="ButtonDefaultPressedBackground" Color="#38FFFFFF" />
-    <SolidColorBrush x:Key="ButtonDefaultBorderBrush" Color="#33FFFFFF" />
-    <SolidColorBrush x:Key="ButtonDefaultPointeroverBorderBrush" Color="#4DFFFFFF" />
-    <SolidColorBrush x:Key="ButtonDefaultPressedBorderBrush" Color="#59FFFFFF" />
-    <SolidColorBrush x:Key="ButtonDefaultDisabledBorderBrush" Color="#1FFFFFFF" />
-    <SolidColorBrush x:Key="ButtonSolidForeground" Color="#07101D" />
-    <SolidColorBrush x:Key="ButtonSolidPrimaryBackground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="ButtonSolidPrimaryPointeroverBackground" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="ButtonSolidPrimaryPressedForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="ButtonSolidPrimaryPressedBackground" Color="#B8F7E6" />
-    <SolidColorBrush x:Key="ButtonSolidSecondaryBackground" Color="#A9C4DA" />
-    <SolidColorBrush x:Key="ButtonSolidSecondaryPointeroverBackground" Color="#C8DFEE" />
-    <SolidColorBrush x:Key="ButtonSolidSecondaryPressedBackground" Color="#E6F3FB" />
-    <SolidColorBrush x:Key="ButtonSolidTertiaryBackground" Color="#8096AC" />
-    <SolidColorBrush x:Key="ButtonSolidTertiaryPointeroverBackground" Color="#99AEC2" />
-    <SolidColorBrush x:Key="ButtonSolidTertiaryPressedBackground" Color="#B4C6D6" />
-    <SolidColorBrush x:Key="ButtonSolidSuccessBackground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="ButtonSolidSuccessPointeroverBackground" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="ButtonSolidSuccessPressedBackground" Color="#B8F7E6" />
-    <SolidColorBrush x:Key="ButtonSolidWarningBackground" Color="#FFD48A" />
-    <SolidColorBrush x:Key="ButtonSolidWarningPointeroverBackground" Color="#FFE0A6" />
-    <SolidColorBrush x:Key="ButtonSolidWarningPressedBackground" Color="#FFECC4" />
-    <SolidColorBrush x:Key="ButtonSolidDangerBackground" Color="#FF7A8A" />
-    <SolidColorBrush x:Key="ButtonSolidDangerPointeroverBackground" Color="#FF9BA8" />
-    <SolidColorBrush x:Key="ButtonSolidDangerPressedBackground" Color="#FFC2C8" />
-    <SolidColorBrush x:Key="ButtonSolidPrimaryBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="ButtonSolidPrimaryPointeroverBorderBrush" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="ButtonSolidPrimaryPressedBorderBrush" Color="#B8F7E6" />
-    <SolidColorBrush x:Key="ButtonSolidSecondaryBorderBrush" Color="#A9C4DA" />
-    <SolidColorBrush x:Key="ButtonSolidSecondaryPointeroverBorderBrush" Color="#C8DFEE" />
-    <SolidColorBrush x:Key="ButtonSolidSecondaryPressedBorderBrush" Color="#E6F3FB" />
-    <SolidColorBrush x:Key="ButtonSolidTertiaryBorderBrush" Color="#8096AC" />
-    <SolidColorBrush x:Key="ButtonSolidTertiaryPointeroverBorderBrush" Color="#99AEC2" />
-    <SolidColorBrush x:Key="ButtonSolidTertiaryPressedBorderBrush" Color="#B4C6D6" />
-    <SolidColorBrush x:Key="ButtonSolidSuccessBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="ButtonSolidSuccessPointeroverBorderBrush" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="ButtonSolidSuccessPressedBorderBrush" Color="#B8F7E6" />
-    <SolidColorBrush x:Key="ButtonSolidWarningBorderBrush" Color="#FFD48A" />
-    <SolidColorBrush x:Key="ButtonSolidWarningPointeroverBorderBrush" Color="#FFE0A6" />
-    <SolidColorBrush x:Key="ButtonSolidWarningPressedBorderBrush" Color="#FFECC4" />
-    <SolidColorBrush x:Key="ButtonSolidDangerBorderBrush" Color="#FF7A8A" />
-    <SolidColorBrush x:Key="ButtonSolidDangerPointeroverBorderBrush" Color="#FF9BA8" />
-    <SolidColorBrush x:Key="ButtonSolidDangerPressedBorderBrush" Color="#FFC2C8" />
-    <SolidColorBrush x:Key="ButtonSolidDisabledForeground" Color="#7791A8" />
-    <SolidColorBrush x:Key="ButtonSolidDisabledBackground" Color="#0A1524" />
+    <SolidColorBrush x:Key="BorderCardBackground" Color="#26EFF1F0" />
+    <SolidColorBrush x:Key="BorderCardBorderBrush" Color="#38C4DDCF" />
+    <SolidColorBrush x:Key="ButtonDefaultPrimaryForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="ButtonDefaultSecondaryForeground" Color="#A6BEB0" />
+    <SolidColorBrush x:Key="ButtonDefaultTertiaryForeground" Color="#E0E9E4" Opacity="0.800" />
+    <SolidColorBrush x:Key="ButtonDefaultSuccessForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="ButtonDefaultWarningForeground" Color="#D7C49E" />
+    <SolidColorBrush x:Key="ButtonDefaultDangerForeground" Color="#D6949D" />
+    <SolidColorBrush x:Key="ButtonDefaultDisabledForeground" Color="#72877B" />
+    <SolidColorBrush x:Key="ButtonDefaultBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="ButtonDefaultPointeroverBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="ButtonDefaultPressedBackground" Color="#38EFF1F0" />
+    <SolidColorBrush x:Key="ButtonDefaultBorderBrush" Color="#33EFF1F0" />
+    <SolidColorBrush x:Key="ButtonDefaultPointeroverBorderBrush" Color="#4DEFF1F0" />
+    <SolidColorBrush x:Key="ButtonDefaultPressedBorderBrush" Color="#59EFF1F0" />
+    <SolidColorBrush x:Key="ButtonDefaultDisabledBorderBrush" Color="#1FEFF1F0" />
+    <SolidColorBrush x:Key="ButtonSolidForeground" Color="#0A100C" />
+    <SolidColorBrush x:Key="ButtonSolidPrimaryBackground" Color="#7BB392" />
+    <SolidColorBrush x:Key="ButtonSolidPrimaryPointeroverBackground" Color="#99C4AB" />
+    <SolidColorBrush x:Key="ButtonSolidPrimaryPressedForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="ButtonSolidPrimaryPressedBackground" Color="#B7D6C4" />
+    <SolidColorBrush x:Key="ButtonSolidSecondaryBackground" Color="#A6BEB0" />
+    <SolidColorBrush x:Key="ButtonSolidSecondaryPointeroverBackground" Color="#BFD4C8" />
+    <SolidColorBrush x:Key="ButtonSolidSecondaryPressedBackground" Color="#D8E3DC" />
+    <SolidColorBrush x:Key="ButtonSolidTertiaryBackground" Color="#7B8E83" />
+    <SolidColorBrush x:Key="ButtonSolidTertiaryPointeroverBackground" Color="#97A99E" />
+    <SolidColorBrush x:Key="ButtonSolidTertiaryPressedBackground" Color="#ADBDB4" />
+    <SolidColorBrush x:Key="ButtonSolidSuccessBackground" Color="#7BB392" />
+    <SolidColorBrush x:Key="ButtonSolidSuccessPointeroverBackground" Color="#99C4AB" />
+    <SolidColorBrush x:Key="ButtonSolidSuccessPressedBackground" Color="#B7D6C4" />
+    <SolidColorBrush x:Key="ButtonSolidWarningBackground" Color="#D7C49E" />
+    <SolidColorBrush x:Key="ButtonSolidWarningPointeroverBackground" Color="#DFD0B1" />
+    <SolidColorBrush x:Key="ButtonSolidWarningPressedBackground" Color="#E7DCC5" />
+    <SolidColorBrush x:Key="ButtonSolidDangerBackground" Color="#D6949D" />
+    <SolidColorBrush x:Key="ButtonSolidDangerPointeroverBackground" Color="#DFABB2" />
+    <SolidColorBrush x:Key="ButtonSolidDangerPressedBackground" Color="#E9C6CA" />
+    <SolidColorBrush x:Key="ButtonSolidPrimaryBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="ButtonSolidPrimaryPointeroverBorderBrush" Color="#99C4AB" />
+    <SolidColorBrush x:Key="ButtonSolidPrimaryPressedBorderBrush" Color="#B7D6C4" />
+    <SolidColorBrush x:Key="ButtonSolidSecondaryBorderBrush" Color="#A6BEB0" />
+    <SolidColorBrush x:Key="ButtonSolidSecondaryPointeroverBorderBrush" Color="#BFD4C8" />
+    <SolidColorBrush x:Key="ButtonSolidSecondaryPressedBorderBrush" Color="#D8E3DC" />
+    <SolidColorBrush x:Key="ButtonSolidTertiaryBorderBrush" Color="#7B8E83" />
+    <SolidColorBrush x:Key="ButtonSolidTertiaryPointeroverBorderBrush" Color="#97A99E" />
+    <SolidColorBrush x:Key="ButtonSolidTertiaryPressedBorderBrush" Color="#ADBDB4" />
+    <SolidColorBrush x:Key="ButtonSolidSuccessBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="ButtonSolidSuccessPointeroverBorderBrush" Color="#99C4AB" />
+    <SolidColorBrush x:Key="ButtonSolidSuccessPressedBorderBrush" Color="#B7D6C4" />
+    <SolidColorBrush x:Key="ButtonSolidWarningBorderBrush" Color="#D7C49E" />
+    <SolidColorBrush x:Key="ButtonSolidWarningPointeroverBorderBrush" Color="#DFD0B1" />
+    <SolidColorBrush x:Key="ButtonSolidWarningPressedBorderBrush" Color="#E7DCC5" />
+    <SolidColorBrush x:Key="ButtonSolidDangerBorderBrush" Color="#D6949D" />
+    <SolidColorBrush x:Key="ButtonSolidDangerPointeroverBorderBrush" Color="#DFABB2" />
+    <SolidColorBrush x:Key="ButtonSolidDangerPressedBorderBrush" Color="#E9C6CA" />
+    <SolidColorBrush x:Key="ButtonSolidDisabledForeground" Color="#72877B" />
+    <SolidColorBrush x:Key="ButtonSolidDisabledBackground" Color="#0D1410" />
     <SolidColorBrush x:Key="ButtonSolidDisabledBorderBrush" Color="Transparent" />
-    <SolidColorBrush x:Key="ButtonOutlineBackground" Color="#1AFFFFFF" />
-    <SolidColorBrush x:Key="ButtonOutlineBorderBrush" Color="#4DC7E8FF" />
-    <SolidColorBrush x:Key="ButtonOutlinePointeroverBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="ButtonOutlinePressedBackground" Color="#38FFFFFF" />
-    <SolidColorBrush x:Key="ButtonOutlineSuccessBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="ButtonOutlineWarningBorderBrush" Color="#FFD48A" />
-    <SolidColorBrush x:Key="ButtonOutlineDangerBorderBrush" Color="#FF7A8A" />
-    <SolidColorBrush x:Key="ButtonBorderlessBackground" Color="#1FFFFFFF" />
-    <SolidColorBrush x:Key="ButtonBorderlessBorderBrush" Color="#33FFFFFF" />
-    <SolidColorBrush x:Key="ButtonDefaultColorfulPrimaryForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="ButtonSolidColorfulPrimaryBackground" Color="#0C1728" />
-    <SolidColorBrush x:Key="ButtonSolidColorfulPrimaryPointeroverBackground" Color="#0C1728" />
-    <SolidColorBrush x:Key="ButtonSolidColorfulPrimaryPressedBackground" Color="#0C1728" />
-    <SolidColorBrush x:Key="ButtonSolidColorfulTertiaryForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="ButtonSolidColorfulTertiaryBackground" Color="#0C1728" />
-    <SolidColorBrush x:Key="ButtonSolidColorfulTertiaryPointeroverBackground" Color="#0C1728" />
-    <SolidColorBrush x:Key="ButtonSolidColorfulTertiaryPressedBackground" Color="#0C1728" />
-    <SolidColorBrush x:Key="ButtonOutlineColorfulPrimaryForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="ButtonOutlineColorfulPrimaryBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="ButtonInputInnerForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="ButtonInputInnerPointeroverForeground" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="ButtonInputInnerPressedForeground" Color="#B8F7E6" />
-    <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonBackground" Color="#12223A" />
-    <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonPointeroverBackground" Color="#17FFFFFF" />
+    <SolidColorBrush x:Key="ButtonOutlineBackground" Color="#1AEFF1F0" />
+    <SolidColorBrush x:Key="ButtonOutlineBorderBrush" Color="#4DC4DDCF" />
+    <SolidColorBrush x:Key="ButtonOutlinePointeroverBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="ButtonOutlinePressedBackground" Color="#38EFF1F0" />
+    <SolidColorBrush x:Key="ButtonOutlineSuccessBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="ButtonOutlineWarningBorderBrush" Color="#D7C49E" />
+    <SolidColorBrush x:Key="ButtonOutlineDangerBorderBrush" Color="#D6949D" />
+    <SolidColorBrush x:Key="ButtonBorderlessBackground" Color="#1FEFF1F0" />
+    <SolidColorBrush x:Key="ButtonBorderlessBorderBrush" Color="#33EFF1F0" />
+    <SolidColorBrush x:Key="ButtonDefaultColorfulPrimaryForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="ButtonSolidColorfulPrimaryBackground" Color="#0F1712" />
+    <SolidColorBrush x:Key="ButtonSolidColorfulPrimaryPointeroverBackground" Color="#0F1712" />
+    <SolidColorBrush x:Key="ButtonSolidColorfulPrimaryPressedBackground" Color="#0F1712" />
+    <SolidColorBrush x:Key="ButtonSolidColorfulTertiaryForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="ButtonSolidColorfulTertiaryBackground" Color="#0F1712" />
+    <SolidColorBrush x:Key="ButtonSolidColorfulTertiaryPointeroverBackground" Color="#0F1712" />
+    <SolidColorBrush x:Key="ButtonSolidColorfulTertiaryPressedBackground" Color="#0F1712" />
+    <SolidColorBrush x:Key="ButtonOutlineColorfulPrimaryForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="ButtonOutlineColorfulPrimaryBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="ButtonInputInnerForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="ButtonInputInnerPointeroverForeground" Color="#99C4AB" />
+    <SolidColorBrush x:Key="ButtonInputInnerPressedForeground" Color="#B7D6C4" />
+    <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonBackground" Color="#16211A" />
+    <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonPointeroverBackground" Color="#17EFF1F0" />
     <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonPointeroverBorderBrush" Color="Transparent" />
-    <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonPressedBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonDisabledBackground" Color="#294760" />
-    <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonBorderBrush" Color="#33C7E8FF" />
-    <SolidColorBrush x:Key="CalendarBackground" Color="#E6142338" />
-    <SolidColorBrush x:Key="CalendarForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="CalendarBorderBrush" Color="#4DC7E8FF" />
-    <SolidColorBrush x:Key="CalendarItemWeekDayNameForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="CalendarItemIconForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="CalendarItemCalendarButtonBackground" Color="#E6142338" />
-    <SolidColorBrush x:Key="CalendarItemCalendarButtonForeground" Color="#F2F8FF" />
+    <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonPressedBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonDisabledBackground" Color="#2A3930" />
+    <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonBorderBrush" Color="#33C4DDCF" />
+    <SolidColorBrush x:Key="CalendarBackground" Color="#E616201B" />
+    <SolidColorBrush x:Key="CalendarForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="CalendarBorderBrush" Color="#4DC4DDCF" />
+    <SolidColorBrush x:Key="CalendarItemWeekDayNameForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="CalendarItemIconForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="CalendarItemCalendarButtonBackground" Color="#E616201B" />
+    <SolidColorBrush x:Key="CalendarItemCalendarButtonForeground" Color="#E0E9E4" />
     <SolidColorBrush x:Key="CalendarItemCalendarButtonBorderBrush" Color="Transparent" />
-    <SolidColorBrush x:Key="CalendarItemCalendarButtonPointeroverBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="CalendarItemCalendarButtonPressedBackground" Color="#38FFFFFF" />
-    <SolidColorBrush x:Key="CalendarItemCalendarButtonSelectedBackground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="CalendarItemCalendarButtonSelectedForeground" Color="#162A45" />
-    <SolidColorBrush x:Key="CalendarItemCalendarButtonDisabledForeground" Color="#7791A8" />
-    <SolidColorBrush x:Key="CalendarItemCalendarButtonBlackoutForeground" Color="#F2F8FF" Opacity="0.380" />
-    <SolidColorBrush x:Key="CalendarItemCalendarButtonInactiveForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="CalendarItemCalendarDayButtonForeground" Color="#F2F8FF" />
+    <SolidColorBrush x:Key="CalendarItemCalendarButtonPointeroverBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="CalendarItemCalendarButtonPressedBackground" Color="#38EFF1F0" />
+    <SolidColorBrush x:Key="CalendarItemCalendarButtonSelectedBackground" Color="#7BB392" />
+    <SolidColorBrush x:Key="CalendarItemCalendarButtonSelectedForeground" Color="#1A2720" />
+    <SolidColorBrush x:Key="CalendarItemCalendarButtonDisabledForeground" Color="#72877B" />
+    <SolidColorBrush x:Key="CalendarItemCalendarButtonBlackoutForeground" Color="#E0E9E4" Opacity="0.380" />
+    <SolidColorBrush x:Key="CalendarItemCalendarButtonInactiveForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="CalendarItemCalendarDayButtonForeground" Color="#E0E9E4" />
     <SolidColorBrush x:Key="CalendarItemCalendarDayButtonBackground" Color="Transparent" />
     <SolidColorBrush x:Key="CalendarItemCalendarDayButtonBorderBrush" Color="Transparent" />
-    <SolidColorBrush x:Key="CalendarItemCalendarDayButtonPointeroverBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="CalendarItemCalendarDayButtonPressedBackground" Color="#38FFFFFF" />
-    <SolidColorBrush x:Key="CalendarItemCalendarDayButtonSelectedBackground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="CalendarItemCalendarDayButtonSelectedForeground" Color="#162A45" />
-    <SolidColorBrush x:Key="CalendarItemCalendarDayButtonTodayForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="CalendarItemCalendarDayButtonTodayBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="CalendarItemCalendarDayButtonDisabledForeground" Color="#7791A8" />
-    <SolidColorBrush x:Key="CalendarItemCalendarDayButtonBlackoutForeground" Color="#F2F8FF" Opacity="0.380" />
-    <SolidColorBrush x:Key="CalendarItemCalendarDayButtonInactiveForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="CalendarDatePickerIconForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="CalendarDatePickerForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="CalendarDatePickerIconPointeroverForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="CalendarDatePickerBackground" Color="#17FFFFFF" />
+    <SolidColorBrush x:Key="CalendarItemCalendarDayButtonPointeroverBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="CalendarItemCalendarDayButtonPressedBackground" Color="#38EFF1F0" />
+    <SolidColorBrush x:Key="CalendarItemCalendarDayButtonSelectedBackground" Color="#7BB392" />
+    <SolidColorBrush x:Key="CalendarItemCalendarDayButtonSelectedForeground" Color="#1A2720" />
+    <SolidColorBrush x:Key="CalendarItemCalendarDayButtonTodayForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="CalendarItemCalendarDayButtonTodayBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="CalendarItemCalendarDayButtonDisabledForeground" Color="#72877B" />
+    <SolidColorBrush x:Key="CalendarItemCalendarDayButtonBlackoutForeground" Color="#E0E9E4" Opacity="0.380" />
+    <SolidColorBrush x:Key="CalendarItemCalendarDayButtonInactiveForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="CalendarDatePickerIconForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="CalendarDatePickerForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="CalendarDatePickerIconPointeroverForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="CalendarDatePickerBackground" Color="#17EFF1F0" />
     <SolidColorBrush x:Key="CalendarDatePickerBorderBrush" Color="Transparent" />
-    <SolidColorBrush x:Key="CalendarDatePickerPointeroverBackground" Color="#29FFFFFF" />
+    <SolidColorBrush x:Key="CalendarDatePickerPointeroverBackground" Color="#29EFF1F0" />
     <SolidColorBrush x:Key="CalendarDatePickerPointeroverBorderBrush" Color="Transparent" />
-    <SolidColorBrush x:Key="CalendarDatePickerFocusBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="CalendarDatePickerDisabledBackground" Color="#0DFFFFFF" />
-    <SolidColorBrush x:Key="CalendarDatePickerDisabledIconForeground" Color="#7791A8" />
+    <SolidColorBrush x:Key="CalendarDatePickerFocusBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="CalendarDatePickerDisabledBackground" Color="#0DEFF1F0" />
+    <SolidColorBrush x:Key="CalendarDatePickerDisabledIconForeground" Color="#72877B" />
     <BoxShadows x:Key="CalendarDatePickerPopupBoxShadows">0 16 40 0 #59000000</BoxShadows>
     <SolidColorBrush x:Key="CalendarDatePickerBorderedDefaultBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="CalendarDatePickerBorderedDefaultBorderBrush" Color="#4DC7E8FF" />
+    <SolidColorBrush x:Key="CalendarDatePickerBorderedDefaultBorderBrush" Color="#4DC4DDCF" />
     <SolidColorBrush x:Key="CalendarDatePickerBorderedPointeroverBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="CalendarDatePickerBorderedPointeroverBorderBrush" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="CarouselButtonForeground" Color="#060C16" Opacity="0.500" />
-    <SolidColorBrush x:Key="CarouselButtonPointeroverForeground" Color="#060C16" />
-    <SolidColorBrush x:Key="CarouselIndicatorForeground" Color="#060C16" Opacity="0.500" />
-    <SolidColorBrush x:Key="CarouselIndicatorPointeroverForeground" Color="#060C16" Opacity="0.700" />
-    <SolidColorBrush x:Key="CarouselIndicatorPressedForeground" Color="#060C16" />
-    <SolidColorBrush x:Key="CarouselIndicatorSelectedForeground" Color="#060C16" />
-    <SolidColorBrush x:Key="CheckBoxForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="CheckBoxDisabledForeground" Color="#7791A8" />
-    <SolidColorBrush x:Key="CheckBoxGlyphFill" Color="#F2F8FF" />
+    <SolidColorBrush x:Key="CalendarDatePickerBorderedPointeroverBorderBrush" Color="#99C4AB" />
+    <SolidColorBrush x:Key="CarouselButtonForeground" Color="#080C0A" Opacity="0.500" />
+    <SolidColorBrush x:Key="CarouselButtonPointeroverForeground" Color="#080C0A" />
+    <SolidColorBrush x:Key="CarouselIndicatorForeground" Color="#080C0A" Opacity="0.500" />
+    <SolidColorBrush x:Key="CarouselIndicatorPointeroverForeground" Color="#080C0A" Opacity="0.700" />
+    <SolidColorBrush x:Key="CarouselIndicatorPressedForeground" Color="#080C0A" />
+    <SolidColorBrush x:Key="CarouselIndicatorSelectedForeground" Color="#080C0A" />
+    <SolidColorBrush x:Key="CheckBoxForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="CheckBoxDisabledForeground" Color="#72877B" />
+    <SolidColorBrush x:Key="CheckBoxGlyphFill" Color="#E0E9E4" />
     <SolidColorBrush x:Key="CheckBoxDefaultBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="CheckBoxDefaultBorderBrush" Color="#F2F8FF" Opacity="0.380" />
-    <SolidColorBrush x:Key="CheckBoxPointeroverBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="CheckBoxPointeroverBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="CheckBoxPressedBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="CheckBoxPressedBorderBrush" Color="#B8F7E6" />
-    <SolidColorBrush x:Key="CheckBoxCheckedDefaultBackground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="CheckBoxCheckedDefaultBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="CheckBoxCheckedPointeroverBackground" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="CheckBoxCheckedPointeroverBorderBrush" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="CheckBoxCheckedPressedBackground" Color="#B8F7E6" />
-    <SolidColorBrush x:Key="CheckBoxCheckedPressedBorderBrush" Color="#B8F7E6" />
-    <SolidColorBrush x:Key="CheckBoxDefaultDisabledBackground" Color="#0DFFFFFF" />
-    <SolidColorBrush x:Key="CheckBoxDefaultDisabledBorderBrush" Color="#33C7E8FF" />
-    <SolidColorBrush x:Key="CheckBoxCheckedDisabledBackground" Color="#1F5850" />
-    <SolidColorBrush x:Key="CheckBoxCheckedDisabledBorderBrush" Color="#1F5850" />
-    <SolidColorBrush x:Key="CheckBoxCardCheckedBackground" Color="#63E6BE" Opacity="0.180" />
-    <SolidColorBrush x:Key="CheckBoxCardCheckedBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="CheckBoxCardCheckedDisabledBorderBrush" Color="#1F5850" />
-    <SolidColorBrush x:Key="CheckBoxCardPointeroverBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="CheckBoxCardPressedBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="CheckBoxCardCheckedPointeroverBorderBrush" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="CheckBoxCardCheckedPressedBorderBrush" Color="#B8F7E6" />
-    <SolidColorBrush x:Key="ComboBoxSelectorBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="ComboBoxSelectorPlaceHolderForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="ComboBoxSelectorPointeroverBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="ComboBoxSelectorFocusBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="ComboBoxSelectorPressedBackground" Color="#38FFFFFF" />
-    <SolidColorBrush x:Key="ComboBoxSelectorDisabledBackground" Color="#0DFFFFFF" />
-    <SolidColorBrush x:Key="ComboBoxSelectorDisabledBorderBrush" Color="#0DFFFFFF" />
-    <SolidColorBrush x:Key="ComboBoxSelectorBorderBrush" Color="#33FFFFFF" />
-    <SolidColorBrush x:Key="ComboBoxSelectorPointeroverBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="ComboBoxSelectorFocusBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="ComboBoxSelectorPressedBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="ComboBoxIconDefaultForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="ComboBoxIconPointeroverForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="ComboBoxIconFocusForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="ComboBoxIconPressedForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="ComboBoxIconDisabledForeground" Color="#7791A8" />
-    <SolidColorBrush x:Key="ComboBoxDisabledForeground" Color="#7791A8" />
+    <SolidColorBrush x:Key="CheckBoxDefaultBorderBrush" Color="#E0E9E4" Opacity="0.380" />
+    <SolidColorBrush x:Key="CheckBoxPointeroverBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="CheckBoxPointeroverBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="CheckBoxPressedBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="CheckBoxPressedBorderBrush" Color="#B7D6C4" />
+    <SolidColorBrush x:Key="CheckBoxCheckedDefaultBackground" Color="#7BB392" />
+    <SolidColorBrush x:Key="CheckBoxCheckedDefaultBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="CheckBoxCheckedPointeroverBackground" Color="#99C4AB" />
+    <SolidColorBrush x:Key="CheckBoxCheckedPointeroverBorderBrush" Color="#99C4AB" />
+    <SolidColorBrush x:Key="CheckBoxCheckedPressedBackground" Color="#B7D6C4" />
+    <SolidColorBrush x:Key="CheckBoxCheckedPressedBorderBrush" Color="#B7D6C4" />
+    <SolidColorBrush x:Key="CheckBoxDefaultDisabledBackground" Color="#0DEFF1F0" />
+    <SolidColorBrush x:Key="CheckBoxDefaultDisabledBorderBrush" Color="#33C4DDCF" />
+    <SolidColorBrush x:Key="CheckBoxCheckedDisabledBackground" Color="#23332A" />
+    <SolidColorBrush x:Key="CheckBoxCheckedDisabledBorderBrush" Color="#23332A" />
+    <SolidColorBrush x:Key="CheckBoxCardCheckedBackground" Color="#7BB392" Opacity="0.180" />
+    <SolidColorBrush x:Key="CheckBoxCardCheckedBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="CheckBoxCardCheckedDisabledBorderBrush" Color="#23332A" />
+    <SolidColorBrush x:Key="CheckBoxCardPointeroverBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="CheckBoxCardPressedBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="CheckBoxCardCheckedPointeroverBorderBrush" Color="#99C4AB" />
+    <SolidColorBrush x:Key="CheckBoxCardCheckedPressedBorderBrush" Color="#B7D6C4" />
+    <SolidColorBrush x:Key="ComboBoxSelectorBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="ComboBoxSelectorPlaceHolderForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="ComboBoxSelectorPointeroverBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="ComboBoxSelectorFocusBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="ComboBoxSelectorPressedBackground" Color="#38EFF1F0" />
+    <SolidColorBrush x:Key="ComboBoxSelectorDisabledBackground" Color="#0DEFF1F0" />
+    <SolidColorBrush x:Key="ComboBoxSelectorDisabledBorderBrush" Color="#0DEFF1F0" />
+    <SolidColorBrush x:Key="ComboBoxSelectorBorderBrush" Color="#33EFF1F0" />
+    <SolidColorBrush x:Key="ComboBoxSelectorPointeroverBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="ComboBoxSelectorFocusBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="ComboBoxSelectorPressedBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="ComboBoxIconDefaultForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="ComboBoxIconPointeroverForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="ComboBoxIconFocusForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="ComboBoxIconPressedForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="ComboBoxIconDisabledForeground" Color="#72877B" />
+    <SolidColorBrush x:Key="ComboBoxDisabledForeground" Color="#72877B" />
     <BoxShadows x:Key="ComboBoxPopupBoxShadow">0 16 40 0 #59000000</BoxShadows>
-    <SolidColorBrush x:Key="ComboBoxPopupBackground" Color="#E6142338" />
-    <SolidColorBrush x:Key="ComboBoxPopupBorderBrush" Color="#4DC7E8FF" />
-    <SolidColorBrush x:Key="ComboBoxItemForeground" Color="#F2F8FF" />
+    <SolidColorBrush x:Key="ComboBoxPopupBackground" Color="#E616201B" />
+    <SolidColorBrush x:Key="ComboBoxPopupBorderBrush" Color="#4DC4DDCF" />
+    <SolidColorBrush x:Key="ComboBoxItemForeground" Color="#E0E9E4" />
     <SolidColorBrush x:Key="ComboBoxItemBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="ComboBoxItemPointeroverForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="ComboBoxItemPointeroverBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="ComboBoxItemFocusForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="ComboBoxItemFocusBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="ComboBoxItemPressedForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="ComboBoxItemPressedBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="ComboBoxItemSelectedForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="ComboBoxItemSelectedBackground" Color="#63E6BE" Opacity="0.180" />
-    <SolidColorBrush x:Key="ComboBoxItemSelectedPointeroverBackground" Color="#63E6BE" Opacity="0.260" />
+    <SolidColorBrush x:Key="ComboBoxItemPointeroverForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="ComboBoxItemPointeroverBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="ComboBoxItemFocusForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="ComboBoxItemFocusBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="ComboBoxItemPressedForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="ComboBoxItemPressedBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="ComboBoxItemSelectedForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="ComboBoxItemSelectedBackground" Color="#7BB392" Opacity="0.180" />
+    <SolidColorBrush x:Key="ComboBoxItemSelectedPointeroverBackground" Color="#7BB392" Opacity="0.260" />
     <SolidColorBrush x:Key="ComboBoxItemDisabledBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="ComboBoxItemSelectedDisabledBackground" Color="#0DFFFFFF" />
-    <SolidColorBrush x:Key="ComboBoxSelectorBorderedBackground" Color="#12FFFFFF" />
-    <SolidColorBrush x:Key="ComboBoxSelectorBorderedBorderBrush" Color="#38FFFFFF" />
-    <SolidColorBrush x:Key="ComboBoxSelectorBorderedPointeroverBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="ComboBoxSelectorBorderedPointeroverBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="ComboBoxSelectorBorderedFocusBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="ComboBoxSelectorBorderedFocusBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="ComboBoxSelectorBorderedPressedBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="ComboBoxSelectorBorderedPressedBorderBrush" Color="#63E6BE" />
+    <SolidColorBrush x:Key="ComboBoxItemSelectedDisabledBackground" Color="#0DEFF1F0" />
+    <SolidColorBrush x:Key="ComboBoxSelectorBorderedBackground" Color="#12EFF1F0" />
+    <SolidColorBrush x:Key="ComboBoxSelectorBorderedBorderBrush" Color="#38EFF1F0" />
+    <SolidColorBrush x:Key="ComboBoxSelectorBorderedPointeroverBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="ComboBoxSelectorBorderedPointeroverBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="ComboBoxSelectorBorderedFocusBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="ComboBoxSelectorBorderedFocusBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="ComboBoxSelectorBorderedPressedBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="ComboBoxSelectorBorderedPressedBorderBrush" Color="#7BB392" />
     <SolidColorBrush x:Key="CommandBarButtonBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="CommandBarButtonForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="CommandBarButtonPointeroverBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="CommandBarButtonPressedBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="CommandBarButtonDisabledForeground" Color="#7791A8" />
-    <SolidColorBrush x:Key="CommandBarToggleButtonCheckedForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="CommandBarToggleButtonCheckedBackground" Color="#63E6BE" Opacity="0.180" />
-    <SolidColorBrush x:Key="CommandBarToggleButtonCheckedPointeroverBackground" Color="#63E6BE" Opacity="0.260" />
-    <SolidColorBrush x:Key="CommandBarToggleButtonCheckedPressedBackground" Color="#63E6BE" Opacity="0.340" />
-    <SolidColorBrush x:Key="CommandBarToggleButtonCheckedDisabledForeground" Color="#1F5850" />
-    <SolidColorBrush x:Key="CommandBarSeparatorBackground" Color="#33C7E8FF" />
-    <SolidColorBrush x:Key="CommandBarBackground" Color="#0C1728" />
-    <SolidColorBrush x:Key="CommandBarForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="CommandBarBorderBrush" Color="#33C7E8FF" />
-    <SolidColorBrush x:Key="CommandBarOverflowBackground" Color="#E6142338" />
-    <SolidColorBrush x:Key="CommandBarOverflowBorderBrush" Color="#33C7E8FF" />
+    <SolidColorBrush x:Key="CommandBarButtonForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="CommandBarButtonPointeroverBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="CommandBarButtonPressedBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="CommandBarButtonDisabledForeground" Color="#72877B" />
+    <SolidColorBrush x:Key="CommandBarToggleButtonCheckedForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="CommandBarToggleButtonCheckedBackground" Color="#7BB392" Opacity="0.180" />
+    <SolidColorBrush x:Key="CommandBarToggleButtonCheckedPointeroverBackground" Color="#7BB392" Opacity="0.260" />
+    <SolidColorBrush x:Key="CommandBarToggleButtonCheckedPressedBackground" Color="#7BB392" Opacity="0.340" />
+    <SolidColorBrush x:Key="CommandBarToggleButtonCheckedDisabledForeground" Color="#23332A" />
+    <SolidColorBrush x:Key="CommandBarSeparatorBackground" Color="#33C4DDCF" />
+    <SolidColorBrush x:Key="CommandBarBackground" Color="#0F1712" />
+    <SolidColorBrush x:Key="CommandBarForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="CommandBarBorderBrush" Color="#33C4DDCF" />
+    <SolidColorBrush x:Key="CommandBarOverflowBackground" Color="#E616201B" />
+    <SolidColorBrush x:Key="CommandBarOverflowBorderBrush" Color="#33C4DDCF" />
     <BoxShadows x:Key="CommandBarOverflowBoxShadow">0 16 40 0 #59000000</BoxShadows>
-    <SolidColorBrush x:Key="ContentPageBackground" Color="#07101D" />
-    <SolidColorBrush x:Key="ContentPageForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="DataValidationErrorsForeground" Color="#FF7A8A" />
-    <SolidColorBrush x:Key="DataValidationErrorsBackground" Color="#FF7A8A" Opacity="0.180" />
-    <SolidColorBrush x:Key="DataValidationErrorsBorderBrush" Color="#FF7A8A" Opacity="0.180" />
-    <SolidColorBrush x:Key="DataValidationErrorsPointeroverBackground" Color="#FF7A8A" Opacity="0.260" />
-    <SolidColorBrush x:Key="DataValidationErrorsPointeroverBorderBrush" Color="#FF7A8A" Opacity="0.260" />
-    <SolidColorBrush x:Key="DataValidationErrorsPressedBackground" Color="#FF7A8A" Opacity="0.340" />
-    <SolidColorBrush x:Key="DataValidationErrorsPressedBorderBrush" Color="#FF7A8A" Opacity="0.340" />
-    <SolidColorBrush x:Key="DataValidationErrorsSelectedBackground" Color="#FF7A8A" Opacity="0.180" />
-    <SolidColorBrush x:Key="DataValidationErrorsSelectedBorderBrush" Color="#FF7A8A" />
-    <SolidColorBrush x:Key="DataValidationErrorsPointerOverBackground" Color="#FF7A8A" Opacity="0.260" />
-    <SolidColorBrush x:Key="DataValidationErrorsPointerOverBorderBrush" Color="#FF7A8A" Opacity="0.260" />
+    <SolidColorBrush x:Key="ContentPageBackground" Color="#0A100C" />
+    <SolidColorBrush x:Key="ContentPageForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="DataValidationErrorsForeground" Color="#D6949D" />
+    <SolidColorBrush x:Key="DataValidationErrorsBackground" Color="#D6949D" Opacity="0.180" />
+    <SolidColorBrush x:Key="DataValidationErrorsBorderBrush" Color="#D6949D" Opacity="0.180" />
+    <SolidColorBrush x:Key="DataValidationErrorsPointeroverBackground" Color="#D6949D" Opacity="0.260" />
+    <SolidColorBrush x:Key="DataValidationErrorsPointeroverBorderBrush" Color="#D6949D" Opacity="0.260" />
+    <SolidColorBrush x:Key="DataValidationErrorsPressedBackground" Color="#D6949D" Opacity="0.340" />
+    <SolidColorBrush x:Key="DataValidationErrorsPressedBorderBrush" Color="#D6949D" Opacity="0.340" />
+    <SolidColorBrush x:Key="DataValidationErrorsSelectedBackground" Color="#D6949D" Opacity="0.180" />
+    <SolidColorBrush x:Key="DataValidationErrorsSelectedBorderBrush" Color="#D6949D" />
+    <SolidColorBrush x:Key="DataValidationErrorsPointerOverBackground" Color="#D6949D" Opacity="0.260" />
+    <SolidColorBrush x:Key="DataValidationErrorsPointerOverBorderBrush" Color="#D6949D" Opacity="0.260" />
     <SolidColorBrush x:Key="DateTimePickerListItemBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="DateTimePickerPopupBackground" Color="#E6142338" />
-    <SolidColorBrush x:Key="DateTimePickerPopupBorderBrush" Color="#4DC7E8FF" />
-    <SolidColorBrush x:Key="DateTimePickerFlyoutButtonForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="DateTimePickerFlyoutButtonPointeroverForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="DateTimePickerFlyoutButtonPressedForeground" Color="#F2F8FF" />
+    <SolidColorBrush x:Key="DateTimePickerPopupBackground" Color="#E616201B" />
+    <SolidColorBrush x:Key="DateTimePickerPopupBorderBrush" Color="#4DC4DDCF" />
+    <SolidColorBrush x:Key="DateTimePickerFlyoutButtonForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="DateTimePickerFlyoutButtonPointeroverForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="DateTimePickerFlyoutButtonPressedForeground" Color="#E0E9E4" />
     <SolidColorBrush x:Key="DateTimePickerFlyoutButtonBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="DateTimePickerFlyoutButtonPointeroverBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="DateTimePickerFlyoutButtonPressedBackground" Color="#38FFFFFF" />
-    <SolidColorBrush x:Key="DateTimePickerSeparatorBackground" Color="#33C7E8FF" />
+    <SolidColorBrush x:Key="DateTimePickerFlyoutButtonPointeroverBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="DateTimePickerFlyoutButtonPressedBackground" Color="#38EFF1F0" />
+    <SolidColorBrush x:Key="DateTimePickerSeparatorBackground" Color="#33C4DDCF" />
     <SolidColorBrush x:Key="DateTimePickerButtonBorderBrush" Color="Transparent" />
-    <SolidColorBrush x:Key="DateTimePickerButtonBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="DateTimePickerButtonForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="DateTimePickerIconForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="DateTimePickerEmptyForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="DateTimePickerButtonPointeroverBackground" Color="#29FFFFFF" />
+    <SolidColorBrush x:Key="DateTimePickerButtonBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="DateTimePickerButtonForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="DateTimePickerIconForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="DateTimePickerEmptyForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="DateTimePickerButtonPointeroverBackground" Color="#29EFF1F0" />
     <SolidColorBrush x:Key="DateTimePickerButtonPointeroverBorderBrush" Color="Transparent" />
     <SolidColorBrush x:Key="DateTimePickerButtonDisabledBorderBrush" Color="Transparent" />
-    <SolidColorBrush x:Key="DateTimePickerButtonDisabledBackground" Color="#0DFFFFFF" />
-    <SolidColorBrush x:Key="DateTimePickerButtonDisabledIconForeground" Color="#7791A8" />
+    <SolidColorBrush x:Key="DateTimePickerButtonDisabledBackground" Color="#0DEFF1F0" />
+    <SolidColorBrush x:Key="DateTimePickerButtonDisabledIconForeground" Color="#72877B" />
     <BoxShadows x:Key="DateTimePickerFlyoutBoxShadow">0 16 40 0 #59000000</BoxShadows>
-    <SolidColorBrush x:Key="DrawerPageBackground" Color="#07101D" />
-    <SolidColorBrush x:Key="DrawerPageForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="DrawerPageTopBarBackground" Color="#0C1728" />
-    <SolidColorBrush x:Key="DrawerPagePaneButtonForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="ExpanderSeparatorBorderBrush" Color="#33C7E8FF" />
-    <SolidColorBrush x:Key="ExpanderHeaderForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="ExpanderHeaderDisabledForeground" Color="#7791A8" />
+    <SolidColorBrush x:Key="DrawerPageBackground" Color="#0A100C" />
+    <SolidColorBrush x:Key="DrawerPageForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="DrawerPageTopBarBackground" Color="#0F1712" />
+    <SolidColorBrush x:Key="DrawerPagePaneButtonForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="ExpanderSeparatorBorderBrush" Color="#33C4DDCF" />
+    <SolidColorBrush x:Key="ExpanderHeaderForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="ExpanderHeaderDisabledForeground" Color="#72877B" />
     <SolidColorBrush x:Key="ExpanderHeaderDefaultBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="ExpanderHeaderPointeroverBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="ExpanderHeaderPressedBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="ExpanderContentForeground" Color="#F2F8FF" Opacity="0.800" />
-    <SolidColorBrush x:Key="ExpanderIconForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="FlyoutBackground" Color="#E6142338" />
-    <SolidColorBrush x:Key="FlyoutForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="FlyoutBorderBrush" Color="#4DC7E8FF" />
+    <SolidColorBrush x:Key="ExpanderHeaderPointeroverBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="ExpanderHeaderPressedBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="ExpanderContentForeground" Color="#E0E9E4" Opacity="0.800" />
+    <SolidColorBrush x:Key="ExpanderIconForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="FlyoutBackground" Color="#E616201B" />
+    <SolidColorBrush x:Key="FlyoutForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="FlyoutBorderBrush" Color="#4DC4DDCF" />
     <BoxShadows x:Key="FlyoutBorderBoxShadow">0 16 40 0 #59000000</BoxShadows>
-    <SolidColorBrush x:Key="GridSplitterBackground" Color="#1FFFFFFF" />
-    <SolidColorBrush x:Key="GridSplitterPreviewBackground" Color="#63E6BE" Opacity="0.340" />
-    <SolidColorBrush x:Key="HeaderedContentControlBackground" Color="#0C1728" />
-    <SolidColorBrush x:Key="HeaderedContentControlBorderBrush" Color="#33C7E8FF" />
-    <SolidColorBrush x:Key="HyperlinkButtonForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="HyperlinkButtonPointeroverForeground" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="HyperlinkButtonPressedForeground" Color="#B8F7E6" />
-    <SolidColorBrush x:Key="HyperlinkButtonDisabledForeground" Color="#7791A8" />
-    <SolidColorBrush x:Key="HyperlinkButtonVisitedForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="LabelTagLightRedForeground" Color="#FFE1E4" />
-    <SolidColorBrush x:Key="LabelTagLightRedBackground" Color="#FF7A8A" Opacity="0.150" />
-    <SolidColorBrush x:Key="LabelTagLightPinkForeground" Color="#FFE1E4" />
-    <SolidColorBrush x:Key="LabelTagLightPinkBackground" Color="#FF7A8A" Opacity="0.150" />
-    <SolidColorBrush x:Key="LabelTagLightPurpleForeground" Color="#D9F5FF" />
-    <SolidColorBrush x:Key="LabelTagLightPurpleBackground" Color="#63E6BE" Opacity="0.150" />
-    <SolidColorBrush x:Key="LabelTagLightVioletForeground" Color="#D9F5FF" />
-    <SolidColorBrush x:Key="LabelTagLightVioletBackground" Color="#63E6BE" Opacity="0.150" />
-    <SolidColorBrush x:Key="LabelTagLightIndigoForeground" Color="#D9F5FF" />
-    <SolidColorBrush x:Key="LabelTagLightIndigoBackground" Color="#63E6BE" Opacity="0.150" />
-    <SolidColorBrush x:Key="LabelTagLightBlueForeground" Color="#D9F5FF" />
-    <SolidColorBrush x:Key="LabelTagLightBlueBackground" Color="#63E6BE" Opacity="0.150" />
-    <SolidColorBrush x:Key="LabelTagLightLightBlueForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="LabelTagLightLightBlueBackground" Color="#F2F8FF" Opacity="0.150" />
-    <SolidColorBrush x:Key="LabelTagLightCyanForeground" Color="#D9F5FF" />
-    <SolidColorBrush x:Key="LabelTagLightCyanBackground" Color="#63E6BE" Opacity="0.150" />
-    <SolidColorBrush x:Key="LabelTagLightTealForeground" Color="#D9F5FF" />
-    <SolidColorBrush x:Key="LabelTagLightTealBackground" Color="#63E6BE" Opacity="0.150" />
-    <SolidColorBrush x:Key="LabelTagLightGreenForeground" Color="#D9F5FF" />
-    <SolidColorBrush x:Key="LabelTagLightGreenBackground" Color="#63E6BE" Opacity="0.150" />
-    <SolidColorBrush x:Key="LabelTagLightLightGreenForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="LabelTagLightLightGreenBackground" Color="#F2F8FF" Opacity="0.150" />
-    <SolidColorBrush x:Key="LabelTagLightLimeForeground" Color="#FFF5E2" />
-    <SolidColorBrush x:Key="LabelTagLightLimeBackground" Color="#FFD48A" Opacity="0.150" />
-    <SolidColorBrush x:Key="LabelTagLightYellowForeground" Color="#FFF5E2" />
-    <SolidColorBrush x:Key="LabelTagLightYellowBackground" Color="#FFD48A" Opacity="0.150" />
-    <SolidColorBrush x:Key="LabelTagLightAmberForeground" Color="#FFF5E2" />
-    <SolidColorBrush x:Key="LabelTagLightAmberBackground" Color="#FFD48A" Opacity="0.150" />
-    <SolidColorBrush x:Key="LabelTagLightOrangeForeground" Color="#FFF5E2" />
-    <SolidColorBrush x:Key="LabelTagLightOrangeBackground" Color="#FFD48A" Opacity="0.150" />
-    <SolidColorBrush x:Key="LabelTagLightGreyForeground" Color="#CDDCE8" />
-    <SolidColorBrush x:Key="LabelTagLightGreyBackground" Color="#4A6580" Opacity="0.150" />
-    <SolidColorBrush x:Key="LabelTagGhostRedBorderBrush" Color="#A84552" />
-    <SolidColorBrush x:Key="LabelTagGhostRedForeground" Color="#FF7A8A" />
-    <SolidColorBrush x:Key="LabelTagGhostPinkBorderBrush" Color="#A84552" />
-    <SolidColorBrush x:Key="LabelTagGhostPinkForeground" Color="#FF7A8A" />
-    <SolidColorBrush x:Key="LabelTagGhostPurpleBorderBrush" Color="#205F8C" />
-    <SolidColorBrush x:Key="LabelTagGhostPurpleForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="LabelTagGhostVioletBorderBrush" Color="#205F8C" />
-    <SolidColorBrush x:Key="LabelTagGhostVioletForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="LabelTagGhostIndigoBorderBrush" Color="#205F8C" />
-    <SolidColorBrush x:Key="LabelTagGhostIndigoForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="LabelTagGhostBlueBorderBrush" Color="#205F8C" />
-    <SolidColorBrush x:Key="LabelTagGhostBlueForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="LabelTagGhostLightBlueBorderBrush" Color="#33C7E8FF" />
-    <SolidColorBrush x:Key="LabelTagGhostLightBlueForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="LabelTagGhostCyanBorderBrush" Color="#205F8C" />
-    <SolidColorBrush x:Key="LabelTagGhostCyanForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="LabelTagGhostTealBorderBrush" Color="#205F8C" />
-    <SolidColorBrush x:Key="LabelTagGhostTealForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="LabelTagGhostGreenBorderBrush" Color="#205F8C" />
-    <SolidColorBrush x:Key="LabelTagGhostGreenForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="LabelTagGhostLightGreenBorderBrush" Color="#33C7E8FF" />
-    <SolidColorBrush x:Key="LabelTagGhostLightGreenForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="LabelTagGhostLimeBorderBrush" Color="#A88238" />
-    <SolidColorBrush x:Key="LabelTagGhostLimeForeground" Color="#FFD48A" />
-    <SolidColorBrush x:Key="LabelTagGhostYellowBorderBrush" Color="#A88238" />
-    <SolidColorBrush x:Key="LabelTagGhostYellowForeground" Color="#FFD48A" />
-    <SolidColorBrush x:Key="LabelTagGhostAmberBorderBrush" Color="#A88238" />
-    <SolidColorBrush x:Key="LabelTagGhostAmberForeground" Color="#FFD48A" />
-    <SolidColorBrush x:Key="LabelTagGhostOrangeBorderBrush" Color="#A88238" />
-    <SolidColorBrush x:Key="LabelTagGhostOrangeForeground" Color="#FFD48A" />
-    <SolidColorBrush x:Key="LabelTagGhostGreyBorderBrush" Color="#304B68" />
-    <SolidColorBrush x:Key="LabelTagGhostGreyForeground" Color="#4A6580" />
-    <SolidColorBrush x:Key="LabelTagSolidForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="LabelTagSolidRedBackground" Color="#FF7A8A" />
-    <SolidColorBrush x:Key="LabelTagSolidPinkBackground" Color="#FF7A8A" />
-    <SolidColorBrush x:Key="LabelTagSolidPurpleBackground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="LabelTagSolidVioletBackground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="LabelTagSolidIndigoBackground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="LabelTagSolidBlueBackground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="LabelTagSolidLightBlueBackground" Color="#0C1728" />
-    <SolidColorBrush x:Key="LabelTagSolidCyanBackground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="LabelTagSolidTealBackground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="LabelTagSolidGreenBackground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="LabelTagSolidLightGreenBackground" Color="#0C1728" />
-    <SolidColorBrush x:Key="LabelTagSolidLimeBackground" Color="#FFD48A" />
-    <SolidColorBrush x:Key="LabelTagSolidYellowBackground" Color="#FFD48A" />
-    <SolidColorBrush x:Key="LabelTagSolidAmberBackground" Color="#FFD48A" />
-    <SolidColorBrush x:Key="LabelTagSolidOrangeBackground" Color="#FFD48A" />
-    <SolidColorBrush x:Key="LabelTagSolidGreyBackground" Color="#4A6580" />
-    <SolidColorBrush x:Key="LabelTagSolidWhiteForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="LabelTagSolidWhiteBackground" Color="#203754" />
-    <SolidColorBrush x:Key="LabelTagSolidWhiteBorderBrush" Color="#192A40" Opacity="0.700" />
-    <SolidColorBrush x:Key="LabelTagColorfulLightForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="LabelTagColorfulLightBackground" Color="#0C1728" />
-    <SolidColorBrush x:Key="LabelTagColorfulGhostForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="LabelTagColorfulGhostBackground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="LabelTagColorfulGhostBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="LabelTagColorfulSolidForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="LabelTagColorfulSolidBackground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="LabelTagColorfulGradientLightForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="LabelTagColorfulGradientLightBackground" Color="#0C1728" />
-    <SolidColorBrush x:Key="LabelTagColorfulGradientGhostForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="LabelTagColorfulGradientGhostBackground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="LabelTagColorfulGradientGhostBorderBrush" Color="#33C7E8FF" />
-    <SolidColorBrush x:Key="LabelTagColorfulGradientSolidForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="LabelTagColorfulGradientSolidBackground" Color="#0C1728" />
-    <SolidColorBrush x:Key="ListBoxItemDisabledForeground" Color="#7791A8" />
+    <SolidColorBrush x:Key="GridSplitterBackground" Color="#1FEFF1F0" />
+    <SolidColorBrush x:Key="GridSplitterPreviewBackground" Color="#7BB392" Opacity="0.340" />
+    <SolidColorBrush x:Key="HeaderedContentControlBackground" Color="#0F1712" />
+    <SolidColorBrush x:Key="HeaderedContentControlBorderBrush" Color="#33C4DDCF" />
+    <SolidColorBrush x:Key="HyperlinkButtonForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="HyperlinkButtonPointeroverForeground" Color="#99C4AB" />
+    <SolidColorBrush x:Key="HyperlinkButtonPressedForeground" Color="#B7D6C4" />
+    <SolidColorBrush x:Key="HyperlinkButtonDisabledForeground" Color="#72877B" />
+    <SolidColorBrush x:Key="HyperlinkButtonVisitedForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="LabelTagLightRedForeground" Color="#F1DBDE" />
+    <SolidColorBrush x:Key="LabelTagLightRedBackground" Color="#D6949D" Opacity="0.150" />
+    <SolidColorBrush x:Key="LabelTagLightPinkForeground" Color="#F1DBDE" />
+    <SolidColorBrush x:Key="LabelTagLightPinkBackground" Color="#D6949D" Opacity="0.150" />
+    <SolidColorBrush x:Key="LabelTagLightPurpleForeground" Color="#D3DFD8" />
+    <SolidColorBrush x:Key="LabelTagLightPurpleBackground" Color="#7BB392" Opacity="0.150" />
+    <SolidColorBrush x:Key="LabelTagLightVioletForeground" Color="#D3DFD8" />
+    <SolidColorBrush x:Key="LabelTagLightVioletBackground" Color="#7BB392" Opacity="0.150" />
+    <SolidColorBrush x:Key="LabelTagLightIndigoForeground" Color="#D3DFD8" />
+    <SolidColorBrush x:Key="LabelTagLightIndigoBackground" Color="#7BB392" Opacity="0.150" />
+    <SolidColorBrush x:Key="LabelTagLightBlueForeground" Color="#D3DFD8" />
+    <SolidColorBrush x:Key="LabelTagLightBlueBackground" Color="#7BB392" Opacity="0.150" />
+    <SolidColorBrush x:Key="LabelTagLightLightBlueForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="LabelTagLightLightBlueBackground" Color="#E0E9E4" Opacity="0.150" />
+    <SolidColorBrush x:Key="LabelTagLightCyanForeground" Color="#D3DFD8" />
+    <SolidColorBrush x:Key="LabelTagLightCyanBackground" Color="#7BB392" Opacity="0.150" />
+    <SolidColorBrush x:Key="LabelTagLightTealForeground" Color="#D3DFD8" />
+    <SolidColorBrush x:Key="LabelTagLightTealBackground" Color="#7BB392" Opacity="0.150" />
+    <SolidColorBrush x:Key="LabelTagLightGreenForeground" Color="#D3DFD8" />
+    <SolidColorBrush x:Key="LabelTagLightGreenBackground" Color="#7BB392" Opacity="0.150" />
+    <SolidColorBrush x:Key="LabelTagLightLightGreenForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="LabelTagLightLightGreenBackground" Color="#E0E9E4" Opacity="0.150" />
+    <SolidColorBrush x:Key="LabelTagLightLimeForeground" Color="#F0E8D9" />
+    <SolidColorBrush x:Key="LabelTagLightLimeBackground" Color="#D7C49E" Opacity="0.150" />
+    <SolidColorBrush x:Key="LabelTagLightYellowForeground" Color="#F0E8D9" />
+    <SolidColorBrush x:Key="LabelTagLightYellowBackground" Color="#D7C49E" Opacity="0.150" />
+    <SolidColorBrush x:Key="LabelTagLightAmberForeground" Color="#F0E8D9" />
+    <SolidColorBrush x:Key="LabelTagLightAmberBackground" Color="#D7C49E" Opacity="0.150" />
+    <SolidColorBrush x:Key="LabelTagLightOrangeForeground" Color="#F0E8D9" />
+    <SolidColorBrush x:Key="LabelTagLightOrangeBackground" Color="#D7C49E" Opacity="0.150" />
+    <SolidColorBrush x:Key="LabelTagLightGreyForeground" Color="#C1D1C8" />
+    <SolidColorBrush x:Key="LabelTagLightGreyBackground" Color="#46564D" Opacity="0.150" />
+    <SolidColorBrush x:Key="LabelTagGhostRedBorderBrush" Color="#8C585F" />
+    <SolidColorBrush x:Key="LabelTagGhostRedForeground" Color="#D6949D" />
+    <SolidColorBrush x:Key="LabelTagGhostPinkBorderBrush" Color="#8C585F" />
+    <SolidColorBrush x:Key="LabelTagGhostPinkForeground" Color="#D6949D" />
+    <SolidColorBrush x:Key="LabelTagGhostPurpleBorderBrush" Color="#314F3D" />
+    <SolidColorBrush x:Key="LabelTagGhostPurpleForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="LabelTagGhostVioletBorderBrush" Color="#314F3D" />
+    <SolidColorBrush x:Key="LabelTagGhostVioletForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="LabelTagGhostIndigoBorderBrush" Color="#314F3D" />
+    <SolidColorBrush x:Key="LabelTagGhostIndigoForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="LabelTagGhostBlueBorderBrush" Color="#314F3D" />
+    <SolidColorBrush x:Key="LabelTagGhostBlueForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="LabelTagGhostLightBlueBorderBrush" Color="#33C4DDCF" />
+    <SolidColorBrush x:Key="LabelTagGhostLightBlueForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="LabelTagGhostCyanBorderBrush" Color="#314F3D" />
+    <SolidColorBrush x:Key="LabelTagGhostCyanForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="LabelTagGhostTealBorderBrush" Color="#314F3D" />
+    <SolidColorBrush x:Key="LabelTagGhostTealForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="LabelTagGhostGreenBorderBrush" Color="#314F3D" />
+    <SolidColorBrush x:Key="LabelTagGhostGreenForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="LabelTagGhostLightGreenBorderBrush" Color="#33C4DDCF" />
+    <SolidColorBrush x:Key="LabelTagGhostLightGreenForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="LabelTagGhostLimeBorderBrush" Color="#88744D" />
+    <SolidColorBrush x:Key="LabelTagGhostLimeForeground" Color="#D7C49E" />
+    <SolidColorBrush x:Key="LabelTagGhostYellowBorderBrush" Color="#88744D" />
+    <SolidColorBrush x:Key="LabelTagGhostYellowForeground" Color="#D7C49E" />
+    <SolidColorBrush x:Key="LabelTagGhostAmberBorderBrush" Color="#88744D" />
+    <SolidColorBrush x:Key="LabelTagGhostAmberForeground" Color="#D7C49E" />
+    <SolidColorBrush x:Key="LabelTagGhostOrangeBorderBrush" Color="#88744D" />
+    <SolidColorBrush x:Key="LabelTagGhostOrangeForeground" Color="#D7C49E" />
+    <SolidColorBrush x:Key="LabelTagGhostGreyBorderBrush" Color="#2F3E35" />
+    <SolidColorBrush x:Key="LabelTagGhostGreyForeground" Color="#46564D" />
+    <SolidColorBrush x:Key="LabelTagSolidForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="LabelTagSolidRedBackground" Color="#D6949D" />
+    <SolidColorBrush x:Key="LabelTagSolidPinkBackground" Color="#D6949D" />
+    <SolidColorBrush x:Key="LabelTagSolidPurpleBackground" Color="#7BB392" />
+    <SolidColorBrush x:Key="LabelTagSolidVioletBackground" Color="#7BB392" />
+    <SolidColorBrush x:Key="LabelTagSolidIndigoBackground" Color="#7BB392" />
+    <SolidColorBrush x:Key="LabelTagSolidBlueBackground" Color="#7BB392" />
+    <SolidColorBrush x:Key="LabelTagSolidLightBlueBackground" Color="#0F1712" />
+    <SolidColorBrush x:Key="LabelTagSolidCyanBackground" Color="#7BB392" />
+    <SolidColorBrush x:Key="LabelTagSolidTealBackground" Color="#7BB392" />
+    <SolidColorBrush x:Key="LabelTagSolidGreenBackground" Color="#7BB392" />
+    <SolidColorBrush x:Key="LabelTagSolidLightGreenBackground" Color="#0F1712" />
+    <SolidColorBrush x:Key="LabelTagSolidLimeBackground" Color="#D7C49E" />
+    <SolidColorBrush x:Key="LabelTagSolidYellowBackground" Color="#D7C49E" />
+    <SolidColorBrush x:Key="LabelTagSolidAmberBackground" Color="#D7C49E" />
+    <SolidColorBrush x:Key="LabelTagSolidOrangeBackground" Color="#D7C49E" />
+    <SolidColorBrush x:Key="LabelTagSolidGreyBackground" Color="#46564D" />
+    <SolidColorBrush x:Key="LabelTagSolidWhiteForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="LabelTagSolidWhiteBackground" Color="#233129" />
+    <SolidColorBrush x:Key="LabelTagSolidWhiteBorderBrush" Color="#1B251F" Opacity="0.700" />
+    <SolidColorBrush x:Key="LabelTagColorfulLightForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="LabelTagColorfulLightBackground" Color="#0F1712" />
+    <SolidColorBrush x:Key="LabelTagColorfulGhostForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="LabelTagColorfulGhostBackground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="LabelTagColorfulGhostBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="LabelTagColorfulSolidForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="LabelTagColorfulSolidBackground" Color="#7BB392" />
+    <SolidColorBrush x:Key="LabelTagColorfulGradientLightForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="LabelTagColorfulGradientLightBackground" Color="#0F1712" />
+    <SolidColorBrush x:Key="LabelTagColorfulGradientGhostForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="LabelTagColorfulGradientGhostBackground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="LabelTagColorfulGradientGhostBorderBrush" Color="#33C4DDCF" />
+    <SolidColorBrush x:Key="LabelTagColorfulGradientSolidForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="LabelTagColorfulGradientSolidBackground" Color="#0F1712" />
+    <SolidColorBrush x:Key="ListBoxItemDisabledForeground" Color="#72877B" />
     <SolidColorBrush x:Key="ListBoxItemDefaultBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="ListBoxItemPointeroverForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="ListBoxItemPointeroverBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="ListBoxItemPressedForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="ListBoxItemPressedBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="ListBoxItemSelectedForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="ListBoxItemSelectedBackground" Color="#63E6BE" Opacity="0.180" />
-    <SolidColorBrush x:Key="ListBoxItemSelectedPointeroverBackground" Color="#63E6BE" Opacity="0.260" />
+    <SolidColorBrush x:Key="ListBoxItemPointeroverForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="ListBoxItemPointeroverBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="ListBoxItemPressedForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="ListBoxItemPressedBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="ListBoxItemSelectedForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="ListBoxItemSelectedBackground" Color="#7BB392" Opacity="0.180" />
+    <SolidColorBrush x:Key="ListBoxItemSelectedPointeroverBackground" Color="#7BB392" Opacity="0.260" />
     <SolidColorBrush x:Key="ListBoxItemDisabledBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="ListBoxItemSelectedDisabledBackground" Color="#0DFFFFFF" />
-    <SolidColorBrush x:Key="ManagedFileChooserIconForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="ManagedFileChooserTextForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="MenuFlyoutScrollViewerIconForeground" Color="#F2F8FF" Opacity="0.620" />
+    <SolidColorBrush x:Key="ListBoxItemSelectedDisabledBackground" Color="#0DEFF1F0" />
+    <SolidColorBrush x:Key="ManagedFileChooserIconForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="ManagedFileChooserTextForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="MenuFlyoutScrollViewerIconForeground" Color="#E0E9E4" Opacity="0.620" />
     <SolidColorBrush x:Key="MenuBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="MenuFlyoutBackground" Color="#E6142338" />
-    <SolidColorBrush x:Key="MenuFlyoutBorderBrush" Color="#4DC7E8FF" />
+    <SolidColorBrush x:Key="MenuFlyoutBackground" Color="#E616201B" />
+    <SolidColorBrush x:Key="MenuFlyoutBorderBrush" Color="#4DC4DDCF" />
     <BoxShadows x:Key="MenuFlyoutBorderBoxShadow">0 16 40 0 #59000000</BoxShadows>
     <SolidColorBrush x:Key="MenuItemBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="MenuItemForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="MenuItemSeparatorBackground" Color="#33C7E8FF" />
-    <SolidColorBrush x:Key="MenuItemPointeroverForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="MenuItemPointeroverBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="MenuItemPressedBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="MenuItemInputGestureTextForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="MenuItemExpandIconForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="MenuItemExpandIconOpenForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="MenuItemDisabledForeground" Color="#7791A8" />
-    <SolidColorBrush x:Key="MenuItemDisabledInputGestureTextForeground" Color="#7791A8" />
-    <SolidColorBrush x:Key="MenuItemDisabledExpandIconForeground" Color="#7791A8" />
-    <SolidColorBrush x:Key="NavigationPageBarBackground" Color="#0C1728" />
-    <SolidColorBrush x:Key="NavigationPageBarBorderBrush" Color="#33C7E8FF" />
-    <SolidColorBrush x:Key="NotificationCardBorderBrush" Color="#4DC7E8FF" />
-    <SolidColorBrush x:Key="NotificationCardBackground" Color="#E6142338" />
-    <SolidColorBrush x:Key="NotificationCardInformationIconForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="NotificationCardSuccessIconForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="NotificationCardWarningIconForeground" Color="#FFD48A" />
-    <SolidColorBrush x:Key="NotificationCardErrorIconForeground" Color="#FF7A8A" />
+    <SolidColorBrush x:Key="MenuItemForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="MenuItemSeparatorBackground" Color="#33C4DDCF" />
+    <SolidColorBrush x:Key="MenuItemPointeroverForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="MenuItemPointeroverBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="MenuItemPressedBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="MenuItemInputGestureTextForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="MenuItemExpandIconForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="MenuItemExpandIconOpenForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="MenuItemDisabledForeground" Color="#72877B" />
+    <SolidColorBrush x:Key="MenuItemDisabledInputGestureTextForeground" Color="#72877B" />
+    <SolidColorBrush x:Key="MenuItemDisabledExpandIconForeground" Color="#72877B" />
+    <SolidColorBrush x:Key="NavigationPageBarBackground" Color="#0F1712" />
+    <SolidColorBrush x:Key="NavigationPageBarBorderBrush" Color="#33C4DDCF" />
+    <SolidColorBrush x:Key="NotificationCardBorderBrush" Color="#4DC4DDCF" />
+    <SolidColorBrush x:Key="NotificationCardBackground" Color="#E616201B" />
+    <SolidColorBrush x:Key="NotificationCardInformationIconForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="NotificationCardSuccessIconForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="NotificationCardWarningIconForeground" Color="#D7C49E" />
+    <SolidColorBrush x:Key="NotificationCardErrorIconForeground" Color="#D6949D" />
     <BoxShadows x:Key="NotificationCardBoxShadows">0 16 40 0 #59000000</BoxShadows>
-    <SolidColorBrush x:Key="NotificationCardTitleForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="NotificationCardMessageForeground" Color="#F2F8FF" Opacity="0.800" />
-    <SolidColorBrush x:Key="NotificationCardLightBackground" Color="#07101D" />
-    <SolidColorBrush x:Key="NotificationCardLightInformationBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="NotificationCardLightInformationBackground" Color="#63E6BE" Opacity="0.180" />
-    <SolidColorBrush x:Key="NotificationCardLightSuccessBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="NotificationCardLightSuccessBackground" Color="#63E6BE" Opacity="0.180" />
-    <SolidColorBrush x:Key="NotificationCardLightWarningBorderBrush" Color="#FFD48A" />
-    <SolidColorBrush x:Key="NotificationCardLightWarningBackground" Color="#FFD48A" Opacity="0.180" />
-    <SolidColorBrush x:Key="NotificationCardLightErrorBorderBrush" Color="#FF7A8A" />
-    <SolidColorBrush x:Key="NotificationCardLightErrorBackground" Color="#FF7A8A" Opacity="0.180" />
-    <SolidColorBrush x:Key="PipsPagerButtonForeground" Color="#F2F8FF" Opacity="0.500" />
-    <SolidColorBrush x:Key="PipsPagerButtonPointeroverForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="PipsPagerIndicatorForeground" Color="#F2F8FF" Opacity="0.500" />
-    <SolidColorBrush x:Key="PipsPagerIndicatorPointeroverForeground" Color="#F2F8FF" Opacity="0.700" />
-    <SolidColorBrush x:Key="PipsPagerIndicatorPressedForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="PipsPagerIndicatorSelectedForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="ProgressBarIndicatorBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="ProgressBarBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="ProgressBarTextForeground" Color="#F2F8FF" />
+    <SolidColorBrush x:Key="NotificationCardTitleForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="NotificationCardMessageForeground" Color="#E0E9E4" Opacity="0.800" />
+    <SolidColorBrush x:Key="NotificationCardLightBackground" Color="#0A100C" />
+    <SolidColorBrush x:Key="NotificationCardLightInformationBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="NotificationCardLightInformationBackground" Color="#7BB392" Opacity="0.180" />
+    <SolidColorBrush x:Key="NotificationCardLightSuccessBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="NotificationCardLightSuccessBackground" Color="#7BB392" Opacity="0.180" />
+    <SolidColorBrush x:Key="NotificationCardLightWarningBorderBrush" Color="#D7C49E" />
+    <SolidColorBrush x:Key="NotificationCardLightWarningBackground" Color="#D7C49E" Opacity="0.180" />
+    <SolidColorBrush x:Key="NotificationCardLightErrorBorderBrush" Color="#D6949D" />
+    <SolidColorBrush x:Key="NotificationCardLightErrorBackground" Color="#D6949D" Opacity="0.180" />
+    <SolidColorBrush x:Key="PipsPagerButtonForeground" Color="#E0E9E4" Opacity="0.500" />
+    <SolidColorBrush x:Key="PipsPagerButtonPointeroverForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="PipsPagerIndicatorForeground" Color="#E0E9E4" Opacity="0.500" />
+    <SolidColorBrush x:Key="PipsPagerIndicatorPointeroverForeground" Color="#E0E9E4" Opacity="0.700" />
+    <SolidColorBrush x:Key="PipsPagerIndicatorPressedForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="PipsPagerIndicatorSelectedForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="ProgressBarIndicatorBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="ProgressBarBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="ProgressBarTextForeground" Color="#E0E9E4" />
     <SolidColorBrush x:Key="ProgressBarRootBorderBrush" Color="Transparent" />
-    <SolidColorBrush x:Key="ProgressBarPrimaryForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="ProgressBarSecondaryForeground" Color="#A9C4DA" />
-    <SolidColorBrush x:Key="ProgressBarTertiaryForeground" Color="#8096AC" />
-    <SolidColorBrush x:Key="ProgressBarSuccessForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="ProgressBarWarningForeground" Color="#FFD48A" />
-    <SolidColorBrush x:Key="ProgressBarDangerForeground" Color="#FF7A8A" />
-    <SolidColorBrush x:Key="RadioButtonDisabledForeground" Color="#7791A8" />
+    <SolidColorBrush x:Key="ProgressBarPrimaryForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="ProgressBarSecondaryForeground" Color="#A6BEB0" />
+    <SolidColorBrush x:Key="ProgressBarTertiaryForeground" Color="#7B8E83" />
+    <SolidColorBrush x:Key="ProgressBarSuccessForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="ProgressBarWarningForeground" Color="#D7C49E" />
+    <SolidColorBrush x:Key="ProgressBarDangerForeground" Color="#D6949D" />
+    <SolidColorBrush x:Key="RadioButtonDisabledForeground" Color="#72877B" />
     <SolidColorBrush x:Key="RadioButtonUncheckIconDefaultBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="RadioButtonUncheckIconPointeroverBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="RadioButtonUncheckIconPressedBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="RadioButtonUncheckIconDisabledBackground" Color="#0DFFFFFF" />
-    <SolidColorBrush x:Key="RadioButtonUncheckIconDefaultBorderBrush" Color="#F2F8FF" Opacity="0.380" />
-    <SolidColorBrush x:Key="RadioButtonUncheckIconPointeroverBorderBrush" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="RadioButtonUncheckIconPressedBorderBrush" Color="#B8F7E6" />
-    <SolidColorBrush x:Key="RadioButtonUncheckIconDisabledBorderBrush" Color="#33C7E8FF" />
-    <SolidColorBrush x:Key="RadioButtonCheckIconDefaultBackground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="RadioButtonCheckIconPointeroverBackground" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="RadioButtonCheckIconPressedBackground" Color="#B8F7E6" />
-    <SolidColorBrush x:Key="RadioButtonCheckIconDisabledBackground" Color="#1F5850" />
-    <SolidColorBrush x:Key="RadioButtonCheckIconDefaultBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="RadioButtonCheckIconPointeroverBorderBrush" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="RadioButtonCheckIconPressedBorderBrush" Color="#B8F7E6" />
-    <SolidColorBrush x:Key="RadioButtonCheckIconDisabledBorderBrush" Color="#1F5850" />
-    <SolidColorBrush x:Key="RadioButtonCheckGlyphFill" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="RadioButtonForeground" Color="#F2F8FF" />
+    <SolidColorBrush x:Key="RadioButtonUncheckIconPointeroverBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="RadioButtonUncheckIconPressedBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="RadioButtonUncheckIconDisabledBackground" Color="#0DEFF1F0" />
+    <SolidColorBrush x:Key="RadioButtonUncheckIconDefaultBorderBrush" Color="#E0E9E4" Opacity="0.380" />
+    <SolidColorBrush x:Key="RadioButtonUncheckIconPointeroverBorderBrush" Color="#99C4AB" />
+    <SolidColorBrush x:Key="RadioButtonUncheckIconPressedBorderBrush" Color="#B7D6C4" />
+    <SolidColorBrush x:Key="RadioButtonUncheckIconDisabledBorderBrush" Color="#33C4DDCF" />
+    <SolidColorBrush x:Key="RadioButtonCheckIconDefaultBackground" Color="#7BB392" />
+    <SolidColorBrush x:Key="RadioButtonCheckIconPointeroverBackground" Color="#99C4AB" />
+    <SolidColorBrush x:Key="RadioButtonCheckIconPressedBackground" Color="#B7D6C4" />
+    <SolidColorBrush x:Key="RadioButtonCheckIconDisabledBackground" Color="#23332A" />
+    <SolidColorBrush x:Key="RadioButtonCheckIconDefaultBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="RadioButtonCheckIconPointeroverBorderBrush" Color="#99C4AB" />
+    <SolidColorBrush x:Key="RadioButtonCheckIconPressedBorderBrush" Color="#B7D6C4" />
+    <SolidColorBrush x:Key="RadioButtonCheckIconDisabledBorderBrush" Color="#23332A" />
+    <SolidColorBrush x:Key="RadioButtonCheckGlyphFill" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="RadioButtonForeground" Color="#E0E9E4" />
     <SolidColorBrush x:Key="RadioButtonDefaultBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="RadioButtonDefaultBorderBrush" Color="#F2F8FF" Opacity="0.380" />
-    <SolidColorBrush x:Key="RadioButtonGroupBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="RadioButtonButtonUncheckedForeground" Color="#F2F8FF" Opacity="0.800" />
-    <SolidColorBrush x:Key="RadioButtonButtonUncheckedPointeroverBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="RadioButtonButtonUncheckedDisabledForeground" Color="#7791A8" />
-    <SolidColorBrush x:Key="RadioButtonButtonCheckedBackground" Color="#162A45" />
-    <SolidColorBrush x:Key="RadioButtonButtonCheckedForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="RadioButtonButtonCheckedDisabledForeground" Color="#7791A8" />
+    <SolidColorBrush x:Key="RadioButtonDefaultBorderBrush" Color="#E0E9E4" Opacity="0.380" />
+    <SolidColorBrush x:Key="RadioButtonGroupBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="RadioButtonButtonUncheckedForeground" Color="#E0E9E4" Opacity="0.800" />
+    <SolidColorBrush x:Key="RadioButtonButtonUncheckedPointeroverBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="RadioButtonButtonUncheckedDisabledForeground" Color="#72877B" />
+    <SolidColorBrush x:Key="RadioButtonButtonCheckedBackground" Color="#1A2720" />
+    <SolidColorBrush x:Key="RadioButtonButtonCheckedForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="RadioButtonButtonCheckedDisabledForeground" Color="#72877B" />
     <SolidColorBrush x:Key="RadioButtonCardDefaultBackground" Color="Transparent" />
     <SolidColorBrush x:Key="RadioButtonCardDefaultBorderBrush" Color="Transparent" />
-    <SolidColorBrush x:Key="RadioButtonCardCheckedBackground" Color="#63E6BE" Opacity="0.180" />
-    <SolidColorBrush x:Key="RadioButtonCardCheckDefaultBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="RadioButtonCardCheckPointeroverBorderBrush" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="RadioButtonCardCheckPressedBorderBrush" Color="#B8F7E6" />
-    <SolidColorBrush x:Key="RadioButtonCardUncheckPointeroverBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="RadioButtonCardUncheckPressedBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="RefreshVisualizerIconForeground" Color="#63E6BE" />
+    <SolidColorBrush x:Key="RadioButtonCardCheckedBackground" Color="#7BB392" Opacity="0.180" />
+    <SolidColorBrush x:Key="RadioButtonCardCheckDefaultBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="RadioButtonCardCheckPointeroverBorderBrush" Color="#99C4AB" />
+    <SolidColorBrush x:Key="RadioButtonCardCheckPressedBorderBrush" Color="#B7D6C4" />
+    <SolidColorBrush x:Key="RadioButtonCardUncheckPointeroverBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="RadioButtonCardUncheckPressedBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="RefreshVisualizerIconForeground" Color="#7BB392" />
     <SolidColorBrush x:Key="RefreshVisualizerIconBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="ScrollBarButtonDefaultForeground" Color="#66FFFFFF" />
-    <SolidColorBrush x:Key="ScrollBarButtonPointeroverForeground" Color="#99FFFFFF" />
-    <SolidColorBrush x:Key="ScrollBarThumbForeground" Color="#40FFFFFF" />
-    <SolidColorBrush x:Key="ScrollBarThumbPointeroverForeground" Color="#66FFFFFF" />
+    <SolidColorBrush x:Key="ScrollBarButtonDefaultForeground" Color="#66EFF1F0" />
+    <SolidColorBrush x:Key="ScrollBarButtonPointeroverForeground" Color="#99EFF1F0" />
+    <SolidColorBrush x:Key="ScrollBarThumbForeground" Color="#40EFF1F0" />
+    <SolidColorBrush x:Key="ScrollBarThumbPointeroverForeground" Color="#66EFF1F0" />
     <SolidColorBrush x:Key="ScrollBarBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="SliderTrackForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="SliderTrackBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="SliderTickForeground" Color="#1FC7E8FF" />
-    <SolidColorBrush x:Key="SliderThumbBackground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="SliderThumbBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="SliderThumbPointeroverBorderBrush" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="SliderThumbPressedBorderBrush" Color="#B8F7E6" />
-    <SolidColorBrush x:Key="SliderTrackDisabledForeground" Color="#294760" />
-    <SolidColorBrush x:Key="SliderThumbDisabledBorderBrush" Color="#294760" />
-    <SolidColorBrush x:Key="SliderTrackDisabledBackground" Color="#294760" />
-    <SolidColorBrush x:Key="SplitViewSeparatorBackground" Color="#33C7E8FF" />
-    <SolidColorBrush x:Key="SplitViewMaskBrush" Color="#B3060C16" />
-    <SolidColorBrush x:Key="SplitViewPaneBackground" Color="#060C16" />
-    <SolidColorBrush x:Key="TabControlSeparatorBorderBrush" Color="#2EC7E8FF" />
+    <SolidColorBrush x:Key="SliderTrackForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="SliderTrackBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="SliderTickForeground" Color="#1FC4DDCF" />
+    <SolidColorBrush x:Key="SliderThumbBackground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="SliderThumbBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="SliderThumbPointeroverBorderBrush" Color="#99C4AB" />
+    <SolidColorBrush x:Key="SliderThumbPressedBorderBrush" Color="#B7D6C4" />
+    <SolidColorBrush x:Key="SliderTrackDisabledForeground" Color="#2A3930" />
+    <SolidColorBrush x:Key="SliderThumbDisabledBorderBrush" Color="#2A3930" />
+    <SolidColorBrush x:Key="SliderTrackDisabledBackground" Color="#2A3930" />
+    <SolidColorBrush x:Key="SplitViewSeparatorBackground" Color="#33C4DDCF" />
+    <SolidColorBrush x:Key="SplitViewMaskBrush" Color="#B3080C0A" />
+    <SolidColorBrush x:Key="SplitViewPaneBackground" Color="#080C0A" />
+    <SolidColorBrush x:Key="TabControlSeparatorBorderBrush" Color="#2EC4DDCF" />
     <SolidColorBrush x:Key="TabItemLinePipeBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="TabItemLinePipeSelectedBackground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="TabItemLinePipePointeroverBorderBrush" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="TabItemLinePipePressedBorderBrush" Color="#38FFFFFF" />
-    <SolidColorBrush x:Key="TabItemLineHeaderForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="TabItemLineHeaderPointeroverForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="TabItemLineHeaderSelectedForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="TabItemLineHeaderSelectedBackground" Color="#63E6BE" Opacity="0.180" />
-    <SolidColorBrush x:Key="TabItemLineHeaderPointeroverBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="TabItemLineHeaderPressedBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="TabItemCardHeaderSelectedBackground" Color="#060C16" />
-    <SolidColorBrush x:Key="TabItemCardHeaderPointeroverBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="TabItemCardHeaderPressedBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="TabItemButtonHeaderSelectedForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="TabItemButtonHeaderSelectedBackground" Color="#63E6BE" Opacity="0.180" />
-    <SolidColorBrush x:Key="TabItemButtonHeaderPointeroverBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="TabItemButtonHeaderPressedBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="TabItemIconSelectedForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="TabItemHeaderDisabledForeground" Color="#7791A8" />
-    <SolidColorBrush x:Key="TableViewLineBrush" Color="#33C7E8FF" />
-    <SolidColorBrush x:Key="TableViewBackground" Color="#0C1728" />
-    <SolidColorBrush x:Key="TableViewColumnHeaderForeground" Color="#F2F8FF" Opacity="0.620" />
+    <SolidColorBrush x:Key="TabItemLinePipeSelectedBackground" Color="#7BB392" />
+    <SolidColorBrush x:Key="TabItemLinePipePointeroverBorderBrush" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="TabItemLinePipePressedBorderBrush" Color="#38EFF1F0" />
+    <SolidColorBrush x:Key="TabItemLineHeaderForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="TabItemLineHeaderPointeroverForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="TabItemLineHeaderSelectedForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="TabItemLineHeaderSelectedBackground" Color="#7BB392" Opacity="0.180" />
+    <SolidColorBrush x:Key="TabItemLineHeaderPointeroverBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="TabItemLineHeaderPressedBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="TabItemCardHeaderSelectedBackground" Color="#080C0A" />
+    <SolidColorBrush x:Key="TabItemCardHeaderPointeroverBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="TabItemCardHeaderPressedBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="TabItemButtonHeaderSelectedForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="TabItemButtonHeaderSelectedBackground" Color="#7BB392" Opacity="0.180" />
+    <SolidColorBrush x:Key="TabItemButtonHeaderPointeroverBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="TabItemButtonHeaderPressedBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="TabItemIconSelectedForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="TabItemHeaderDisabledForeground" Color="#72877B" />
+    <SolidColorBrush x:Key="TableViewLineBrush" Color="#33C4DDCF" />
+    <SolidColorBrush x:Key="TableViewBackground" Color="#0F1712" />
+    <SolidColorBrush x:Key="TableViewColumnHeaderForeground" Color="#E0E9E4" Opacity="0.620" />
     <SolidColorBrush x:Key="TableViewColumnHeaderBackground" Color="Transparent" />
     <SolidColorBrush x:Key="TableViewRowBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="TableViewRowForeground" Color="#F2F8FF" />
+    <SolidColorBrush x:Key="TableViewRowForeground" Color="#E0E9E4" />
     <SolidColorBrush x:Key="TableViewRowBackgroundDisabled" Color="Transparent" />
-    <SolidColorBrush x:Key="TableViewRowForegroundDisabled" Color="#7791A8" />
-    <SolidColorBrush x:Key="TableViewRowBackgroundPointerover" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="TableViewRowForegroundPointerover" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="TableViewRowBackgroundPressed" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="TableViewRowForegroundPressed" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="TableViewRowBackgroundSelected" Color="#63E6BE" Opacity="0.180" />
-    <SolidColorBrush x:Key="TableViewRowForegroundSelected" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="TableViewRowBackgroundSelectedPointerover" Color="#63E6BE" Opacity="0.260" />
-    <SolidColorBrush x:Key="TableViewRowForegroundSelectedPointerover" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="TableViewRowBackgroundSelectedPressed" Color="#63E6BE" Opacity="0.340" />
-    <SolidColorBrush x:Key="TableViewRowForegroundSelectedPressed" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="TextBlockDefaultForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="TextBlockSecondaryForeground" Color="#F2F8FF" Opacity="0.800" />
-    <SolidColorBrush x:Key="TextBlockTertiaryForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="TextBlockQuaternaryForeground" Color="#F2F8FF" Opacity="0.380" />
-    <SolidColorBrush x:Key="TextBlockSuccessForeground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="TextBlockWarningForeground" Color="#FFD48A" />
-    <SolidColorBrush x:Key="TextBlockDangerForeground" Color="#FF7A8A" />
-    <SolidColorBrush x:Key="TextBlockDisabledForeground" Color="#7791A8" />
-    <SolidColorBrush x:Key="TextBlockMarkBackground" Color="#63E6BE" Opacity="0.180" />
-    <SolidColorBrush x:Key="TextBlockCodeForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="TextBlockCodeBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="TextBlockCodeBorderBrush" Color="#33C7E8FF" />
-    <SolidColorBrush x:Key="TextBlockSelectionBackground" Color="#4D7BE7FF" />
-    <SolidColorBrush x:Key="TextBlockSelectionForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="TextBoxTextCaretBrush" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="TextBoxDefaultBorderBrush" Color="#33FFFFFF" />
-    <SolidColorBrush x:Key="TextBoxDefaultBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="TextBoxPointeroverBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="TextBoxPointeroverBorderBrush" Color="#4DFFFFFF" />
-    <SolidColorBrush x:Key="TextBoxPressedBackground" Color="#38FFFFFF" />
-    <SolidColorBrush x:Key="TextBoxFocusBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="TextBoxForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="TextBoxPlaceholderForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="TextBoxInnerForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="TextBoxDisabledBackground" Color="#0DFFFFFF" />
-    <SolidColorBrush x:Key="TextBoxDisabledForeground" Color="#7791A8" />
+    <SolidColorBrush x:Key="TableViewRowForegroundDisabled" Color="#72877B" />
+    <SolidColorBrush x:Key="TableViewRowBackgroundPointerover" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="TableViewRowForegroundPointerover" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="TableViewRowBackgroundPressed" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="TableViewRowForegroundPressed" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="TableViewRowBackgroundSelected" Color="#7BB392" Opacity="0.180" />
+    <SolidColorBrush x:Key="TableViewRowForegroundSelected" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="TableViewRowBackgroundSelectedPointerover" Color="#7BB392" Opacity="0.260" />
+    <SolidColorBrush x:Key="TableViewRowForegroundSelectedPointerover" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="TableViewRowBackgroundSelectedPressed" Color="#7BB392" Opacity="0.340" />
+    <SolidColorBrush x:Key="TableViewRowForegroundSelectedPressed" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="TextBlockDefaultForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="TextBlockSecondaryForeground" Color="#E0E9E4" Opacity="0.800" />
+    <SolidColorBrush x:Key="TextBlockTertiaryForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="TextBlockQuaternaryForeground" Color="#E0E9E4" Opacity="0.380" />
+    <SolidColorBrush x:Key="TextBlockSuccessForeground" Color="#7BB392" />
+    <SolidColorBrush x:Key="TextBlockWarningForeground" Color="#D7C49E" />
+    <SolidColorBrush x:Key="TextBlockDangerForeground" Color="#D6949D" />
+    <SolidColorBrush x:Key="TextBlockDisabledForeground" Color="#72877B" />
+    <SolidColorBrush x:Key="TextBlockMarkBackground" Color="#7BB392" Opacity="0.180" />
+    <SolidColorBrush x:Key="TextBlockCodeForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="TextBlockCodeBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="TextBlockCodeBorderBrush" Color="#33C4DDCF" />
+    <SolidColorBrush x:Key="TextBlockSelectionBackground" Color="#4D98C4AA" />
+    <SolidColorBrush x:Key="TextBlockSelectionForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="TextBoxTextCaretBrush" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="TextBoxDefaultBorderBrush" Color="#33EFF1F0" />
+    <SolidColorBrush x:Key="TextBoxDefaultBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="TextBoxPointeroverBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="TextBoxPointeroverBorderBrush" Color="#4DEFF1F0" />
+    <SolidColorBrush x:Key="TextBoxPressedBackground" Color="#38EFF1F0" />
+    <SolidColorBrush x:Key="TextBoxFocusBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="TextBoxForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="TextBoxPlaceholderForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="TextBoxInnerForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="TextBoxDisabledBackground" Color="#0DEFF1F0" />
+    <SolidColorBrush x:Key="TextBoxDisabledForeground" Color="#72877B" />
     <SolidColorBrush x:Key="TextBoxDisabledBorderBrush" Color="Transparent" />
-    <SolidColorBrush x:Key="TextBoxBorderedDefaultBackground" Color="#12FFFFFF" />
-    <SolidColorBrush x:Key="TextBoxBorderedDefaultBorderBrush" Color="#38FFFFFF" />
-    <SolidColorBrush x:Key="TextBoxBorderedPointeroverBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="TextBoxBorderedPointeroverBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="TextBoxSelectionBackground" Color="#4D7BE7FF" />
-    <SolidColorBrush x:Key="TextBoxSelectionForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="ToggleButtonPrimaryIndeterminateBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="ToggleButtonSecondaryIndeterminateBorderBrush" Color="#A9C4DA" />
-    <SolidColorBrush x:Key="ToggleButtonTertiaryIndeterminateBorderBrush" Color="#F2F8FF" Opacity="0.800" />
+    <SolidColorBrush x:Key="TextBoxBorderedDefaultBackground" Color="#12EFF1F0" />
+    <SolidColorBrush x:Key="TextBoxBorderedDefaultBorderBrush" Color="#38EFF1F0" />
+    <SolidColorBrush x:Key="TextBoxBorderedPointeroverBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="TextBoxBorderedPointeroverBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="TextBoxSelectionBackground" Color="#4D98C4AA" />
+    <SolidColorBrush x:Key="TextBoxSelectionForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="ToggleButtonPrimaryIndeterminateBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="ToggleButtonSecondaryIndeterminateBorderBrush" Color="#A6BEB0" />
+    <SolidColorBrush x:Key="ToggleButtonTertiaryIndeterminateBorderBrush" Color="#E0E9E4" Opacity="0.800" />
     <SolidColorBrush x:Key="ToggleSwitchDefaultBorderBrush" Color="Transparent" />
-    <SolidColorBrush x:Key="ToggleSwitchContainerUnCheckedDefaultBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="ToggleSwitchContainerUnCheckedPointeroverBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="ToggleSwitchContainerUnCheckedPressedBackground" Color="#38FFFFFF" />
+    <SolidColorBrush x:Key="ToggleSwitchContainerUnCheckedDefaultBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="ToggleSwitchContainerUnCheckedPointeroverBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="ToggleSwitchContainerUnCheckedPressedBackground" Color="#38EFF1F0" />
     <SolidColorBrush x:Key="ToggleSwitchContainerUnCheckedDisabledBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="ToggleSwitchContainerUnCheckedDisabledBorderBrush" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="ToggleSwitchContainerCheckedDefaultBackground" Color="#63E6BE" />
-    <SolidColorBrush x:Key="ToggleSwitchContainerCheckedPointeroverBackground" Color="#8BF0D4" />
-    <SolidColorBrush x:Key="ToggleSwitchContainerCheckedPressedBackground" Color="#B8F7E6" />
-    <SolidColorBrush x:Key="ToggleSwitchContainerCheckedDisabledBackground" Color="#1F5850" />
-    <SolidColorBrush x:Key="SimpleToggleSwitchContainerUnCheckedForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="SimpleToggleSwitchContainerCheckedForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="ToggleSwitchIndicatorBackground" Color="#F2F8FF" />
+    <SolidColorBrush x:Key="ToggleSwitchContainerUnCheckedDisabledBorderBrush" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="ToggleSwitchContainerCheckedDefaultBackground" Color="#7BB392" />
+    <SolidColorBrush x:Key="ToggleSwitchContainerCheckedPointeroverBackground" Color="#99C4AB" />
+    <SolidColorBrush x:Key="ToggleSwitchContainerCheckedPressedBackground" Color="#B7D6C4" />
+    <SolidColorBrush x:Key="ToggleSwitchContainerCheckedDisabledBackground" Color="#23332A" />
+    <SolidColorBrush x:Key="SimpleToggleSwitchContainerUnCheckedForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="SimpleToggleSwitchContainerCheckedForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="ToggleSwitchIndicatorBackground" Color="#E0E9E4" />
     <BoxShadows x:Key="ToggleSwitchIndicatorBoxShadow">0 2 6 0 #33000000</BoxShadows>
-    <SolidColorBrush x:Key="ToggleSwitchLoadingIndicatorBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="ToggleSwitchContainerUnCheckedAccentBackground" Color="#FF7A8A" />
-    <SolidColorBrush x:Key="ToggleSwitchContainerUnCheckedAccentPointeroverBackground" Color="#FF9BA8" />
-    <SolidColorBrush x:Key="ToggleSwitchContainerUnCheckedAccentPressedBackground" Color="#FFC2C8" />
-    <SolidColorBrush x:Key="ToggleSwitchContainerUnCheckedAccentDisabledBackground" Color="#FF7A8A" Opacity="0.180" />
-    <SolidColorBrush x:Key="ToolTipBackground" Color="#F2162944" />
-    <SolidColorBrush x:Key="ToolTipForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="ToolTipBorderBrush" Color="#4DC7E8FF" />
-    <SolidColorBrush x:Key="TreeViewItemDefaultForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="TreeViewItemIconDefaultForeground" Color="#F2F8FF" Opacity="0.620" />
-    <SolidColorBrush x:Key="TreeViewItemIconHoverForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="TreeViewItemDisabledForeground" Color="#7791A8" />
+    <SolidColorBrush x:Key="ToggleSwitchLoadingIndicatorBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="ToggleSwitchContainerUnCheckedAccentBackground" Color="#D6949D" />
+    <SolidColorBrush x:Key="ToggleSwitchContainerUnCheckedAccentPointeroverBackground" Color="#DFABB2" />
+    <SolidColorBrush x:Key="ToggleSwitchContainerUnCheckedAccentPressedBackground" Color="#E9C6CA" />
+    <SolidColorBrush x:Key="ToggleSwitchContainerUnCheckedAccentDisabledBackground" Color="#D6949D" Opacity="0.180" />
+    <SolidColorBrush x:Key="ToolTipBackground" Color="#F21A271F" />
+    <SolidColorBrush x:Key="ToolTipForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="ToolTipBorderBrush" Color="#4DC4DDCF" />
+    <SolidColorBrush x:Key="TreeViewItemDefaultForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="TreeViewItemIconDefaultForeground" Color="#E0E9E4" Opacity="0.620" />
+    <SolidColorBrush x:Key="TreeViewItemIconHoverForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="TreeViewItemDisabledForeground" Color="#72877B" />
     <SolidColorBrush x:Key="TreeViewItemDefaultBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="TreeViewItemPointeroverForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="TreeViewItemPointeroverBackground" Color="#17FFFFFF" />
-    <SolidColorBrush x:Key="TreeViewItemPressedBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="TreeViewItemSelectedForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="TreeViewItemSelectedBackground" Color="#63E6BE" Opacity="0.180" />
+    <SolidColorBrush x:Key="TreeViewItemPointeroverForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="TreeViewItemPointeroverBackground" Color="#17EFF1F0" />
+    <SolidColorBrush x:Key="TreeViewItemPressedBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="TreeViewItemSelectedForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="TreeViewItemSelectedBackground" Color="#7BB392" Opacity="0.180" />
     <SolidColorBrush x:Key="TreeViewItemDisabledBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="TreeViewItemSelectedDisabledBackground" Color="#0DFFFFFF" />
-    <SolidColorBrush x:Key="WindowDefaultBackground" Color="#07101D" />
-    <SolidColorBrush x:Key="WindowDefaultForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="DefaultForeground" Color="#F2F8FF" />
+    <SolidColorBrush x:Key="TreeViewItemSelectedDisabledBackground" Color="#0DEFF1F0" />
+    <SolidColorBrush x:Key="WindowDefaultBackground" Color="#0A100C" />
+    <SolidColorBrush x:Key="WindowDefaultForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="DefaultForeground" Color="#E0E9E4" />
     <SolidColorBrush x:Key="WindowBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="WindowBorderBrush" Color="#33C7E8FF" />
+    <SolidColorBrush x:Key="WindowBorderBrush" Color="#33C4DDCF" />
     <BoxShadows x:Key="WindowBorderShadow">0 16 48 0 #59000000</BoxShadows>
     <SolidColorBrush x:Key="TitleBarBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="CaptionButtonPointeroverBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="CaptionButtonPressedBackground" Color="#38FFFFFF" />
-    <SolidColorBrush x:Key="CaptionButtonCloseForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="CaptionButtonClosePointeroverBackground" Color="#FF9BA8" />
-    <SolidColorBrush x:Key="CaptionButtonClosePressedBackground" Color="#FFC2C8" />
-    <SolidColorBrush x:Key="CaptionButtonForeground" Color="#F2F8FF" Opacity="0.800" />
-    <SolidColorBrush x:Key="CaptionButtonDisabledForeground" Color="#7791A8" />
-    <SolidColorBrush x:Key="DataGridLineBrush" Color="#1FC7E8FF" />
-    <SolidColorBrush x:Key="DataGridBackground" Color="#14FFFFFF" />
+    <SolidColorBrush x:Key="CaptionButtonPointeroverBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="CaptionButtonPressedBackground" Color="#38EFF1F0" />
+    <SolidColorBrush x:Key="CaptionButtonCloseForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="CaptionButtonClosePointeroverBackground" Color="#DFABB2" />
+    <SolidColorBrush x:Key="CaptionButtonClosePressedBackground" Color="#E9C6CA" />
+    <SolidColorBrush x:Key="CaptionButtonForeground" Color="#E0E9E4" Opacity="0.800" />
+    <SolidColorBrush x:Key="CaptionButtonDisabledForeground" Color="#72877B" />
+    <SolidColorBrush x:Key="DataGridLineBrush" Color="#1FC4DDCF" />
+    <SolidColorBrush x:Key="DataGridBackground" Color="#14EFF1F0" />
     <SolidColorBrush x:Key="DataGridCellBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="DataGridCellFocusBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="DataGridCellCurrentBorderBrush" Color="#63E6BE" />
-    <SolidColorBrush x:Key="DataGridCellErrorBrush" Color="#FF7A8A" />
-    <SolidColorBrush x:Key="DataGridColumnHeaderForeground" Color="#F2F8FF" />
-    <SolidColorBrush x:Key="DataGridColumnHeaderBackground" Color="#1FFFFFFF" />
-    <SolidColorBrush x:Key="DataGridColumnHeaderPointeroverBackground" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="DataGridColumnHeaderPressedBackground" Color="#38FFFFFF" />
+    <SolidColorBrush x:Key="DataGridCellFocusBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="DataGridCellCurrentBorderBrush" Color="#7BB392" />
+    <SolidColorBrush x:Key="DataGridCellErrorBrush" Color="#D6949D" />
+    <SolidColorBrush x:Key="DataGridColumnHeaderForeground" Color="#E0E9E4" />
+    <SolidColorBrush x:Key="DataGridColumnHeaderBackground" Color="#1FEFF1F0" />
+    <SolidColorBrush x:Key="DataGridColumnHeaderPointeroverBackground" Color="#29EFF1F0" />
+    <SolidColorBrush x:Key="DataGridColumnHeaderPressedBackground" Color="#38EFF1F0" />
     <SolidColorBrush x:Key="DataGridRowBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="DataGridRowErrorBackground" Color="#FF7A8A" Opacity="0.350" />
+    <SolidColorBrush x:Key="DataGridRowErrorBackground" Color="#D6949D" Opacity="0.350" />
     <SolidColorBrush x:Key="DataGridDetailsPresenterBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="DataGridRowPointeroverBackground" Color="#1FFFFFFF" />
-    <SolidColorBrush x:Key="DataGridRowSelectedBackground" Color="#3363E6BE" />
-    <SolidColorBrush x:Key="DataGridRowSelectedPointeroverBackground" Color="#4063E6BE" />
-    <SolidColorBrush x:Key="DataGridRowGroupHeaderExpandIconForeground" Color="#8FA9C0" />
-    <SolidColorBrush x:Key="DataGridRowGroupHeaderBackground" Color="#14FFFFFF" />
-    <SolidColorBrush x:Key="DataGridRowGroupHeaderCurrentBorderBrush" Color="#33C7E8FF" />
-    <SolidColorBrush x:Key="DataGridDisabledBackground" Color="#0A1524" />
+    <SolidColorBrush x:Key="DataGridRowPointeroverBackground" Color="#1FEFF1F0" />
+    <SolidColorBrush x:Key="DataGridRowSelectedBackground" Color="#337BB392" />
+    <SolidColorBrush x:Key="DataGridRowSelectedPointeroverBackground" Color="#407BB392" />
+    <SolidColorBrush x:Key="DataGridRowGroupHeaderExpandIconForeground" Color="#8FA598" />
+    <SolidColorBrush x:Key="DataGridRowGroupHeaderBackground" Color="#14EFF1F0" />
+    <SolidColorBrush x:Key="DataGridRowGroupHeaderCurrentBorderBrush" Color="#33C4DDCF" />
+    <SolidColorBrush x:Key="DataGridDisabledBackground" Color="#0D1410" />
     <SolidColorBrush x:Key="DataGridScrollBarsSeparatorBackground" Color="#00000000" />
-    <SolidColorBrush x:Key="DataGridDropLocationIndicatorBackground" Color="#63E6BE" />
+    <SolidColorBrush x:Key="DataGridDropLocationIndicatorBackground" Color="#7BB392" />
 
     <CornerRadius x:Key="AdornerLayerCornerRadius">10</CornerRadius>
     <CornerRadius x:Key="AutoCompleteBoxPopupCornerRadius">10</CornerRadius>
@@ -1245,60 +1245,60 @@
     <x:Double x:Key="SemiBorderRadiusSpacingLarge">0</x:Double>
     <x:Double x:Key="SemiBorderRadiusSpacingFull">0</x:Double>
 
-    <!-- Liquid Glass surface tokens -->
+    <!-- Terminal glass surface tokens (muted green/black) -->
     <LinearGradientBrush x:Key="GlassWindowBackground" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#FF0A1220" />
-        <GradientStop Offset="0.5" Color="#FF0E1C30" />
-        <GradientStop Offset="1" Color="#FF161B3D" />
+        <GradientStop Offset="0" Color="#FF050805" />
+        <GradientStop Offset="0.5" Color="#FF080D09" />
+        <GradientStop Offset="1" Color="#FF0B120D" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="GlassWindowBackdrop" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#E60A1220" />
-        <GradientStop Offset="0.5" Color="#E60E1C30" />
-        <GradientStop Offset="1" Color="#E6161B3D" />
+        <GradientStop Offset="0" Color="#E6050805" />
+        <GradientStop Offset="0.5" Color="#E6080D09" />
+        <GradientStop Offset="1" Color="#E60B120D" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="GlassPanelBackground" StartPoint="0%,0%" EndPoint="0%,100%">
-        <GradientStop Offset="0" Color="#30FFFFFF" />
-        <GradientStop Offset="0.45" Color="#1AFFFFFF" />
-        <GradientStop Offset="1" Color="#0DFFFFFF" />
+        <GradientStop Offset="0" Color="#26E3ECE6" />
+        <GradientStop Offset="0.45" Color="#14E3ECE6" />
+        <GradientStop Offset="1" Color="#0AE3ECE6" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="GlassHeaderBackground" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#33BDEBFF" />
-        <GradientStop Offset="0.5" Color="#1AFFFFFF" />
-        <GradientStop Offset="1" Color="#1463E6BE" />
+        <GradientStop Offset="0" Color="#267BB392" />
+        <GradientStop Offset="0.5" Color="#14E3ECE6" />
+        <GradientStop Offset="1" Color="#0F7BB392" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="GlassInputBackground" StartPoint="0%,0%" EndPoint="0%,100%">
-        <GradientStop Offset="0" Color="#1FFFFFFF" />
-        <GradientStop Offset="1" Color="#0FFFFFFF" />
+        <GradientStop Offset="0" Color="#1FE3ECE6" />
+        <GradientStop Offset="1" Color="#0FE3ECE6" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="GlassDialogBackground" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#F2162944" />
-        <GradientStop Offset="1" Color="#F20B1626" />
+        <GradientStop Offset="0" Color="#F2111C15" />
+        <GradientStop Offset="1" Color="#F2090F0B" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="GlassAccentGradient" StartPoint="0%,0%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#63E6BE" />
-        <GradientStop Offset="1" Color="#6CB8FF" />
+        <GradientStop Offset="0" Color="#7BB392" />
+        <GradientStop Offset="1" Color="#5F9474" />
     </LinearGradientBrush>
-    <SolidColorBrush x:Key="GlassPanelBorder" Color="#38C7E8FF" />
-    <SolidColorBrush x:Key="GlassPanelBorderStrong" Color="#59C7E8FF" />
-    <SolidColorBrush x:Key="GlassPillBackground" Color="#24FFFFFF" />
-    <SolidColorBrush x:Key="GlassPillBorder" Color="#45FFFFFF" />
-    <SolidColorBrush x:Key="GlassButtonBackground" Color="#1FFFFFFF" />
-    <SolidColorBrush x:Key="GlassButtonHoverBackground" Color="#33FFFFFF" />
-    <SolidColorBrush x:Key="GlassButtonBorder" Color="#3DFFFFFF" />
-    <SolidColorBrush x:Key="GlassToolbarBackground" Color="#1AFFFFFF" />
+    <SolidColorBrush x:Key="GlassPanelBorder" Color="#387BB392" />
+    <SolidColorBrush x:Key="GlassPanelBorderStrong" Color="#597BB392" />
+    <SolidColorBrush x:Key="GlassPillBackground" Color="#1FE3ECE6" />
+    <SolidColorBrush x:Key="GlassPillBorder" Color="#3D7BB392" />
+    <SolidColorBrush x:Key="GlassButtonBackground" Color="#1FE3ECE6" />
+    <SolidColorBrush x:Key="GlassButtonHoverBackground" Color="#33E3ECE6" />
+    <SolidColorBrush x:Key="GlassButtonBorder" Color="#3D7BB392" />
+    <SolidColorBrush x:Key="GlassToolbarBackground" Color="#1A070B08" />
     <BoxShadows x:Key="GlassPanelShadow">0 8 24 0 #26000000</BoxShadows>
     <BoxShadows x:Key="GlassHeaderShadow">0 10 28 0 #26000000</BoxShadows>
     <BoxShadows x:Key="GlassDialogShadow">0 24 64 0 #80000000</BoxShadows>
     <RadialGradientBrush x:Key="GlassGlowPrimary" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
-        <GradientStop Offset="0" Color="#665CE1C0" />
-        <GradientStop Offset="1" Color="#005CE1C0" />
+        <GradientStop Offset="0" Color="#265E8F6E" />
+        <GradientStop Offset="1" Color="#005E8F6E" />
     </RadialGradientBrush>
     <RadialGradientBrush x:Key="GlassGlowSecondary" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
-        <GradientStop Offset="0" Color="#665A9BFF" />
-        <GradientStop Offset="1" Color="#005A9BFF" />
+        <GradientStop Offset="0" Color="#1F5E8F6E" />
+        <GradientStop Offset="1" Color="#005E8F6E" />
     </RadialGradientBrush>
     <RadialGradientBrush x:Key="GlassGlowAccent" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
-        <GradientStop Offset="0" Color="#55A78BFF" />
-        <GradientStop Offset="1" Color="#00A78BFF" />
+        <GradientStop Offset="0" Color="#1A4E7A5D" />
+        <GradientStop Offset="1" Color="#004E7A5D" />
     </RadialGradientBrush>
 </ResourceDictionary>

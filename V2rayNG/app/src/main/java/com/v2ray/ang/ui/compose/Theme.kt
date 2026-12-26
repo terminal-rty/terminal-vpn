@@ -92,79 +92,79 @@ val TerminalShapes = Shapes(
     extraLarge = RoundedCornerShape(28.dp),
 )
 
-// Liquid Glass dark theme: deep blue/violet backdrop with mint/cyan accents.
+// Terminal Glass dark theme: near-black backdrop with muted green accents.
 private val DarkColor = darkColorScheme(
-    primary = Color(0xFF63E6BE),
-    onPrimary = Color(0xFF041A16),
-    primaryContainer = Color(0xFF173B36),
-    onPrimaryContainer = Color(0xFFC8FFF1),
-    inversePrimary = Color(0xFF0B8F7A),
-    secondary = Color(0xFF6CB8FF),
-    onSecondary = Color(0xFF051A2E),
-    secondaryContainer = Color(0xFF17344D),
-    onSecondaryContainer = Color(0xFFD6EEFF),
-    tertiary = Color(0xFFA78BFF),
-    onTertiary = Color(0xFF100A24),
-    tertiaryContainer = Color(0xFF29224D),
-    onTertiaryContainer = Color(0xFFE8E0FF),
+    primary = Color(0xFF7BB392),
+    onPrimary = Color(0xFF08140C),
+    primaryContainer = Color(0xFF1D3325),
+    onPrimaryContainer = Color(0xFFCDE5D4),
+    inversePrimary = Color(0xFF4F8062),
+    secondary = Color(0xFF719480),
+    onSecondary = Color(0xFF08140C),
+    secondaryContainer = Color(0xFF22362B),
+    onSecondaryContainer = Color(0xFFD2E5D9),
+    tertiary = Color(0xFF9CAE95),
+    onTertiary = Color(0xFF0D150E),
+    tertiaryContainer = Color(0xFF2C3A2B),
+    onTertiaryContainer = Color(0xFFDDE9D8),
     background = Color.Transparent,
-    onBackground = Color(0xFFF2F8FF),
-    surface = Color(0xF20F1B2D),
-    onSurface = Color(0xFFF2F8FF),
-    surfaceVariant = Color(0x332B4050),
-    onSurfaceVariant = Color(0xFF9DB4CA),
-    surfaceTint = Color(0xFF63E6BE),
-    inverseSurface = Color(0xFFE6F4FF),
-    inverseOnSurface = Color(0xFF0A1220),
-    error = Color(0xFFFF7A8A),
-    onError = Color(0xFF2B070C),
-    errorContainer = Color(0xFF4A1B24),
-    onErrorContainer = Color(0xFFFFD9DF),
-    outline = Color(0x59C7E8FF),
-    outlineVariant = Color(0x2EC7E8FF),
+    onBackground = Color(0xFFE0E9E4),
+    surface = Color(0xF20C130F),
+    onSurface = Color(0xFFE0E9E4),
+    surfaceVariant = Color(0x3326362D),
+    onSurfaceVariant = Color(0xFF9AAFA1),
+    surfaceTint = Color(0xFF7BB392),
+    inverseSurface = Color(0xFFE0E9E4),
+    inverseOnSurface = Color(0xFF07100A),
+    error = Color(0xFFD6949D),
+    onError = Color(0xFF2A0B0F),
+    errorContainer = Color(0xFF45222A),
+    onErrorContainer = Color(0xFFF4D7DB),
+    outline = Color(0x597BB392),
+    outlineVariant = Color(0x337BB392),
     scrim = Color(0xFF000000),
-    surfaceBright = Color(0xFF14253D),
-    surfaceDim = Color(0xFF070E1A),
-    surfaceContainerLowest = Color(0xFF0A1220),
-    surfaceContainerLow = Color(0xE60C182A),
-    surfaceContainer = Color(0xE6102036),
-    surfaceContainerHigh = Color(0xE6142540),
-    surfaceContainerHighest = Color(0xE6192E4C),
+    surfaceBright = Color(0xFF17251D),
+    surfaceDim = Color(0xFF060A07),
+    surfaceContainerLowest = Color(0xFF060A07),
+    surfaceContainerLow = Color(0xFF08100B),
+    surfaceContainer = Color(0xFF0B1510),
+    surfaceContainerHigh = Color(0xFF101C15),
+    surfaceContainerHighest = Color(0xFF15241B),
 )
 
-// Liquid Glass light theme: cool white/blue backdrop with teal/blue accents.
+// Terminal Glass light theme: soft off-white/green backdrop with muted green accents.
 private val LightColor = lightColorScheme(
-    primary = Color(0xFF0B8F7A),
+    primary = Color(0xFF3A6B4E),
     onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFFC8F5EA),
-    onPrimaryContainer = Color(0xFF043B32),
-    inversePrimary = Color(0xFF63E6BE),
-    secondary = Color(0xFF3B82F6),
+    primaryContainer = Color(0xFFD5E8D9),
+    onPrimaryContainer = Color(0xFF14281B),
+    inversePrimary = Color(0xFF9CC4A8),
+    secondary = Color(0xFF547A61),
     onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFD9E8FF),
-    onSecondaryContainer = Color(0xFF0F2B55),
-    tertiary = Color(0xFF7C5CE6),
+    secondaryContainer = Color(0xFFDCE9DF),
+    onSecondaryContainer = Color(0xFF1C2E22),
+    tertiary = Color(0xFF5C7E60),
     onTertiary = Color(0xFFFFFFFF),
-    tertiaryContainer = Color(0xFFE9E2FF),
-    onTertiaryContainer = Color(0xFF24165A),
+    tertiaryContainer = Color(0xFFE0EBDF),
+    onTertiaryContainer = Color(0xFF1A2B1D),
     background = Color.Transparent,
-    onBackground = Color(0xFF10263A),
+    onBackground = Color(0xFF17221C),
     surface = Color(0xF7FFFFFF),
-    onSurface = Color(0xFF10263A),
-    surfaceVariant = Color(0xCCE4F0FA),
-    onSurfaceVariant = Color(0xFF46657E),
-    surfaceTint = Color(0xFF0B8F7A),
-    inverseSurface = Color(0xFF10263A),
-    inverseOnSurface = Color(0xFFF6FAFF),
-    error = Color(0xFFC93A52),
+    onSurface = Color(0xFF17221C),
+    surfaceVariant = Color(0xCCE1EBE4),
+    onSurfaceVariant = Color(0xFF4B6153),
+    surfaceTint = Color(0xFF3A6B4E),
+    inverseSurface = Color(0xFF17221C),
+    inverseOnSurface = Color(0xFFF3F6F4),
+    error = Color(0xFFAB535F),
     onError = Color(0xFFFFFFFF),
-    errorContainer = Color(0xFFFFE0E5),
-    onErrorContainer = Color(0xFF4A0B18),
-    outline = Color(0x66347EA6),
-    outlineVariant = Color(0x33347EA6),
+    errorContainer = Color(0xFFF5DADA),
+    onErrorContainer = Color(0xFF3E1212),
+    outline = Color(0x66547A61),
+    outlineVariant = Color(0x33547A61),
     scrim = Color(0xFF000000),
     surfaceBright = Color(0xFFFFFFFF),
-    surfaceDim = Color(0xFFDDE9F5),
+    surfaceDim = Color(0xFFDDE8DF),
     surfaceContainerLowest = Color(0xFFFFFFFF),
     surfaceContainerLow = Color(0xF2FFFFFF),
     surfaceContainer = Color(0xE6FFFFFF),
@@ -173,11 +173,11 @@ private val LightColor = lightColorScheme(
 )
 
 // Semantic Colors (kept for existing call sites)
-val colorPing = Color(0xFF2DBA95)
-val colorPingRed = Color(0xFFD94A63)
-val colorConfigType = Color(0xFF3D9BE9)
+val colorPing = Color(0xFF7BB392)
+val colorPingRed = Color(0xFFD6949D)
+val colorConfigType = Color(0xFF8FB09A)
 
-/** Liquid Glass surface tokens shared by the app shell and components. */
+/** Terminal Glass surface tokens shared by the app shell and components. */
 data class GlassColors(
     val isDark: Boolean,
     val windowBase: Color,
@@ -202,54 +202,54 @@ data class GlassColors(
 
 private val DarkGlassColors = GlassColors(
     isDark = true,
-    windowBase = Color(0xFF0A1220),
-    backdropColors = listOf(Color(0xFF0A1220), Color(0xFF0E1C30), Color(0xFF161B3D)),
+    windowBase = Color(0xFF060A07),
+    backdropColors = listOf(Color(0xFF050805), Color(0xFF080D09), Color(0xFF0B120D)),
     panelBrush = Brush.verticalGradient(
-        listOf(Color(0x4DFFFFFF), Color(0x26FFFFFF), Color(0x14FFFFFF))
+        listOf(Color(0x26E3ECE6), Color(0x14E3ECE6), Color(0x0AE3ECE6))
     ),
-    panelColor = Color(0xCC102036),
-    panelBorder = Color(0x38C7E8FF),
-    panelBorderStrong = Color(0x59C7E8FF),
+    panelColor = Color(0xCC0B130E),
+    panelBorder = Color(0x387BB392),
+    panelBorderStrong = Color(0x597BB392),
     headerBrush = Brush.linearGradient(
-        listOf(Color(0x33BDEBFF), Color(0x1AFFFFFF), Color(0x1463E6BE))
+        listOf(Color(0x267BB392), Color(0x14FFFFFF), Color(0x0F7BB392))
     ),
-    dialogBrush = Brush.linearGradient(listOf(Color(0xF2162944), Color(0xF20B1626))),
-    dialogColor = Color(0xF2102038),
-    inputColor = Color(0x1FFFFFFF),
-    inputBorder = Color(0x38C7E8FF),
-    pillColor = Color(0x24FFFFFF),
-    pillBorder = Color(0x45FFFFFF),
-    toolbarColor = Color(0x26101D31),
-    divider = Color(0x2EC7E8FF),
-    glowPrimary = Color(0x665CE1C0),
-    glowSecondary = Color(0x665A9BFF),
-    glowAccent = Color(0x55A78BFF),
+    dialogBrush = Brush.linearGradient(listOf(Color(0xF2111C15), Color(0xF2090F0B))),
+    dialogColor = Color(0xF20E1611),
+    inputColor = Color(0x1FE3ECE6),
+    inputBorder = Color(0x387BB392),
+    pillColor = Color(0x1FE3ECE6),
+    pillBorder = Color(0x3D7BB392),
+    toolbarColor = Color(0x1A070B08),
+    divider = Color(0x267BB392),
+    glowPrimary = Color(0x2E5E8F6E),
+    glowSecondary = Color(0x265E8F6E),
+    glowAccent = Color(0x1F4E7A5D),
 )
 
 private val LightGlassColors = GlassColors(
     isDark = false,
-    windowBase = Color(0xFFF6FAFF),
-    backdropColors = listOf(Color(0xFFF6FAFF), Color(0xFFECF4FC), Color(0xFFF2F6FF)),
+    windowBase = Color(0xFFF3F6F4),
+    backdropColors = listOf(Color(0xFFF4F7F4), Color(0xFFEDF3EE), Color(0xFFF0F5F1)),
     panelBrush = Brush.verticalGradient(
         listOf(Color(0xB8FFFFFF), Color(0x8CFFFFFF), Color(0x66FFFFFF))
     ),
     panelColor = Color(0xCCFFFFFF),
-    panelBorder = Color(0x4D347EA6),
-    panelBorderStrong = Color(0x66347EA6),
+    panelBorder = Color(0x4D547A61),
+    panelBorderStrong = Color(0x66547A61),
     headerBrush = Brush.linearGradient(
-        listOf(Color(0xE6FFFFFF), Color(0xB8FFFFFF), Color(0x99E3F7F2))
+        listOf(Color(0xE6FFFFFF), Color(0xB8FFFFFF), Color(0x99E3F0E7))
     ),
-    dialogBrush = Brush.linearGradient(listOf(Color(0xFAFFFFFF), Color(0xF2ECF6FC))),
+    dialogBrush = Brush.linearGradient(listOf(Color(0xFAFFFFFF), Color(0xF2EEF5EF))),
     dialogColor = Color(0xFAFFFFFF),
     inputColor = Color(0xCCFFFFFF),
-    inputBorder = Color(0x4D347EA6),
+    inputBorder = Color(0x4D547A61),
     pillColor = Color(0x99FFFFFF),
-    pillBorder = Color(0x66347EA6),
+    pillBorder = Color(0x66547A61),
     toolbarColor = Color(0xCCFFFFFF),
-    divider = Color(0x33347EA6),
-    glowPrimary = Color(0x5552D6B1),
-    glowSecondary = Color(0x5563A8FF),
-    glowAccent = Color(0x44A78BFF),
+    divider = Color(0x33547A61),
+    glowPrimary = Color(0x335E9C7A),
+    glowSecondary = Color(0x2E6E9C80),
+    glowAccent = Color(0x26547A61),
 )
 
 val LocalGlassColors = compositionLocalOf { DarkGlassColors }
@@ -359,8 +359,8 @@ object ThemeManager {
     }
 
     fun setDynamicColorEnabled(enabled: Boolean) {
-        // Dynamic color is intentionally disabled: Terminal always uses its Liquid Glass
-        // dark or light palette.
+        // Dynamic color is intentionally disabled: Terminal always uses its muted
+        // green/black glass dark palette or muted green light palette.
         _dynamicColorEnabled.value = false
     }
 
@@ -398,7 +398,7 @@ fun AppTheme(
             val activity = view.context as? Activity ?: return@SideEffect
             val window = activity.window
             // Keep the platform window behind Compose and dialogs matched to the in-app
-            // Liquid Glass backdrop, even when it differs from the system DayNight mode.
+            // Terminal Glass backdrop, even when it differs from the system DayNight mode.
             window.setBackgroundDrawable(
                 ColorDrawable(glass.windowBase.toArgb())
             )

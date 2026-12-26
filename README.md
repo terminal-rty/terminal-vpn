@@ -4,28 +4,28 @@
 
 # ترمینال VPN
 
-یک کلاینت شخصی VPN و پروکسی برای اندروید و ویندوز؛ هر دو نسخه با طراحی Liquid Glass (پنل‌ها و نوارهای شیشه‌ای نیمه‌شفاف، گوشه‌های گرد، حاشیه‌های درخشان، سایه‌های نرم و پس‌زمینه لایه‌ای؛ تم تیره سرمه‌ای/بنفش با لهجه فیروزه‌ای و تم روشن شیشه‌ای)، همراه با نشانگر `>` و وضعیت `[ CONNECTED ]` / `[ OFFLINE ]`، فونت وزیرمتن برای رابط کاربری و فونت وزیر کد برای بخش ترمینال، و رابط کاربری انگلیسی و فارسی (راست‌به‌چپ).
+یک کلاینت شخصی VPN و پروکسی برای اندروید و ویندوز؛ هر دو نسخه با طراحی شیشه‌ای ترمینال (Terminal Glass): پنل‌ها و نوارهای شیشه‌ای نیمه‌شفاف، گوشه‌های گرد، حاشیه‌های ملایم و سایه‌های نرم؛ تم تیرهٔ سبز/مشکی کم‌حال (پس‌زمینهٔ نزدیک به مشکی با لهجه‌های سبز مات) و تم روشن سبز ملایم؛ همراه با نشانگر `>` و وضعیت `[ CONNECTED ]` / `[ OFFLINE ]`، فونت وزیرمتن برای رابط کاربری و فونت وزیر کد برای بخش ترمینال، و رابط کاربری انگلیسی و فارسی (راست‌به‌چپ).
 
 نسخه اندروید بر پایه پروژه متن‌باز [v2rayNG](https://github.com/2dust/v2rayNG) نسخه ۲.۳.۱۵ و نسخه ویندوز بر پایه [v2rayN](https://github.com/2dust/v2rayN) دسکتاپ نسخه ۷.۲۵.۶ ساخته شده و هر دو تحت مجوز GPL-3.0 منتشر می‌شوند. هسته Xray-core، سرویس VPN اندروید، tun2socks / hev-socks5-tunnel، مسیریابی، DNS و تحلیل کانفیگ‌ها دست‌نخورده باقی مانده‌اند.
 
 ## دانلود
 
 ### اندروید
-آخرین نسخه اندروید: [v1.0.3](https://github.com/terminal-rty/terminal-vpn/releases/tag/v1.0.3)
+آخرین نسخه اندروید: [v1.0.4](https://github.com/terminal-rty/terminal-vpn/releases/tag/v1.0.4)
 
-- `Terminal-v1.0.3-arm64-v8a.apk` (پیشنهادی برای اکثر گوشی‌های امروزی)
-- `Terminal-v1.0.3-armeabi-v7a.apk`
-- `Terminal-v1.0.3-x86_64.apk`
-- `Terminal-v1.0.3-universal.apk`
+- `Terminal-v1.0.4-arm64-v8a.apk` (پیشنهادی برای اکثر گوشی‌های امروزی)
+- `Terminal-v1.0.4-armeabi-v7a.apk`
+- `Terminal-v1.0.4-x86_64.apk`
+- `Terminal-v1.0.4-universal.apk`
 - `SHA256SUMS.txt` (برای بررسی سلامت فایل‌ها)
 
 شناسه بسته (Package ID): `com.terminal.vpn`
 
 ### ویندوز (۶۴ بیتی)
-نسخه ویندوز: [windows-v1.1.0](https://github.com/terminal-rty/terminal-vpn/releases/tag/windows-v1.1.0)
+نسخه ویندوز: [windows-v1.2.0](https://github.com/terminal-rty/terminal-vpn/releases/tag/windows-v1.2.0)
 
-- `Terminal-Setup-1.1.0-x64.exe` — نصب‌کننده ویندوز (پیشنهادی)
-- `Terminal-1.1.0-windows-x64.zip` — نسخه پرتابل (استخراج و اجرای `Terminal.exe`)
+- `Terminal-Setup-1.2.0-x64.exe` — نصب‌کننده ویندوز (پیشنهادی)
+- `Terminal-1.2.0-windows-x64.zip` — نسخه پرتابل (استخراج و اجرای `Terminal.exe`)
 - `SHA256SUMS.txt` (برای بررسی سلامت فایل‌ها)
 
 > فایل‌های ویندوز در حال حاضر امضای دیجیتال (Authenticode) ندارند؛ بنابراین ویندوز ممکن است هشدار SmartScreen نشان دهد. برای اجرا روی `More info` و سپس `Run anyway` بزنید. اگر کلید امضا موجود باشد، با تنظیم Secrets در GitHub Actions به‌صورت خودکار امضا می‌شوند.
@@ -36,7 +36,7 @@
 - افزودن سرور از کلیپ‌بورد، بارکد QR یا تصویر، ورود دستی، وارد کردن کانفیگ و اشتراک (Subscription) با به‌روزرسانی خودکار
 - تست تأخیر TCP/Real Ping و سرعت برای یک یا همه سرورها، مرتب‌سازی، گروه‌بندی و مدیریت سرورها
 - پروکسی سیستم ویندوز، حالت TUN، مسیریابی، DNS، به‌روزرسانی فایل‌های Geo و هات‌کی جهانی
-- طراحی Liquid Glass با پنل‌ها و نوارهای شیشه‌ای نیمه‌شفاف، گوشه‌های گرد، سایه‌های نرم و لهجه‌های فیروزه‌ای/آبی؛ تم تیره و روشن
+- طراحی شیشه‌ای ترمینال با پنل‌ها و نوارهای شیشه‌ای نیمه‌شفاف، گوشه‌های گرد و سایه‌های نرم؛ تم تیرهٔ سبز/مشکی کم‌حال و تم روشن سبز ملایم
 - فونت وزیرمتن برای رابط کاربری و فونت وزیر کد برای بخش ترمینال، نشانگر چشمک‌زن و وضعیت `[ CONNECTED ]` / `[ OFFLINE ]`
 - رابط فارسی (راست‌به‌چپ) و انگلیسی: از دکمه سه‌نقطه کنار نوار ابزار، بخش تنظیمات تم/فونت/زبان را باز کنید؛ پس از تغییر زبان، برنامه را دوباره اجرا کنید.
 - محل داده‌ها: کنار فایل اجرایی (نسخه پرتابل)، یا در `%LOCALAPPDATA%\Terminal` وقتی پوشه نصب قابل نوشتن نباشد (نصب در Program Files).
@@ -51,7 +51,7 @@
 - تست تاخیر TCP و Real Ping برای یک سرور یا همه سرورها و مرتب‌سازی بر اساس تاخیر
 - اتصال / قطع اتصال، کاشی سریع (Quick Settings Tile)، نمایش زنده سرعت و مصرف ترافیک، گزارش‌ها (Logcat)
 - پروکسی به تفکیک برنامه (Per-app proxy)، قوانین مسیریابی، دور زدن سایت‌های ایران و شبکه محلی (LAN)، DNS سفارشی، به‌روزرسانی فایل‌های Geo
-- طراحی Liquid Glass با پنل‌ها و نوارهای شیشه‌ای نیمه‌شفاف، گوشه‌های گرد، حاشیه‌های درخشان و سایه‌های نرم؛ تم تیره سرمه‌ای/بنفش با لهجه فیروزه‌ای و تم روشن شیشه‌ای
+- طراحی شیشه‌ای ترمینال با پنل‌ها و نوارهای شیشه‌ای نیمه‌شفاف، گوشه‌های گرد، حاشیه‌های ملایم و سایه‌های نرم؛ تم تیرهٔ سبز/مشکی کم‌حال و تم روشن سبز ملایم
 - فونت وزیرمتن برای رابط کاربری و فونت وزیر کد برای بخش ترمینال؛ زبان فارسی (راست‌به‌چپ) و انگلیسی
 - آیکون و نام جدید «Terminal»
 
@@ -78,28 +78,28 @@
 
 # Terminal VPN (English)
 
-A personal Android and Windows VPN/proxy client: both platforms use a Liquid Glass design (translucent frosted panels and bars, rounded corners, luminous borders, soft shadows and layered gradient background; deep blue/violet dark theme with mint/cyan accents and a light glass theme), with `>` prompts, `[ CONNECTED ]` / `[ OFFLINE ]` status, Vazirmatn UI typography, Vazir Code for terminal elements, and English and Persian (RTL) UI.
+A personal Android and Windows VPN/proxy client: both platforms use a muted Terminal Glass design (translucent frosted panels and bars, rounded corners, soft borders and shadows; a near-black dark theme with muted green accents and a soft green-tinted light theme), with `>` prompts, `[ CONNECTED ]` / `[ OFFLINE ]` status, Vazirmatn UI typography, Vazir Code for terminal elements, and English and Persian (RTL) UI.
 
 The Android app is built on [v2rayNG](https://github.com/2dust/v2rayNG) v2.3.15 and the Windows desktop client is built on [v2rayN](https://github.com/2dust/v2rayN) Desktop v7.25.6; both are released under GPL-3.0. Xray-core, Android `VpnService`, tun2socks / hev-socks5-tunnel, routing, DNS, and config parsing are preserved.
 
 ## Download
 
 ### Android
-Latest Android release: [v1.0.3](https://github.com/terminal-rty/terminal-vpn/releases/tag/v1.0.3)
+Latest Android release: [v1.0.4](https://github.com/terminal-rty/terminal-vpn/releases/tag/v1.0.4)
 
-- `Terminal-v1.0.3-arm64-v8a.apk` (recommended for most modern phones)
-- `Terminal-v1.0.3-armeabi-v7a.apk`
-- `Terminal-v1.0.3-x86_64.apk`
-- `Terminal-v1.0.3-universal.apk`
+- `Terminal-v1.0.4-arm64-v8a.apk` (recommended for most modern phones)
+- `Terminal-v1.0.4-armeabi-v7a.apk`
+- `Terminal-v1.0.4-x86_64.apk`
+- `Terminal-v1.0.4-universal.apk`
 - `SHA256SUMS.txt`
 
 Package ID: `com.terminal.vpn`
 
 ### Windows (64-bit)
-Windows release: [windows-v1.1.0](https://github.com/terminal-rty/terminal-vpn/releases/tag/windows-v1.1.0)
+Windows release: [windows-v1.2.0](https://github.com/terminal-rty/terminal-vpn/releases/tag/windows-v1.2.0)
 
-- `Terminal-Setup-1.1.0-x64.exe` — Windows installer (recommended)
-- `Terminal-1.1.0-windows-x64.zip` — portable build (extract and run `Terminal.exe`)
+- `Terminal-Setup-1.2.0-x64.exe` — Windows installer (recommended)
+- `Terminal-1.2.0-windows-x64.zip` — portable build (extract and run `Terminal.exe`)
 - `SHA256SUMS.txt`
 
 > The Windows executables are currently unsigned (no Authenticode certificate), so SmartScreen may warn you. Click `More info` then `Run anyway`. If a signing certificate is added through the optional GitHub Actions secrets, builds are signed automatically.
@@ -110,7 +110,7 @@ Windows release: [windows-v1.1.0](https://github.com/terminal-rty/terminal-vpn/r
 - Import servers from clipboard, QR code, or image; manual entry; import configs and subscriptions with auto-update
 - TCP/Real Ping and speed tests for one or all servers, sorting, grouping, and server management
 - Windows system proxy, TUN mode, routing, DNS, geo file updates, and global hotkeys
-- Liquid Glass design with translucent frosted panels and bars, rounded corners, soft shadows, luminous borders, and mint/blue accents; dark and light themes
+- Terminal Glass design with translucent frosted panels and bars, rounded corners, soft shadows; muted green/black dark theme and soft green light theme
 - Vazirmatn UI font with Vazir Code for terminal elements, blinking cursor, and `[ CONNECTED ]` / `[ OFFLINE ]` status
 - English and Persian (RTL) UI: open the settings menu (three-dot button next to the toolbar) to change theme/font/language. Restart the app after changing the language.
 - Data location: next to the executable for the portable build, or `%LOCALAPPDATA%\Terminal` when the install folder is not writable (Program Files installation).
@@ -125,7 +125,7 @@ Windows release: [windows-v1.1.0](https://github.com/terminal-rty/terminal-vpn/r
 - TCP delay and Real Ping tests for one or all servers, sort by delay
 - Connect/disconnect, Quick Settings tile, live speed and traffic counters, logs (Logcat)
 - Per-app proxy, routing rules, bypass Iran sites and LAN, custom DNS, geo file updates
-- Liquid Glass design with translucent frosted panels and bars, rounded corners, luminous borders, and soft shadows; deep blue/violet dark theme with mint/cyan accents and a light glass theme
+- Terminal Glass design with translucent frosted panels and bars, rounded corners, soft borders and shadows; near-black dark theme with muted green accents and a soft green-tinted light theme
 - Vazirmatn UI typography with Vazir Code for terminal elements; Persian (RTL) and English
 - New "Terminal" name and icon
 
