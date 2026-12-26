@@ -10,27 +10,37 @@
     x:DataType="vms:StatusBarViewModel"
     Design.DataContext="{x:Static dd:DesignData.StatusBar}"
     mc:Ignorable="d">
-    <Border
-        Background="{DynamicResource TerminalHeaderBackground}"
-        BorderBrush="{DynamicResource TerminalBorder}"
-        BorderThickness="0,1,0,0">
-        <DockPanel Margin="{StaticResource Margin8}">
+    <Border Padding="10,6" Classes="glassStatusBar">
+        <DockPanel Margin="4,0">
             <StackPanel
                 Margin="{StaticResource MarginLr8}"
                 VerticalAlignment="Center"
                 DockPanel.Dock="Left"
                 Orientation="Horizontal">
-                <TextBlock Classes="terminalPrompt" Text="&gt;" />
-                <TextBlock
-                    Margin="6,0,0,0"
-                    Classes="terminalStatusConnected"
-                    IsVisible="{Binding IsConnected}"
-                    Text="[ CONNECTED ]" />
-                <TextBlock
-                    Margin="6,0,0,0"
-                    Classes="terminalStatusOffline"
-                    IsVisible="{Binding !IsConnected}"
-                    Text="[ OFFLINE ]" />
+                <Border
+                    Classes="glassPill"
+                    IsVisible="{Binding IsConnected}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Ellipse
+                            Width="8"
+                            Height="8"
+                            VerticalAlignment="Center"
+                            Fill="{DynamicResource TerminalAccent}" />
+                        <TextBlock Classes="terminalStatusConnected" Text="[ CONNECTED ]" />
+                    </StackPanel>
+                </Border>
+                <Border
+                    Classes="glassPill"
+                    IsVisible="{Binding !IsConnected}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Ellipse
+                            Width="8"
+                            Height="8"
+                            VerticalAlignment="Center"
+                            Fill="{DynamicResource TerminalDanger}" />
+                        <TextBlock Classes="terminalStatusOffline" Text="[ OFFLINE ]" />
+                    </StackPanel>
+                </Border>
             </StackPanel>
 
             <StackPanel

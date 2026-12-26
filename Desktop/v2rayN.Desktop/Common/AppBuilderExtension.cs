@@ -3,17 +3,17 @@ namespace v2rayN.Desktop.Common;
 public static class AppBuilderExtension
 {
     private static readonly string DefaultFontFamilyName =
-        Path.Combine(Global.AvaAssets, "Fonts#Vazir Code Hack");
+        Path.Combine(Global.AvaAssets, "Fonts#Vazirmatn");
 
     public static AppBuilder WithFontByDefault(this AppBuilder appBuilder)
     {
         var fallbacks = new List<FontFallback>();
 
-        var notoSansSc = new FontFamily(DefaultFontFamilyName);
+        var vazirmatn = new FontFamily(DefaultFontFamilyName);
 
         fallbacks.Add(new FontFallback
         {
-            FontFamily = notoSansSc
+            FontFamily = vazirmatn
         });
 
         if (OperatingSystem.IsWindows())

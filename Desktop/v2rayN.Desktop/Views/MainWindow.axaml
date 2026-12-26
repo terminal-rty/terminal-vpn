@@ -28,44 +28,95 @@
         </Style>
     </Window.Styles>
     <dialogHost:DialogHost CloseOnClickAway="True" DisableOpeningAnimation="True">
-        <DockPanel>
-            <Border
-                Padding="12,5"
-                Background="{DynamicResource TerminalHeaderBackground}"
-                BorderBrush="{DynamicResource TerminalBorder}"
-                BorderThickness="0,0,0,1"
-                DockPanel.Dock="Top">
-                <DockPanel>
-                    <StackPanel
-                        DockPanel.Dock="Left"
-                        Orientation="Horizontal">
-                        <TextBlock Classes="terminalBrand" Text="&gt;_ TERMINAL" />
+        <Grid Background="{DynamicResource GlassWindowBackground}" ClipToBounds="True">
+            <Ellipse
+                Width="720"
+                Height="720"
+                Margin="-280,-320,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Fill="{DynamicResource GlassGlowPrimary}"
+                IsHitTestVisible="False" />
+            <Ellipse
+                Width="780"
+                Height="780"
+                Margin="0,0,-320,-380"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Fill="{DynamicResource GlassGlowSecondary}"
+                IsHitTestVisible="False" />
+            <Ellipse
+                Width="520"
+                Height="520"
+                Margin="0,-220,-200,0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Fill="{DynamicResource GlassGlowAccent}"
+                IsHitTestVisible="False" />
+
+            <DockPanel Margin="12">
+                <Border
+                    Padding="16,10"
+                    Classes="glassHeader"
+                    DockPanel.Dock="Top">
+                    <DockPanel>
+                        <StackPanel
+                            VerticalAlignment="Center"
+                            DockPanel.Dock="Left"
+                            Orientation="Horizontal">
+                            <TextBlock Classes="terminalBrand" Text="&gt;_ TERMINAL" />
+                            <TextBlock
+                                Margin="4,0,0,0"
+                                Classes="terminalCursor"
+                                Text="█" />
+                        </StackPanel>
+                        <StackPanel
+                            VerticalAlignment="Center"
+                            DockPanel.Dock="Right"
+                            Orientation="Horizontal">
+                            <Border
+                                Classes="glassPill"
+                                IsVisible="{Binding StatusBarViewModel.IsConnected}">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <Ellipse
+                                        Width="8"
+                                        Height="8"
+                                        VerticalAlignment="Center"
+                                        Fill="{DynamicResource TerminalAccent}" />
+                                    <TextBlock Classes="terminalStatusConnected" Text="[ CONNECTED ]" />
+                                </StackPanel>
+                            </Border>
+                            <Border
+                                Classes="glassPill"
+                                IsVisible="{Binding !StatusBarViewModel.IsConnected}">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <Ellipse
+                                        Width="8"
+                                        Height="8"
+                                        VerticalAlignment="Center"
+                                        Fill="{DynamicResource TerminalDanger}" />
+                                    <TextBlock Classes="terminalStatusOffline" Text="[ OFFLINE ]" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
                         <TextBlock
-                            Margin="4,0,0,0"
-                            Classes="terminalCursor"
-                            Text="█" />
-                    </StackPanel>
-                    <StackPanel
-                        DockPanel.Dock="Right"
-                        Orientation="Horizontal">
-                        <TextBlock
-                            Classes="terminalStatusConnected"
-                            IsVisible="{Binding StatusBarViewModel.IsConnected}"
-                            Text="[ CONNECTED ]" />
-                        <TextBlock
-                            Classes="terminalStatusOffline"
-                            IsVisible="{Binding !StatusBarViewModel.IsConnected}"
-                            Text="[ OFFLINE ]" />
-                    </StackPanel>
-                    <TextBlock
-                        Classes="terminalMuted"
-                        HorizontalAlignment="Center"
-                        Text="VPN CLIENT // NETWORK CONSOLE" />
-                </DockPanel>
-            </Border>
-            <DockPanel Margin="{StaticResource Margin8}" DockPanel.Dock="Top">
-                <ContentControl x:Name="conTheme" DockPanel.Dock="Right" />
-                <Menu Margin="{StaticResource Margin4}">
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Classes="terminalMuted"
+                            Text="VPN CLIENT // NETWORK CONSOLE" />
+                    </DockPanel>
+                </Border>
+                <Border
+                    Margin="0,8,0,0"
+                    Padding="6,4"
+                    Classes="glassBar"
+                    DockPanel.Dock="Top">
+                    <DockPanel>
+                        <ContentControl
+                            x:Name="conTheme"
+                            VerticalAlignment="Center"
+                            DockPanel.Dock="Right" />
+                        <Menu Margin="{StaticResource Margin4}" VerticalAlignment="Center">
                     <MenuItem Header="{x:Static resx:ResUI.menuServers}">
                         <MenuItem
                             x:Name="menuAddServerViaClipboard"
@@ -146,19 +197,29 @@
                     <MenuItem x:Name="menuClose" Header="{x:Static resx:ResUI.menuExit}" />
                 </Menu>
 
-                <Button
-                    x:Name="btnNewUpdate"
-                    Margin="{StaticResource MarginLr8}"
-                    HorizontalAlignment="Left"
-                    Content="{x:Static resx:ResUI.menuNewUpdate}"
-                    IsVisible="False" />
-            </DockPanel>
+                        <Button
+                            x:Name="btnNewUpdate"
+                            Margin="{StaticResource MarginLr8}"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Classes="glassAccent"
+                            Content="{x:Static resx:ResUI.menuNewUpdate}"
+                            IsVisible="False" />
+                    </DockPanel>
+                </Border>
 
-            <ContentControl x:Name="contentStatusBarView" DockPanel.Dock="Bottom" />
+                <ContentControl
+                    x:Name="contentStatusBarView"
+                    Margin="0,8,0,0"
+                    DockPanel.Dock="Bottom" />
 
-            <Grid>
-                <Grid
-                    x:Name="gridMain"
+                <Border
+                    Margin="0,8,0,0"
+                    Padding="6"
+                    Classes="glassPanel">
+                    <Grid>
+                        <Grid
+                            x:Name="gridMain"
                     ColumnDefinitions="1*,10,1*"
                     IsVisible="False">
                     <ContentControl x:Name="tabProfiles" Grid.Column="0" />
@@ -197,7 +258,9 @@
                         <TabItem x:Name="tabClashConnections2" Header="{x:Static resx:ResUI.TbConnections}" />
                     </TabControl>
                 </Grid>
-            </Grid>
-        </DockPanel>
+                    </Grid>
+                </Border>
+            </DockPanel>
+        </Grid>
     </dialogHost:DialogHost>
 </Window>

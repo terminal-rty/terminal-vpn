@@ -20,10 +20,11 @@
     <Grid>
         <DockPanel>
             <Border
-                Margin="4,2"
+                Margin="0,0,0,6"
+                Padding="6,4"
                 DockPanel.Dock="Top"
-                Classes="terminalPanel">
-                <WrapPanel Margin="6">
+                Classes="glassBar">
+                <WrapPanel Margin="4" VerticalAlignment="Center">
                 <ListBox
                     x:Name="lstGroup"
                     Margin="{StaticResource MarginLr4}"
@@ -75,7 +76,7 @@
                         Width="200"
                         Margin="{StaticResource MarginLr4}"
                         VerticalContentAlignment="Center"
-                        Classes="terminalInput"
+                        Classes="glassInput"
                         PlaceholderText="{x:Static resx:ResUI.MsgServerTitle}"
                         ToolTip.Tip="{x:Static resx:ResUI.MsgServerTitle}" />
 
@@ -114,7 +115,8 @@
             <DataGrid
                 x:Name="lstProfiles"
                 AutoGenerateColumns="False"
-                BorderThickness="1"
+                Background="Transparent"
+                BorderThickness="0"
                 CanUserReorderColumns="True"
                 CanUserResizeColumns="True"
                 Classes.InsetContent="True"

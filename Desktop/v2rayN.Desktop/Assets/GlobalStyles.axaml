@@ -6,7 +6,7 @@
     </Design.PreviewWith>
 
     <Style Selector="DataGrid">
-        <Setter Property="RowHeight" Value="24" />
+        <Setter Property="RowHeight" Value="30" />
         <Setter Property="ScrollViewer.AllowAutoHide" Value="False" />
     </Style>
 
@@ -32,19 +32,22 @@
         <Setter Property="Width" Value="{StaticResource IconButtonWidth}" />
         <Setter Property="Height" Value="{StaticResource IconButtonHeight}" />
         <Setter Property="MinWidth" Value="{StaticResource IconButtonWidth}" />
+        <Setter Property="CornerRadius" Value="999" />
         <Setter Property="Theme" Value="{DynamicResource BorderlessButton}" />
     </Style>
 
-
     <Style Selector="Window">
-        <Setter Property="Background" Value="{DynamicResource TerminalBackground}" />
+        <Setter Property="Background" Value="{DynamicResource GlassWindowBackground}" />
         <Setter Property="Foreground" Value="{DynamicResource TerminalText}" />
+        <Setter Property="FontFamily" Value="{DynamicResource TerminalFontFamily}" />
     </Style>
 
     <Style Selector="TextBlock.terminalBrand">
-        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontFamily" Value="{DynamicResource TerminalMonoFontFamily}" />
+        <Setter Property="FontSize" Value="15" />
         <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="Foreground" Value="{DynamicResource TerminalAccent}" />
+        <Setter Property="LetterSpacing" Value="1.2" />
+        <Setter Property="Foreground" Value="{DynamicResource TerminalText}" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
@@ -56,6 +59,7 @@
 
     <Style Selector="TextBlock.terminalMuted">
         <Setter Property="FontSize" Value="11" />
+        <Setter Property="LetterSpacing" Value="1.4" />
         <Setter Property="Foreground" Value="{DynamicResource TerminalMuted}" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
@@ -90,15 +94,74 @@
         </Style.Animations>
     </Style>
 
-    <Style Selector="Border.terminalPanel">
-        <Setter Property="Background" Value="{DynamicResource TerminalSurface}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource TerminalBorder}" />
+    <!--  Liquid Glass surfaces  -->
+    <Style Selector="Border.glassPanel">
+        <Setter Property="Background" Value="{DynamicResource GlassPanelBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource GlassPanelBorder}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="CornerRadius" Value="18" />
+        <Setter Property="BoxShadow" Value="{DynamicResource GlassPanelShadow}" />
     </Style>
 
-    <Style Selector="TextBox.terminalInput">
-        <Setter Property="CornerRadius" Value="0" />
+    <Style Selector="Border.glassHeader">
+        <Setter Property="Background" Value="{DynamicResource GlassHeaderBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource GlassPanelBorderStrong}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="BoxShadow" Value="{DynamicResource GlassHeaderShadow}" />
+    </Style>
+
+    <Style Selector="Border.glassBar">
+        <Setter Property="Background" Value="{DynamicResource GlassToolbarBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource GlassPanelBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="BoxShadow" Value="{DynamicResource GlassPanelShadow}" />
+    </Style>
+
+    <Style Selector="Border.glassStatusBar">
+        <Setter Property="Background" Value="{DynamicResource GlassToolbarBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource GlassPanelBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="BoxShadow" Value="{DynamicResource GlassPanelShadow}" />
+    </Style>
+
+    <Style Selector="Border.glassPill">
+        <Setter Property="Background" Value="{DynamicResource GlassPillBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource GlassPillBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="999" />
+        <Setter Property="Padding" Value="12,5" />
+    </Style>
+
+    <Style Selector="Border.glassFlyout">
+        <Setter Property="Background" Value="{DynamicResource GlassDialogBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource GlassPanelBorderStrong}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="18" />
+        <Setter Property="BoxShadow" Value="{DynamicResource GlassDialogShadow}" />
+    </Style>
+
+    <Style Selector="Border.glassInset">
+        <Setter Property="Background" Value="{DynamicResource GlassInputBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource GlassPanelBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="14" />
+    </Style>
+
+    <Style Selector="TextBox.glassInput">
+        <Setter Property="CornerRadius" Value="999" />
+        <Setter Property="Padding" Value="12,4" />
+    </Style>
+
+    <Style Selector="Menu">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+
+    <Style Selector="Button.glassAccent">
+        <Setter Property="CornerRadius" Value="999" />
+        <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
 
 </Styles>

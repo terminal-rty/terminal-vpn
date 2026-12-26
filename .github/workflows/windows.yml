@@ -200,9 +200,9 @@ jobs:
           cat > release-notes.md <<'RELEASE_NOTES'
           # Terminal for Windows
 
-          **English:** Terminal VPN client for Windows x64 (based on v2rayN, GPL-3.0). Use `Terminal-Setup-*-x64.exe` for normal installation, or extract the portable `.zip` and run `Terminal.exe`. These builds are unsigned unless the repository signing secrets are configured, so Windows SmartScreen may show a warning (More info -> Run anyway).
+          **English:** Terminal VPN client for Windows x64 (based on v2rayN, GPL-3.0) with a new Liquid Glass interface: translucent frosted panels and bars, rounded corners, luminous borders, soft shadows, layered gradient background, and a Vazirmatn UI font. Use `Terminal-Setup-*-x64.exe` for normal installation, or extract the portable `.zip` and run `Terminal.exe`. These builds are unsigned unless the repository signing secrets are configured, so Windows SmartScreen may show a warning (More info -> Run anyway).
 
-          **فارسی:** کلاینت VPN ترمینال برای ویندوز ۶۴ بیتی (بر پایه v2rayN با پروانه GPL-3.0). برای نصب معمولی فایل `Terminal-Setup-*-x64.exe` را اجرا کنید، یا نسخه پرتابل `.zip` را استخراج کرده و `Terminal.exe` را اجرا کنید. این فایل‌ها تا زمانی که کلید امضای مخزن تنظیم نشده باشد بدون امضای دیجیتال هستند، بنابراین ممکن است ویندوز هشدار SmartScreen را نشان دهد (More info → Run anyway).
+          **فارسی:** کلاینت VPN ترمینال برای ویندوز ۶۴ بیتی (بر پایه v2rayN با پروانه GPL-3.0) با رابط کاربری جدید Liquid Glass: پنل‌ها و نوارهای شیشه‌ای نیمه‌شفاف، گوشه‌های گرد، حاشیه‌های درخشان، سایه‌های نرم، پس‌زمینه لایه‌ای و فونت وزیرمتن. برای نصب معمولی فایل `Terminal-Setup-*-x64.exe` را اجرا کنید، یا نسخه پرتابل `.zip` را استخراج کرده و `Terminal.exe` را اجرا کنید. این فایل‌ها تا زمانی که کلید امضای مخزن تنظیم نشده باشد بدون امضای دیجیتال هستند، بنابراین ممکن است ویندوز هشدار SmartScreen را نشان دهد (More info → Run anyway).
 
           - `Terminal-Setup-*-x64.exe` — Windows x64 installer
           - `Terminal-*-windows-x64.zip` — portable Windows x64 build

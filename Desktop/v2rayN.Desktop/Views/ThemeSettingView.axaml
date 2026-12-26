@@ -29,9 +29,12 @@
         </Button.Content>
         <Button.Flyout>
             <Flyout>
-                <Border Classes="terminalPanel" Padding="8">
+                <Border
+                    MinWidth="260"
+                    Padding="12"
+                    Classes="glassFlyout">
                     <StackPanel Margin="{StaticResource MarginTb8}">
-                        <StackPanel Margin="4,0,0,8" Orientation="Horizontal">
+                        <StackPanel Margin="4,0,0,10" Orientation="Horizontal">
                             <TextBlock
                                 Classes="terminalPrompt"
                                 Text="&gt;_" />

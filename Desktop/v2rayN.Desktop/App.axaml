@@ -42,10 +42,10 @@
 
         <Style Selector="dialogHost|DialogHost">
             <Setter Property="OverlayBackground" Value="{DynamicResource SemiColorOverlayBackground}" />
-            <Setter Property="Background" Value="{DynamicResource SemiColorFill0}" />
+            <Setter Property="Background" Value="{DynamicResource GlassDialogBackground}" />
 
-            <Setter Property="dialogHost:DialogHostStyle.BoxShadow" Value="{DynamicResource SemiShadowElevated}" />
-            <Setter Property="dialogHost:DialogHostStyle.CornerRadius" Value="0" />
+            <Setter Property="dialogHost:DialogHostStyle.BoxShadow" Value="{DynamicResource GlassDialogShadow}" />
+            <Setter Property="dialogHost:DialogHostStyle.CornerRadius" Value="18" />
         </Style>
     </Application.Styles>
 

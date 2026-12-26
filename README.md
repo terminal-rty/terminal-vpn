@@ -4,7 +4,7 @@
 
 # ترمینال VPN
 
-یک کلاینت شخصی VPN و پروکسی برای اندروید و ویندوز با ظاهر ترمینال (فونت مونواسپیس، گوشه‌های تیز، خطوط اسکی‌مانند، نشانگر `>` و وضعیت `[ CONNECTED ]` / `[ OFFLINE ]`)، تم تیره (پس‌زمینه مشکی، متن سبز) و تم روشن (پس‌زمینه سفید، متن سبز)، رابط کاربری انگلیسی و فارسی (راست‌به‌چپ).
+یک کلاینت شخصی VPN و پروکسی برای اندروید و ویندوز؛ نسخه اندروید با ظاهر ترمینال (فونت مونواسپیس، گوشه‌های تیز، خطوط اسکی‌مانند، نشانگر `>` و وضعیت `[ CONNECTED ]` / `[ OFFLINE ]`، تم تیره مشکی/سبز و تم روشن سفید/سبز) و نسخه ویندوز با طراحی Liquid Glass (پنل‌ها و نوارهای شیشه‌ای نیمه‌شفاف، گوشه‌های گرد، حاشیه‌های درخشان و پس‌زمینه لایه‌ای؛ تم تیره سرمه‌ای/بنفش با لهجه فیروزه‌ای و تم روشن شیشه‌ای)، با رابط کاربری انگلیسی و فارسی (راست‌به‌چپ).
 
 نسخه اندروید بر پایه پروژه متن‌باز [v2rayNG](https://github.com/2dust/v2rayNG) نسخه ۲.۳.۱۵ و نسخه ویندوز بر پایه [v2rayN](https://github.com/2dust/v2rayN) دسکتاپ نسخه ۷.۲۵.۶ ساخته شده و هر دو تحت مجوز GPL-3.0 منتشر می‌شوند. هسته Xray-core، سرویس VPN اندروید، tun2socks / hev-socks5-tunnel، مسیریابی، DNS و تحلیل کانفیگ‌ها دست‌نخورده باقی مانده‌اند.
 
@@ -22,10 +22,10 @@
 شناسه بسته (Package ID): `com.terminal.vpn`
 
 ### ویندوز (۶۴ بیتی)
-نسخه ویندوز: [windows-v1.0.0](https://github.com/terminal-rty/terminal-vpn/releases/tag/windows-v1.0.0)
+نسخه ویندوز: [windows-v1.1.0](https://github.com/terminal-rty/terminal-vpn/releases/tag/windows-v1.1.0)
 
-- `Terminal-Setup-1.0.0-x64.exe` — نصب‌کننده ویندوز (پیشنهادی)
-- `Terminal-1.0.0-windows-x64.zip` — نسخه پرتابل (استخراج و اجرای `Terminal.exe`)
+- `Terminal-Setup-1.1.0-x64.exe` — نصب‌کننده ویندوز (پیشنهادی)
+- `Terminal-1.1.0-windows-x64.zip` — نسخه پرتابل (استخراج و اجرای `Terminal.exe`)
 - `SHA256SUMS.txt` (برای بررسی سلامت فایل‌ها)
 
 > فایل‌های ویندوز در حال حاضر امضای دیجیتال (Authenticode) ندارند؛ بنابراین ویندوز ممکن است هشدار SmartScreen نشان دهد. برای اجرا روی `More info` و سپس `Run anyway` بزنید. اگر کلید امضا موجود باشد، با تنظیم Secrets در GitHub Actions به‌صورت خودکار امضا می‌شوند.
@@ -36,7 +36,8 @@
 - افزودن سرور از کلیپ‌بورد، بارکد QR یا تصویر، ورود دستی، وارد کردن کانفیگ و اشتراک (Subscription) با به‌روزرسانی خودکار
 - تست تأخیر TCP/Real Ping و سرعت برای یک یا همه سرورها، مرتب‌سازی، گروه‌بندی و مدیریت سرورها
 - پروکسی سیستم ویندوز، حالت TUN، مسیریابی، DNS، به‌روزرسانی فایل‌های Geo و هات‌کی جهانی
-- تم تیره (مشکی/سبز) و روشن (سفید/سبز)، گوشه‌های تیز، فونت وزیر کد، نشانگر چشمک‌زن و وضعیت `[ CONNECTED ]` / `[ OFFLINE ]`
+- طراحی Liquid Glass با پنل‌ها و نوارهای شیشه‌ای نیمه‌شفاف، گوشه‌های گرد، سایه‌های نرم و لهجه‌های فیروزه‌ای/آبی؛ تم تیره و روشن
+- فونت وزیرمتن برای رابط کاربری و فونت وزیر کد برای بخش ترمینال، نشانگر چشمک‌زن و وضعیت `[ CONNECTED ]` / `[ OFFLINE ]`
 - رابط فارسی (راست‌به‌چپ) و انگلیسی: از دکمه سه‌نقطه کنار نوار ابزار، بخش تنظیمات تم/فونت/زبان را باز کنید؛ پس از تغییر زبان، برنامه را دوباره اجرا کنید.
 - محل داده‌ها: کنار فایل اجرایی (نسخه پرتابل)، یا در `%LOCALAPPDATA%\Terminal` وقتی پوشه نصب قابل نوشتن نباشد (نصب در Program Files).
 
@@ -68,7 +69,7 @@
 - هسته‌ها: [Xray-core](https://github.com/XTLS/Xray-core)، [sing-box](https://github.com/SagerNet/sing-box)، [mihomo](https://github.com/MetaCubeX/mihomo)
 - کتابخانه‌ها و جزئیات ویندوز: [Desktop/NOTICE.md](Desktop/NOTICE.md)
 - تونل: [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel)
-- فونت: [Vazir Code](https://github.com/rastikerdar/vazir-code-font) اثر صابر راستی‌کردار (مجوز در `licenses/VAZIR_CODE_LICENSE.txt`)
+- فونت‌ها: [Vazirmatn](https://github.com/rastikerdar/vazirmatn) و [Vazir Code](https://github.com/rastikerdar/vazir-code-font) اثر صابر راستی‌کردار (مجوزها در `licenses/VAZIR_CODE_LICENSE.txt` و `Desktop/FONT-LICENSES.md`)
 
 </div>
 
@@ -76,7 +77,7 @@
 
 # Terminal VPN (English)
 
-A personal Android and Windows VPN/proxy client with a terminal look: monospace font, sharp corners, ASCII-like rules, `>` prompts, `[ CONNECTED ]` / `[ OFFLINE ]` status, blinking cursor, dark theme (black background, green text) and light theme (white background, green text), with English and Persian (RTL) UI.
+A personal Android and Windows VPN/proxy client: the Android app keeps a terminal look (monospace font, sharp corners, ASCII-like rules, `>` prompts, `[ CONNECTED ]` / `[ OFFLINE ]` status, blinking cursor, dark black/green and light white/green themes), while the Windows desktop client uses a Liquid Glass design (translucent frosted panels and bars, rounded corners, luminous borders, soft shadows and layered gradient background; deep blue/violet dark theme with mint/cyan accents and a light glass theme), with English and Persian (RTL) UI.
 
 The Android app is built on [v2rayNG](https://github.com/2dust/v2rayNG) v2.3.15 and the Windows desktop client is built on [v2rayN](https://github.com/2dust/v2rayN) Desktop v7.25.6; both are released under GPL-3.0. Xray-core, Android `VpnService`, tun2socks / hev-socks5-tunnel, routing, DNS, and config parsing are preserved.
 
@@ -94,10 +95,10 @@ Latest Android release: [v1.0.2](https://github.com/terminal-rty/terminal-vpn/re
 Package ID: `com.terminal.vpn`
 
 ### Windows (64-bit)
-Windows release: [windows-v1.0.0](https://github.com/terminal-rty/terminal-vpn/releases/tag/windows-v1.0.0)
+Windows release: [windows-v1.1.0](https://github.com/terminal-rty/terminal-vpn/releases/tag/windows-v1.1.0)
 
-- `Terminal-Setup-1.0.0-x64.exe` — Windows installer (recommended)
-- `Terminal-1.0.0-windows-x64.zip` — portable build (extract and run `Terminal.exe`)
+- `Terminal-Setup-1.1.0-x64.exe` — Windows installer (recommended)
+- `Terminal-1.1.0-windows-x64.zip` — portable build (extract and run `Terminal.exe`)
 - `SHA256SUMS.txt`
 
 > The Windows executables are currently unsigned (no Authenticode certificate), so SmartScreen may warn you. Click `More info` then `Run anyway`. If a signing certificate is added through the optional GitHub Actions secrets, builds are signed automatically.
@@ -108,7 +109,8 @@ Windows release: [windows-v1.0.0](https://github.com/terminal-rty/terminal-vpn/r
 - Import servers from clipboard, QR code, or image; manual entry; import configs and subscriptions with auto-update
 - TCP/Real Ping and speed tests for one or all servers, sorting, grouping, and server management
 - Windows system proxy, TUN mode, routing, DNS, geo file updates, and global hotkeys
-- Dark (black/green) and light (white/green) themes, sharp corners, Vazir Code monospace font, blinking cursor, and `[ CONNECTED ]` / `[ OFFLINE ]` status
+- Liquid Glass design with translucent frosted panels and bars, rounded corners, soft shadows, luminous borders, and mint/blue accents; dark and light themes
+- Vazirmatn UI font with Vazir Code for terminal elements, blinking cursor, and `[ CONNECTED ]` / `[ OFFLINE ]` status
 - English and Persian (RTL) UI: open the settings menu (three-dot button next to the toolbar) to change theme/font/language. Restart the app after changing the language.
 - Data location: next to the executable for the portable build, or `%LOCALAPPDATA%\Terminal` when the install folder is not writable (Program Files installation).
 
@@ -140,4 +142,4 @@ Signing keys, passwords, and tokens are never committed to the repository.
 - Cores: [Xray-core](https://github.com/XTLS/Xray-core), [sing-box](https://github.com/SagerNet/sing-box), [mihomo](https://github.com/MetaCubeX/mihomo)
 - Windows libraries and notices: [Desktop/NOTICE.md](Desktop/NOTICE.md)
 - Tunnel: [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel)
-- Font: [Vazir Code](https://github.com/rastikerdar/vazir-code-font) by Saber Rastikerdar (license in `licenses/VAZIR_CODE_LICENSE.txt`)
+- Fonts: [Vazirmatn](https://github.com/rastikerdar/vazirmatn) and [Vazir Code](https://github.com/rastikerdar/vazir-code-font) by Saber Rastikerdar (licenses in `licenses/VAZIR_CODE_LICENSE.txt` and `Desktop/FONT-LICENSES.md`)

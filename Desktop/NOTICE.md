@@ -13,6 +13,7 @@ Source code is available at https://github.com/terminal-rty/terminal-vpn
 - **AvaloniaUI** — MIT License — https://github.com/AvaloniaUI/Avalonia
 - **GlobalHotKeys** — WTFPL — see `GlobalHotKeys/LICENSE`
 - **Vazir Code Hack** font — Vazir Code font by Saber Rastikerdar (https://github.com/rastikerdar/vazir-code-font) with Hack glyphs (https://github.com/source-foundry/Hack); full notices in `FONT-LICENSES.md`.
+- **Vazirmatn** font — SIL Open Font License 1.1; full license in `FONT-LICENSES.md`.
 - **Noto Sans SC** font — SIL Open Font License 1.1; full license in `FONT-LICENSES.md`.
 - **Terminal shield `>_` artwork** — Terminal project icon supplied for this project.
 
